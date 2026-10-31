@@ -216,6 +216,11 @@ async def completion(search_id):
         return get_data_error_result(message=f"Cannot find search {search_id}")
 
     search_config = search_app.get("search_config", {})
+    # K12 年级/学科门控：请求级参数优先，透传给 async_ask（缺省回退 search_config["default_grade"]）
+    if req.get("grade"):
+        search_config["grade"] = req.get("grade")
+    if req.get("subject"):
+        search_config["subject"] = req.get("subject")
     logging.debug(
         "Search completion loaded weight: search_id=%s user_id=%s stored_vector_similarity_weight=%s stored_full_text_weight=%s",
         search_id,

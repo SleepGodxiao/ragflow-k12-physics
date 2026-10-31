@@ -321,6 +321,12 @@ async def ask_about_embedded(tenant_id=None):
         if search_app := await thread_pool_exec(SearchService.get_detail, search_id):
             search_config = search_app.get("search_config", {})
 
+    # K12 年级/学科门控：请求级参数优先，透传给 async_ask（缺省回退 search_config["default_grade"]）
+    if req.get("grade"):
+        search_config["grade"] = req.get("grade")
+    if req.get("subject"):
+        search_config["subject"] = req.get("subject")
+
     effective_kb_ids = search_config.get("kb_ids", req["kb_ids"])
     if not await _accessible_kbs(effective_kb_ids, uid):
         return get_error_data_result(message="You don't own the requested dataset")

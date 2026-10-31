@@ -1702,6 +1702,25 @@ async def _stream_with_think_delta(stream_iter, min_tokens: int = 16):
         state.answer_buffer = ""
 
 
+def _build_subject_grade_gate(search_config: dict) -> dict | None:
+    """把会话/请求里选择的年级、学科折算成 manual 形态的 meta_data_filter。
+
+    三级回退：优先取 search_config["grade"]，其次取 search_config["default_grade"]，
+    都没有则不门控。返回 None 表示不过滤，保持通用问答不受影响。
+    门控最终由 apply_meta_data_filter 折算成 doc_ids，属于检索前的硬过滤。
+    """
+    grade = str(search_config.get("grade") or search_config.get("default_grade") or "").strip()
+    subject = str(search_config.get("subject") or "").strip()
+    conditions = []
+    if grade:
+        conditions.append({"op": "=", "key": "grade", "value": grade})
+    if subject:
+        conditions.append({"op": "=", "key": "subject", "value": subject})
+    if not conditions:
+        return None
+    return {"method": "manual", "logic": "and", "manual": conditions}
+
+
 async def async_ask(question, kb_ids, tenant_id, chat_llm_name=None, search_config={}, search_id=None):
     doc_ids = search_config.get("doc_ids", [])
     rerank_mdl = None
@@ -1709,6 +1728,7 @@ async def async_ask(question, kb_ids, tenant_id, chat_llm_name=None, search_conf
     chat_llm_name = search_config.get("chat_id", chat_llm_name)
     rerank_id = search_config.get("rerank_id", "")
     meta_data_filter = search_config.get("meta_data_filter")
+    grade_gate = _build_subject_grade_gate(search_config)
     include_reference_metadata, metadata_fields = _resolve_reference_metadata(search_config)
 
     kbs = KnowledgebaseService.get_by_ids(kb_ids)
@@ -1738,6 +1758,20 @@ async def async_ask(question, kb_ids, tenant_id, chat_llm_name=None, search_conf
     if meta_data_filter:
         doc_ids = await apply_meta_data_filter(
             meta_data_filter,
+            None,
+            question,
+            chat_mdl,
+            doc_ids,
+            kb_ids=kb_ids,
+            metas_loader=lambda: DocMetadataService.get_flatted_meta_by_kbs(kb_ids),
+        )
+
+    # 年级/学科门控与通用元数据过滤「串联」，而不是合并 manual 列表：
+    # 当 meta_data_filter.method 为 auto/semi_auto 时 manual 列表不会被消费，
+    # 直接合并会静默失效；串联则无论原有方法为何都能正确收窄 doc_ids。
+    if grade_gate:
+        doc_ids = await apply_meta_data_filter(
+            grade_gate,
             None,
             question,
             chat_mdl,
