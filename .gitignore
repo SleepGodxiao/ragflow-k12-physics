@@ -274,3 +274,14 @@ ragflow_deps/*.zip
 # external DeepDoc testdata, fetched on demand via scripts/fetch_deepdoc_testdata.sh
 # (symlinked into place from ~/.cache/ragflow-testdata; never committed)
 internal/deepdoc/native/testdata
+data/
+
+# K-16 生成物：知识点文档由 prepare_physics_kb_v2.py 生成，不入库
+kb_physics_grade/
+kb_physics_v2/
+
+# 一次性调试脚本与草稿（不入库）
+get_id.py
+planning.md
+upload_to_ragflow.py
+prepare_physics_kb.py
