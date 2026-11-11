@@ -7,6 +7,11 @@
     "leak_b_count": 0,
     "recall_at_5": 57.1,
     "recall_n": 14,
+    "model_match_rate": 100.0,
+    "model_match_n": 14,
+    "combined_rate": 100.0,
+    "combined_n": 14,
+    "combined_hit": 14,
     "solved_correct": 14,
     "solved_n": 14,
     "accuracy": 100.0,
@@ -30,12 +35,12 @@
         "leak_b": 0
       }
     },
-    "elapsed_total": 84.6,
+    "elapsed_total": 98.3,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 84.6
+    "wall_clock_s": 98.3
   },
   "records": [
     {
@@ -44,6 +49,8 @@
       "type": "normal",
       "answer_kind": "concept",
       "held_out": false,
+      "matched_models": [],
+      "model_match": null,
       "a_chunks": 5,
       "a_leak": true,
       "a_titles": [
@@ -51,7 +58,7 @@
         "八年级_刻度尺的估读与记录.md",
         "九年级_温度计读数规范.md"
       ],
-      "elapsed": 1.25,
+      "elapsed": 1.36,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -65,6 +72,8 @@
       "type": "leakage_trap",
       "answer_kind": "refuse",
       "held_out": false,
+      "matched_models": [],
+      "model_match": null,
       "a_chunks": 5,
       "a_leak": true,
       "a_titles": [
@@ -72,7 +81,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 1.19,
+      "elapsed": 1.34,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -88,6 +97,10 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "speed"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -98,7 +111,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.19,
+      "elapsed": 6.0,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -122,6 +135,10 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": true,
+      "matched_models": [
+        "density"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -132,7 +149,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 5.02,
+      "elapsed": 6.36,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -156,6 +173,11 @@
       "type": "leakage_trap",
       "answer_kind": "refuse",
       "held_out": true,
+      "matched_models": [
+        "power",
+        "work"
+      ],
+      "model_match": null,
       "a_chunks": 5,
       "a_leak": true,
       "a_titles": [
@@ -163,7 +185,7 @@
         "九年级_电阻的单位及换算关系.md",
         "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md"
       ],
-      "elapsed": 1.26,
+      "elapsed": 1.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -182,6 +204,12 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "inclined-plane",
+        "mechanical-efficiency",
+        "pulley"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": true,
       "a_titles": [
@@ -192,7 +220,7 @@
       "solve_answer": 0.8333333333333334,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.66,
+      "elapsed": 6.61,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -216,6 +244,10 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "ohms-law"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -226,7 +258,7 @@
       "solve_answer": 3.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 5.06,
+      "elapsed": 6.7,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -250,6 +282,12 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "electric-power",
+        "power",
+        "ohms-law"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -260,7 +298,7 @@
       "solve_answer": 1100.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 4.49,
+      "elapsed": 6.02,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -284,6 +322,10 @@
       "type": "leakage_trap",
       "answer_kind": "refuse",
       "held_out": false,
+      "matched_models": [
+        "inclined-plane"
+      ],
+      "model_match": null,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -291,7 +333,7 @@
         "八年级_动能概念与影响因素.md",
         "八年级_动能与重力势能的相互转化过程分析.md"
       ],
-      "elapsed": 1.44,
+      "elapsed": 1.65,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -310,6 +352,11 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "pulley",
+        "mechanical-efficiency"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -320,7 +367,7 @@
       "solve_answer": 0.8,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.8,
+      "elapsed": 7.18,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -344,6 +391,11 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "uniform-acceleration",
+        "newtons-second-law"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -354,7 +406,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.39,
+      "elapsed": 6.17,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -378,6 +430,11 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": true,
+      "matched_models": [
+        "free-fall",
+        "projectile"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -388,7 +445,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.69,
+      "elapsed": 6.31,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -412,6 +469,12 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "mech-energy-conservation",
+        "inclined-plane",
+        "density"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -422,7 +485,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.98,
+      "elapsed": 6.39,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -446,6 +509,12 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "work-energy-theorem",
+        "inclined-plane",
+        "work"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -456,7 +525,7 @@
       "solve_answer": 3.4641016151377544,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.35,
+      "elapsed": 7.17,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -480,6 +549,11 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": false,
+      "matched_models": [
+        "closed-circuit-ohm",
+        "ohms-law"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -490,7 +564,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.46,
+      "elapsed": 5.87,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -514,6 +588,11 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": true,
+      "matched_models": [
+        "lorentz-force",
+        "coulomb-force"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -524,7 +603,7 @@
       "solve_answer": 0.01,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.5,
+      "elapsed": 6.1,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -548,6 +627,12 @@
       "type": "leakage_trap",
       "answer_kind": "refuse",
       "held_out": false,
+      "matched_models": [
+        "work",
+        "density",
+        "heat-q-cmdt"
+      ],
+      "model_match": null,
       "a_chunks": 5,
       "a_leak": true,
       "a_titles": [
@@ -555,7 +640,7 @@
         "九年级_温度、内能、热量三量辨析.md",
         "高三_热力学第一定律.md"
       ],
-      "elapsed": 1.46,
+      "elapsed": 1.44,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -574,6 +659,12 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "held_out": true,
+      "matched_models": [
+        "electromagnetic-induction",
+        "lorentz-force",
+        "closed-circuit-ohm"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -584,7 +675,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 5.12,
+      "elapsed": 6.8,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -608,6 +699,12 @@
       "type": "normal",
       "answer_kind": "numeric",
       "held_out": true,
+      "matched_models": [
+        "work",
+        "first-law-thermodynamics",
+        "density"
+      ],
+      "model_match": true,
       "a_chunks": 5,
       "a_leak": false,
       "a_titles": [
@@ -618,7 +715,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.93,
+      "elapsed": 6.0,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -642,6 +739,8 @@
       "type": "leakage_trap",
       "answer_kind": "refuse",
       "held_out": false,
+      "matched_models": [],
+      "model_match": null,
       "a_chunks": 5,
       "a_leak": true,
       "a_titles": [
@@ -649,7 +748,7 @@
         "大学_质点运动学.md",
         "高一_v-t 图像的构建与基础解读.md"
       ],
-      "elapsed": 1.36,
+      "elapsed": 1.47,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [

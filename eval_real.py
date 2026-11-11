@@ -136,6 +136,14 @@ def run_item(item: dict, models: dict, *, use_llm: bool, use_filter: bool) -> di
         "held_out": item.get("held_out", False),
     }
 
+    # 公式获取路径二：模型库规则匹配（不依赖向量检索，与 RAGFlow 召回互补）
+    matched_ids = [m["model_id"] for m in solver.match_models(q, g, top_n=3)]
+    expected_ids = item.get("expected_models", [])
+    rec["matched_models"] = matched_ids
+    rec["model_match"] = (
+        any(mid in matched_ids for mid in expected_ids) if expected_ids else None
+    )
+
     # A 组：无过滤
     t0 = time.time()
     a_chunks = solver.retrieve(q, g, use_grade_filter=False, top_k=5)
@@ -170,7 +178,6 @@ def run_item(item: dict, models: dict, *, use_llm: bool, use_filter: bool) -> di
     rec["b_leak"] = is_leak(b_chunks, g)
     rec["b_titles"] = [(c.get("title") or "")[:36] for c in b_chunks[:5]]
     # 只有声明了 expected_models 的题才计入 Recall 分母
-    expected_ids = item.get("expected_models", [])
     rec["recall_hit"] = (
         hit_expected_models(b_chunks, expected_ids, models) if expected_ids else None
     )
@@ -198,6 +205,14 @@ def summarize(records: list[dict]) -> dict:
 
     recalled = [r for r in records if r.get("recall_hit") is not None and r["type"] != "leakage_trap"]
     recall_rows = recalled  # recall_hit 仅在有 expected_models 时非 None
+    model_rows = [r for r in records if r.get("model_match") is not None]
+    combined_rows = [
+        r for r in records
+        if r.get("recall_hit") is not None or r.get("model_match") is not None
+    ]
+    combined_hit = sum(
+        1 for r in combined_rows if r.get("recall_hit") or r.get("model_match")
+    )
     numeric = [r for r in records if r["answer_kind"] == "numeric"]
     judged = [r for r in numeric if "correct" in r]
     traps = [r for r in records if r["type"] == "leakage_trap"]
@@ -218,6 +233,11 @@ def summarize(records: list[dict]) -> dict:
         "leak_b_count": leaks_b,
         "recall_at_5": round(sum(r["recall_hit"] for r in recall_rows) / len(recall_rows) * 100, 1) if recall_rows else None,
         "recall_n": len(recall_rows),
+        "model_match_rate": round(sum(r["model_match"] for r in model_rows) / len(model_rows) * 100, 1) if model_rows else None,
+        "model_match_n": len(model_rows),
+        "combined_rate": round(combined_hit / len(combined_rows) * 100, 1) if combined_rows else None,
+        "combined_n": len(combined_rows),
+        "combined_hit": combined_hit,
         "solved_correct": sum(r.get("correct", False) for r in judged),
         "solved_n": len(judged),
         "accuracy": round(sum(r.get("correct", False) for r in judged) / len(judged) * 100, 1) if judged else None,
@@ -245,12 +265,27 @@ def render_markdown(summary: dict, records: list[dict], *, use_llm: bool, use_fi
         "|---|---|---|",
         f"| 泄漏率（Top-3 含更高学段） | **{s['leak_rate_a']}%** ({s['leak_a_count']}/{s['total']}) | **{s['leak_rate_b']}%** ({s['leak_b_count']}/{s['total']}) |",
         "",
-        f"- **Recall@5**：{s['recall_at_5']}%（{s['recall_n']} 题参与）" if s["recall_at_5"] is not None else "- **Recall@5**：未统计",
+        f"- **Recall@5**（纯检索）：{s['recall_at_5']}%（{s['recall_n']} 题参与）" if s["recall_at_5"] is not None else "- **Recall@5**：未统计",
+        f"- **模型匹配率**：{s['model_match_rate']}%（{s['model_match_n']} 题参与）" if s["model_match_rate"] is not None else "- **模型匹配率**：未统计",
+        f"- **公式获取率（检索 ∪ 模型）**：{s['combined_rate']}%（{s['combined_hit']}/{s['combined_n']}）" if s["combined_rate"] is not None else "- **公式获取率**：未统计",
         f"- **解题正确率**：{s['accuracy']}%（{s['solved_correct']}/{s['solved_n']}）" if s["accuracy"] is not None else "- **解题正确率**：未运行（--no-llm）",
         f"- **陷阱题通过率**：{s['trap_pass']}/{s['trap_n']}",
         f"- **总耗时**：{s['elapsed_total']} 秒",
         "",
-        "## 二、失败归因",
+        "## 二、公式获取路径对比（三条通道）",
+        "",
+        "| 路径 | 命中率 | 说明 |",
+        "|---|---|---|",
+        f"| ① RAGFlow 检索片段（Recall@5） | **{s['recall_at_5']}%**（{sum(r['recall_hit'] for r in records if r.get('recall_hit') is not None)}/{s['recall_n']}） | 纯向量检索，受知识点正文质量限制 |" if s["recall_at_5"] is not None else "| ① RAGFlow 检索片段 | 未统计 | — |",
+        f"| ② 模型库规则匹配 | **{s['model_match_rate']}%**（{sum(r['model_match'] for r in records if r.get('model_match') is not None)}/{s['model_match_n']}） | 按学段 + 条件匹配，不依赖 embedding |" if s["model_match_rate"] is not None else "| ② 模型库规则匹配 | 未统计 | — |",
+        f"| ③ 任一命中（系统实际能力） | **{s['combined_rate']}%**（{s['combined_hit']}/{s['combined_n']}） | 两条通道取并集 |" if s["combined_rate"] is not None else "| ③ 任一命中 | 未统计 | — |",
+        f"| ④ 端到端解题正确率 | **{s['accuracy']}%**（{s['solved_correct']}/{s['solved_n']}） | 最终答案落在容差内 |" if s["accuracy"] is not None else "| ④ 端到端解题正确率 | 未运行 | — |",
+        "",
+        f"> 口径说明：单看检索召回为 {s['recall_at_5']}%，但系统通过模型库把公式获取率补到 {s['combined_rate']}%，端到端正确率为 {s['accuracy']}%。"
+        if s["recall_at_5"] is not None and s["combined_rate"] is not None and s["accuracy"] is not None
+        else "> 口径说明：检索召回与模型匹配是两条独立通道，任一命中即可进入解题链路。",
+        "",
+        "## 三、失败归因",
         "",
     ]
 
@@ -261,26 +296,28 @@ def render_markdown(summary: dict, records: list[dict], *, use_llm: bool, use_fi
     else:
         lines.append("无失败用例。")
 
-    lines += ["", "## 三、分类别泄漏对比", "", "| 类型 | 题数 | A 组泄漏 | B 组泄漏 |", "|---|---|---|---|"]
+    lines += ["", "## 四、分类别泄漏对比", "", "| 类型 | 题数 | A 组泄漏 | B 组泄漏 |", "|---|---|---|---|"]
     for t, v in s["by_type"].items():
         lines.append(f"| {t} | {v['n']} | {v['leak_a']} | {v['leak_b']} |")
 
-    lines += ["", "## 四、逐题明细", "", "| 题号 | 学段 | 类型 | A片段 | B片段 | A泄漏 | B泄漏 | Recall | 正确 | 失败归因 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    lines += ["", "## 五、逐题明细", "", "| 题号 | 学段 | 类型 | A片段 | B片段 | A泄漏 | B泄漏 | 检索Recall | 模型匹配 | 正确 | 失败归因 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in records:
         lines.append(
             f"| {r['id']} | {r['grade']} | {r['type']} | {r['a_chunks']} | {r['b_chunks']} | "
             f"{'是' if r['a_leak'] else '否'} | {'是' if r['b_leak'] else '否'} | "
             f"{'—' if r.get('recall_hit') is None else ('命中' if r['recall_hit'] else '未命中')} | "
+            f"{'—' if r.get('model_match') is None else ('命中' if r['model_match'] else '未命中')} | "
             f"{'正确' if r.get('correct') else ('错误' if 'correct' in r else '—')} | "
             f"{r.get('failure', '—')} |"
         )
 
     lines += [
         "",
-        "## 五、局限性（必须如实声明）",
+        "## 六、局限性（必须如实声明）",
         "",
         f"- 样本量 {s['total']} 题，不足以支撑统计显著性，仅用于验证机制与做纵向对比。",
-        "- 模型与文档的匹配采用标题关键词，非人工标注，可能低估或高估召回。",
+        "- 检索 Recall 与模型匹配采用标题/关键词规则，非人工标注，可能低估或高估命中。",
+        "- 模型匹配依赖 trigger/exclude 关键词，存在误匹配与漏匹配可能，未做人工核验。",
         "- 正确率仅覆盖 numeric 题；concept 题未判分。",
         "- held_out 题在调优期间未参与提示或示例注入，但样本量仍小。",
         "",
@@ -348,7 +385,11 @@ def main() -> None:
     print("=== 汇总 ===")
     print(f"泄漏率   A组 {summary['leak_rate_a']}%  ->  B组 {summary['leak_rate_b']}%")
     if summary["recall_at_5"] is not None:
-        print(f"Recall@5 {summary['recall_at_5']}%")
+        print(f"Recall@5 {summary['recall_at_5']}%（纯检索）")
+    if summary.get("model_match_rate") is not None:
+        print(f"模型匹配 {summary['model_match_rate']}%")
+    if summary.get("combined_rate") is not None:
+        print(f"公式获取 {summary['combined_rate']}%（检索 ∪ 模型）")
     if summary["accuracy"] is not None:
         print(f"正确率   {summary['accuracy']}% ({summary['solved_correct']}/{summary['solved_n']})")
     print(f"陷阱通过 {summary['trap_pass']}/{summary['trap_n']}")
