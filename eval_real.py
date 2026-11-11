@@ -111,6 +111,20 @@ def classify_failure(chunks: list[dict], trace: dict, error: Exception | None) -
     return "compute_fail"
 
 
+def answer_matches(answer, expected: dict) -> bool:
+    """比较答案是否在容差内。
+
+    百分比类答案允许「小数」与「百分数」两种写法：0.8333 与 83.33 视为同一结果。
+    容差为绝对容差（同单位）。
+    """
+    value = float(answer)
+    target = float(expected["value"])
+    tolerance = float(expected["tolerance"])
+    if str(expected.get("unit", "")).strip() == "%" and abs(value) <= 1.5:
+        value *= 100.0
+    return abs(value - target) <= tolerance
+
+
 # ---------------- 单题执行 ----------------
 def run_item(item: dict, models: dict, *, use_llm: bool, use_filter: bool) -> dict:
     q, g = item["question"], item["grade"]
@@ -170,7 +184,7 @@ def run_item(item: dict, models: dict, *, use_llm: bool, use_filter: bool) -> di
 
     exp = item.get("expected_answer")
     if exp and answer is not None:
-        rec["correct"] = abs(float(answer) - float(exp["value"])) <= float(exp["tolerance"])
+        rec["correct"] = answer_matches(answer, exp)
         rec["expected"] = exp
 
     return rec

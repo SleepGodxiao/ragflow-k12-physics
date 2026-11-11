@@ -37,6 +37,10 @@ TIMEOUT = 60
 # 这样高三学生忘了初中公式也能被复习到，而不是直接拒答。
 GRADE_LEVELS = ["七年级", "八年级", "九年级", "高一", "高二", "高三", "大学"]
 
+# 物理模型库（结构化方程），用于在知识点检索之外提供「可计算的公式候选池」。
+MODELS_PATH = "kb_models/models.json"
+_model_cache: list[dict[str, Any]] | None = None
+
 class SolveError(RuntimeError):
     """带上下文的可读错误，方便直接在 Streamlit 里展示。"""
 
@@ -132,6 +136,57 @@ def grade_of_document(title: str) -> str:
         if title.startswith(grade + "_"):
             return grade
     return ""
+
+
+def load_models() -> list[dict[str, Any]]:
+    """加载物理模型库；文件缺失时返回空列表，自动降级为纯检索模式。"""
+    global _model_cache
+    if _model_cache is None:
+        try:
+            with open(MODELS_PATH, "r", encoding="utf-8") as fh:
+                _model_cache = json.load(fh).get("models") or []
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"[solver] 模型库加载失败，降级为纯检索：{exc}")
+            _model_cache = []
+    return _model_cache
+
+
+def match_models(question: str, grade: str, top_n: int = 3) -> list[dict[str, Any]]:
+    """按「阶梯学段 + 触发词」匹配候选物理模型。
+
+    评分：模型名命中 +3，每个 trigger 词命中 +2；命中 exclude 词则整条排除
+    （exclude 表示该模型的适用条件已被题目的额外条件破坏，例如「粗糙」之于机械能守恒）。
+    """
+    allowed = set(get_allowed_grades(grade))
+    if not allowed:
+        return []
+
+    scored: list[tuple[int, dict[str, Any]]] = []
+    for model in load_models():
+        if model.get("grade") not in allowed:
+            continue
+        if any(word and word in question for word in model.get("exclude") or []):
+            continue
+        score = 0
+        short_name = (model.get("name") or "").split("（")[0].strip()
+        if short_name and short_name in question:
+            score += 3
+        score += 2 * sum(1 for kw in model.get("trigger") or [] if kw and kw in question)
+        if score:
+            scored.append((score, model))
+
+    scored.sort(key=lambda item: (-item[0], item[1].get("model_id", "")))
+    return [model for _, model in scored[:top_n]]
+
+
+def _format_candidate_models(models: list[dict[str, Any]]) -> str:
+    """把候选模型渲染给大模型：只给条件与方程，不给教学目标。"""
+    return "\n".join(
+        f"[{m['model_id']}] {m['name']}（{m['grade']}）\n"
+        f"  适用条件：{'；'.join(m.get('condition') or [])}\n"
+        f"  方程：{'；'.join(m.get('equations') or [])}"
+        for m in models
+    )
 
 
 def retrieve(
@@ -236,6 +291,9 @@ _UNARY_OPS: dict[type, Any] = {
     ast.UAdd: operator.pos,
     ast.USub: operator.neg,
 }
+# 唯一允许的函数调用：sqrt（物理题求速度、求时间必需）。
+# 只放行 math.sqrt 这一个具名函数，且要求恰好一个位置参数、无关键字参数。
+_ALLOWED_FUNCS: dict[str, Any] = {"sqrt": math.sqrt}
 _MAX_EXPR_LEN = 300
 _MAX_EXPONENT = 10
 
@@ -245,7 +303,8 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
 
     安全边界：
     - 只允许 Constant(数字) / Name(变量) / BinOp(+ - * / **) / UnaryOp(+ -)；
-    - Call / Attribute / Subscript / Lambda / 比较 / 布尔运算一律拒绝，
+    - 函数调用只放行 ``sqrt(x)`` 一种（物理题开方必需），且必须恰好一个位置参数；
+    - Attribute / Subscript / Lambda / 比较 / 布尔运算一律拒绝，
       因此不可能出现 ``__import__``、``os.system``、``().__class__`` 这类注入；
     - 幂指数上限 10，避免 ``9**9**9`` 这类算力炸弹；
     - 全程不调用 eval/exec。
@@ -308,6 +367,18 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
             if op is None:
                 raise SolveError(f"expression 使用了不允许的一元运算符：{type(node.op).__name__}")
             return op(_eval(node.operand))
+        if isinstance(node, ast.Call):
+            func = node.func
+            if (
+                isinstance(func, ast.Name)
+                and func.id in _ALLOWED_FUNCS
+                and len(node.args) == 1
+                and not node.keywords
+            ):
+                return _ALLOWED_FUNCS[func.id](_eval(node.args[0]))
+            raise SolveError(
+                f"expression 只允许 sqrt() 这一种函数，且必须恰好一个参数；已拒绝：{expr[:120]}"
+            )
         raise SolveError(f"expression 含不允许的语法节点：{type(node).__name__}，已拒绝")
 
     value = float(_eval(tree))
@@ -318,23 +389,33 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
 # ==================== 3. DeepSeek 调用 ====================
 EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做计算。
 规则：
-1. 只能使用 <retrieved_formulas> 中出现的公式，禁止补充更高学段公式（如能量守恒、动量定理、微积分、矢量分解）。
-2. 数值一律换算到 SI 单位（m, s, kg, N, J, W, m/s, m/s^2）。
-3. 只输出一个 json 对象，不要任何解释文字、不要 Markdown 代码块。
+1. 公式来源有两个，优先级如下：
+   a) 先看 <candidate_models>：这是按学段和题目条件匹配到的结构化物理模型，每个都给出「适用条件」与「方程」。
+      若某个模型的条件与题目吻合，直接采用它的方程，并在 formula_ref 里写该模型的 model_id。
+      特别注意条件：题目出现「粗糙」「摩擦」时不能用机械能守恒，应改用动能定理；出现「光滑」时优先机械能守恒。
+   b) 若 <candidate_models> 全部不适用，再使用 <retrieved_formulas> 中出现的公式。
+   c) 两者都没有可用公式时，输出 refuse。
+2. 禁止补充比用户学段更高的公式（如给初中生用微积分、动量定理）。
+3. 数值一律换算到 SI 单位（m, s, kg, N, J, W, m/s, m/s^2）。
+4. 只输出一个 json 对象，不要任何解释文字、不要 Markdown 代码块。
 
 输出结构：
 {
   "refuse": null,
-  "formula_ref": "所用片段对应的 doc_id",
-  "formula": "从片段中抄录的公式原文",
+  "formula_ref": "所用模型 model_id 或片段 doc_id",
+  "formula": "从模型或片段中抄录的公式原文",
   "known": [{"symbol": "v", "value": 10, "unit": "m/s", "meaning": "速度"}],
   "expression": "v*t",
   "variables": {"v": 10, "t": 3},
   "target_unit": "m"
 }
 
-expression 只允许 + - * / ** ( ) 和 variables 里出现的变量名。
-如果片段不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
+expression 的写作约束（本地求值器会严格拒绝不合规的表达式）：
+- 只允许数字、变量名、+ - * / ** ( )；
+- 开方只能写成 sqrt(...)，例如 v = sqrt(2*g*h)；
+- 禁止任何其他函数（abs、pow、float、round 等一律不允许）；
+- 变量必须先在同名 variables 里给出数值。
+如果模型与片段都不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
 
 EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。请输出中文 Markdown 分步解析，共五步：
 ① 已知量 ② 公式选择（附 doc_id） ③ 代入 ④ 计算结果 ⑤ 结论与单位。
@@ -440,6 +521,10 @@ def solve(
         use_grade_filter=use_grade_filter,
     )
 
+    # 模型库匹配：在检索片段之外，再提供一份「可计算的方程候选池」。
+    # 即使检索片段为空，只要匹配到模型仍可继续解题（这正是模型库的价值）。
+    matched_models = match_models(question, grade, top_n=3)
+
     base_trace: dict[str, Any] = {
         "grade": grade,
         "subject": subject,
@@ -448,8 +533,9 @@ def solve(
         ),
         "allowed_grades": get_allowed_grades(grade) if use_grade_filter else [],
         "chunks": len(chunks),
+        "matched_models": [m.get("model_id") for m in matched_models],
     }
-    if not chunks:
+    if not chunks and not matched_models:
         return {
             "answer": (
                 f"在【{grade}】及以下学段中都没有检索到可用公式，已按约束拒答。\n\n"
@@ -463,10 +549,12 @@ def solve(
             "trace": base_trace,
         }
 
-    block = _format_chunks(chunks)
+    block = _format_chunks(chunks) if chunks else "（本次没有检索到可用片段）"
+    model_block = _format_candidate_models(matched_models) or "（没有匹配到候选模型）"
     extract_user = (
         f"<grade>{grade}</grade>\n"
         f"<subject>{subject}</subject>\n"
+        f"<candidate_models>\n{model_block}\n</candidate_models>\n"
         f"<retrieved_formulas>\n{block}\n</retrieved_formulas>\n"
         f"<question>{question}</question>\n"
         "请输出参数抽取 json。"

@@ -7,15 +7,12 @@
     "leak_b_count": 0,
     "recall_at_5": 57.1,
     "recall_n": 14,
-    "solved_correct": 7,
-    "solved_n": 7,
+    "solved_correct": 14,
+    "solved_n": 14,
     "accuracy": 100.0,
     "trap_pass": 5,
     "trap_n": 5,
-    "failures": {
-      "no_formula": 6,
-      "compute_fail": 1
-    },
+    "failures": {},
     "by_type": {
       "normal": {
         "n": 10,
@@ -33,12 +30,12 @@
         "leak_b": 0
       }
     },
-    "elapsed_total": 78.2,
+    "elapsed_total": 84.6,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 78.2
+    "wall_clock_s": 84.6
   },
   "records": [
     {
@@ -54,7 +51,7 @@
         "八年级_刻度尺的估读与记录.md",
         "九年级_温度计读数规范.md"
       ],
-      "elapsed": 2.06,
+      "elapsed": 1.25,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -75,7 +72,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 1.31,
+      "elapsed": 1.19,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -101,7 +98,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.29,
+      "elapsed": 5.19,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -135,7 +132,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 5.51,
+      "elapsed": 5.02,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -166,7 +163,7 @@
         "九年级_电阻的单位及换算关系.md",
         "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md"
       ],
-      "elapsed": 1.64,
+      "elapsed": 1.26,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -192,10 +189,10 @@
         "高一_力的分解——按实际需要分解.md",
         "九年级_热机效率η=Q有_Q总的定义与物理意义.md"
       ],
-      "solve_answer": null,
-      "solve_unit": "",
-      "refuse": true,
-      "elapsed": 3.31,
+      "solve_answer": 0.8333333333333334,
+      "solve_unit": "1",
+      "refuse": false,
+      "elapsed": 5.66,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -206,7 +203,12 @@
         "八年级_浮力产生的原因（压力差）.md"
       ],
       "recall_hit": false,
-      "failure": "no_formula"
+      "correct": true,
+      "expected": {
+        "value": 83.3,
+        "unit": "%",
+        "tolerance": 0.5
+      }
     },
     {
       "id": "e-007",
@@ -221,10 +223,10 @@
         "九年级_滑动变阻器在电路中的应用方式.md",
         "九年级_控制变量法探究电流与电阻的关系.md"
       ],
-      "solve_answer": null,
-      "solve_unit": "",
-      "refuse": true,
-      "elapsed": 3.71,
+      "solve_answer": 3.0,
+      "solve_unit": "Ω",
+      "refuse": false,
+      "elapsed": 5.06,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -235,7 +237,12 @@
         "九年级_串联电路电压规律.md"
       ],
       "recall_hit": false,
-      "failure": "no_formula"
+      "correct": true,
+      "expected": {
+        "value": 3,
+        "unit": "Ohm",
+        "tolerance": 0.1
+      }
     },
     {
       "id": "e-008",
@@ -250,10 +257,10 @@
         "九年级_额定功率与实际功率的辨析.md",
         "九年级_家庭电路并联特性与额定电压.md"
       ],
-      "solve_answer": null,
-      "solve_unit": "",
-      "refuse": true,
-      "elapsed": 3.5,
+      "solve_answer": 1100.0,
+      "solve_unit": "W",
+      "refuse": false,
+      "elapsed": 4.49,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -264,7 +271,12 @@
         "九年级_家庭电路电压与并联连接特征.md"
       ],
       "recall_hit": false,
-      "failure": "no_formula"
+      "correct": true,
+      "expected": {
+        "value": 1100,
+        "unit": "W",
+        "tolerance": 1
+      }
     },
     {
       "id": "e-009",
@@ -279,7 +291,7 @@
         "八年级_动能概念与影响因素.md",
         "八年级_动能与重力势能的相互转化过程分析.md"
       ],
-      "elapsed": 2.15,
+      "elapsed": 1.44,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -305,10 +317,10 @@
         "八年级_动滑轮的省力原理与计算.md",
         "八年级_滑轮组绳段数判断与拉力关系.md"
       ],
-      "solve_answer": null,
-      "solve_unit": "",
-      "refuse": true,
-      "elapsed": 4.18,
+      "solve_answer": 0.8,
+      "solve_unit": "1",
+      "refuse": false,
+      "elapsed": 5.8,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -319,7 +331,12 @@
         "八年级_定滑轮的功能特点.md"
       ],
       "recall_hit": true,
-      "failure": "no_formula"
+      "correct": true,
+      "expected": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.5
+      }
     },
     {
       "id": "e-011",
@@ -337,7 +354,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.8,
+      "elapsed": 5.39,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -371,7 +388,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.95,
+      "elapsed": 5.69,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -402,10 +419,10 @@
         "八年级_密度公式变形求体积.md",
         "八年级_重力大小计算（G = mg）.md"
       ],
-      "solve_answer": null,
-      "solve_unit": "",
-      "refuse": true,
-      "elapsed": 3.46,
+      "solve_answer": 4.0,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 5.98,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -416,7 +433,12 @@
         "八年级_重力大小公式 G=mg 及定量计算.md"
       ],
       "recall_hit": false,
-      "failure": "no_formula"
+      "correct": true,
+      "expected": {
+        "value": 4,
+        "unit": "m/s",
+        "tolerance": 0.05
+      }
     },
     {
       "id": "e-014",
@@ -431,10 +453,10 @@
         "八年级_重力大小计算（G = mg）.md",
         "高一_自由落体加速度（重力加速度）g.md"
       ],
-      "solve_answer": null,
-      "solve_unit": "",
-      "refuse": true,
-      "elapsed": 2.89,
+      "solve_answer": 3.4641016151377544,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 6.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -445,7 +467,12 @@
         "八年级_密度公式变形求质量.md"
       ],
       "recall_hit": false,
-      "failure": "no_formula"
+      "correct": true,
+      "expected": {
+        "value": 3.46,
+        "unit": "m/s",
+        "tolerance": 0.05
+      }
     },
     {
       "id": "e-015",
@@ -463,7 +490,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.71,
+      "elapsed": 5.46,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -494,8 +521,10 @@
         "高二_洛伦兹力大小的定量表达式（含夹角θ）.md",
         "高二_带电粒子在匀强磁场中圆周运动的轨道半径公式 r = mv_(qB)"
       ],
-      "error": "expression 含不允许的语法节点：Call，已拒绝",
-      "elapsed": 5.03,
+      "solve_answer": 0.01,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.5,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -506,7 +535,12 @@
         "高二_安培力的方向判定（左手定则）.md"
       ],
       "recall_hit": true,
-      "failure": "compute_fail"
+      "correct": true,
+      "expected": {
+        "value": 0.01,
+        "unit": "N",
+        "tolerance": 0.0005
+      }
     },
     {
       "id": "e-017",
@@ -521,7 +555,7 @@
         "九年级_温度、内能、热量三量辨析.md",
         "高三_热力学第一定律.md"
       ],
-      "elapsed": 1.98,
+      "elapsed": 1.46,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -550,7 +584,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 6.77,
+      "elapsed": 5.12,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -584,7 +618,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 6.12,
+      "elapsed": 5.93,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -615,7 +649,7 @@
         "大学_质点运动学.md",
         "高一_v-t 图像的构建与基础解读.md"
       ],
-      "elapsed": 1.79,
+      "elapsed": 1.36,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
