@@ -1,0 +1,559 @@
+"""最小可用解题后端：RAGFlow 检索 → DeepSeek 抽取参数 → 本地数值求值 → DeepSeek 分步解析。
+
+设计原则：
+- 只用 requests.post 调 http://localhost/api/v1/retrieval，Header 固定 Bearer。
+- 不做 AST，表达式先做"变量替换 + 字符白名单"，再交给 eval，输入必然是纯数字。
+- 任何一步失败都 raise，并把 HTTP 状态码 + 服务端响应原文 print 出来，不静默返回空答案。
+
+自测：python mvp/solver.py "一个物体以 10 m/s 匀速运动 3 秒，求路程" 八年级
+依赖：pip install requests
+"""
+from __future__ import annotations
+
+import ast
+import json
+import math
+import operator
+import os
+import re
+from typing import Any
+
+import requests
+
+# ==================== 默认配置（环境变量优先） ====================
+RAGFLOW_BASE_URL = os.getenv("RAGFLOW_BASE_URL", "http://localhost").strip().rstrip("/")
+RAGFLOW_API_KEY = os.getenv("RAGFLOW_API_KEY", "").strip()
+RAGFLOW_DATASET_ID = os.getenv("RAGFLOW_DATASET_ID", "").strip()
+RAGFLOW_SUBJECT = os.getenv("RAGFLOW_SUBJECT", "物理").strip()
+
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
+DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").strip().rstrip("/")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip()
+
+RETRIEVAL_PATH = "/api/v1/retrieval"
+TIMEOUT = 60
+
+# 学段阶梯（由低到高）。自适应阶梯检索：允许检索「所选学段及以下」的内容，
+# 这样高三学生忘了初中公式也能被复习到，而不是直接拒答。
+GRADE_LEVELS = ["七年级", "八年级", "九年级", "高一", "高二", "高三", "大学"]
+
+class SolveError(RuntimeError):
+    """带上下文的可读错误，方便直接在 Streamlit 里展示。"""
+
+# ==================== 小工具 ====================
+def _clean_key(raw: str) -> str:
+    """去掉引号、换行、以及误粘贴进来的 'Bearer ' 前缀。"""
+    key = (raw or "").strip().strip('"').strip("'").strip()
+    if key.lower().startswith("bearer "):
+        key = key[7:].strip()
+    # 只保留可见 ASCII，杜绝 \r \n \t
+    return "".join(ch for ch in key if 33 <= ord(ch) <= 126)
+
+def _mask(key: str) -> str:
+    return f"{key[:12]}...(共 {len(key)} 字符)" if key else "<空>"
+
+def _auth_headers(api_key: str, extra: dict[str, str] | None = None) -> dict[str, str]:
+    """唯一的认证入口：Authorization: Bearer <key>。"""
+    key = _clean_key(api_key)
+    if not key:
+        raise SolveError(
+            "RAGFlow API Key 为空。请在 RAGFlow 右上角头像 → API → API Key 复制，"
+            "并设置环境变量 RAGFLOW_API_KEY。"
+        )
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    if extra:
+        headers.update(extra)
+    return headers
+
+def _raise_for_status(resp: requests.Response, service: str) -> None:
+    """统一的失败处理：打印服务端原文，再抛异常。"""
+    if resp.status_code < 400:
+        return
+    body = resp.text[:3000]
+    print(f"[solver][{service}] HTTP {resp.status_code} 响应原文:\n{body}")
+    if resp.status_code == 401:
+        raise SolveError(
+            f"{service} 返回 401 认证失败。已发送的 Key: {_mask(_clean_key(RAGFLOW_API_KEY))}。\n"
+            "排查顺序：\n"
+            "1) Header 必须是 'Authorization: Bearer <key>'，Bearer 后只能有一个空格；\n"
+            "2) Key 不能带空格/换行/引号（服务端是数据库精确匹配，不做 strip）；\n"
+            "3) 确认 Key 未被重置过，且属于这台 RAGFlow 实例；\n"
+            f"4) 确认 {RETRIEVAL_PATH} 路径正确。服务端原文：{body}"
+        )
+    if resp.status_code == 404:
+        raise SolveError(
+            f"{service} 返回 404：路径不存在。请确认地址是 http://localhost"
+            f"（不要带 /api/v1 前缀，本函数会自动拼 {RETRIEVAL_PATH}）。服务端原文：{body}"
+        )
+    raise SolveError(f"{service} 返回 HTTP {resp.status_code}。服务端原文：{body}")
+
+def _load_json(raw: str) -> dict[str, Any]:
+    """容忍 ```json 包裹、前后解释文字，尽量抠出第一个 JSON 对象。"""
+    text = raw.strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.M)
+    text = re.sub(r"\s*```$", "", text, flags=re.M).strip()
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", text, flags=re.S)
+        if not match:
+            raise SolveError(f"DeepSeek 没有返回 JSON。原始输出：{raw[:800]}")
+        try:
+            obj = json.loads(match.group(0))
+        except json.JSONDecodeError as exc:
+            raise SolveError(f"DeepSeek 返回的 JSON 无法解析（{exc}）。原始输出：{raw[:800]}")
+    if not isinstance(obj, dict):
+        raise SolveError(f"DeepSeek 返回的 JSON 不是对象：{raw[:800]}")
+    return obj
+
+# ==================== 1. RAGFlow 检索 ====================
+def get_allowed_grades(target_grade: str) -> list[str]:
+    """返回「所选学段及以下」的学段列表，用于阶梯检索。
+
+    例：九年级 -> ["七年级", "八年级", "九年级"]；大学 -> 全部学段。
+    目标学段不在阶梯中时，只返回它自身，保证过滤条件不凭空扩大。
+    空字符串返回空列表，调用方据此跳过学段过滤。
+    """
+    grade = (target_grade or "").strip()
+    if not grade:
+        return []
+    if grade not in GRADE_LEVELS:
+        return [grade]
+    return GRADE_LEVELS[: GRADE_LEVELS.index(grade) + 1]
+
+
+def grade_of_document(title: str) -> str:
+    """从知识库文档标题（形如 ``八年级_速度公式.md``）里取出学段。"""
+    for grade in GRADE_LEVELS:
+        if title.startswith(grade + "_"):
+            return grade
+    return ""
+
+
+def retrieve(
+    question: str,
+    grade: str,
+    *,
+    base_url: str | None = None,
+    api_key: str | None = None,
+    dataset_id: str | None = None,
+    top_k: int = 5,
+    use_grade_filter: bool = True,
+) -> list[dict[str, Any]]:
+    """POST http://localhost/api/v1/retrieval，返回标准化后的 chunks。
+
+    use_grade_filter=True 时启用「自适应阶梯检索」：把所选学段及以下的全部
+    学段作为 OR 条件下推，服务端折算成 doc_ids 做检索前硬过滤。
+    这样越级内容（比目标学段高）仍被拦截，但低学段基础公式可以召回。
+    """
+    base = (base_url or RAGFLOW_BASE_URL).strip().rstrip("/")
+    ds_id = (dataset_id or RAGFLOW_DATASET_ID).strip()
+    if not ds_id:
+        raise SolveError("知识库 dataset_id 为空。请在 RAGFlow 知识库页面 URL 里复制 dataset_id。")
+
+    payload: dict[str, Any] = {
+        "dataset_ids": [ds_id],
+        "question": question,
+        "page": 1,
+        "page_size": int(top_k),
+        "similarity_threshold": 0.05,
+        "vector_similarity_weight": 0.3,
+    }
+    if use_grade_filter:
+        allowed_grades = get_allowed_grades(grade)
+        if allowed_grades:
+            # 阶梯检索：logic 必须是 or，每个允许的学段一个 is 条件。
+            # 不再附带 subject 条件——整个库都是物理，用 or 更简洁，
+            # 也避免 subject 取值不一致时把整条过滤链拖垮。
+            payload["metadata_condition"] = {
+                "logic": "or",
+                "conditions": [
+                    {"name": "grade", "comparison_operator": "is", "value": g}
+                    for g in allowed_grades
+                ],
+            }
+
+    url = f"{base}{RETRIEVAL_PATH}"
+    headers = _auth_headers(api_key if api_key is not None else RAGFLOW_API_KEY)
+    print(
+        f"[solver] POST {url} | dataset={ds_id} | grade={grade} | "
+        f"filter={use_grade_filter} | allowed={get_allowed_grades(grade) if use_grade_filter else '-'}"
+    )
+
+    try:
+        resp = requests.post(url, json=payload, headers=headers, timeout=TIMEOUT)
+    except requests.RequestException as exc:
+        raise SolveError(
+            f"无法连接 RAGFlow：{url}（{exc!r}）。"
+            "确认 docker 容器已启动、80 端口可访问、没有被代理拦截。"
+        )
+
+    print(f"[solver] 检索响应 HTTP {resp.status_code}")
+    _raise_for_status(resp, "RAGFlow")
+
+    try:
+        body = resp.json()
+    except ValueError as exc:
+        raise SolveError(f"RAGFlow 响应不是 JSON（{exc}）。原文：{resp.text[:800]}")
+
+    if body.get("code") != 0:
+        raise SolveError(
+            f"RAGFlow 业务错误 code={body.get('code')} message={body.get('message')}。"
+            f"原文：{resp.text[:800]}"
+        )
+
+    raw_chunks = (body.get("data") or {}).get("chunks") or []
+    chunks: list[dict[str, Any]] = []
+    for item in raw_chunks:
+        content = (item.get("content") or item.get("content_with_weight") or "").strip()
+        if not content:
+            continue
+        chunks.append(
+            {
+                "content": content,
+                # 该接口会把 doc_id 重命名为 document_id、docnm_kwd 重命名为 document_keyword
+                "doc_id": item.get("document_id") or item.get("doc_id") or "",
+                "title": item.get("document_keyword") or item.get("docnm_kwd") or "",
+                "similarity": item.get("similarity", item.get("vector_similarity", 0.0)),
+            }
+        )
+    print(f"[solver] 命中 {len(chunks)} 个 chunk")
+    return chunks
+
+# ==================== 2. AST 白名单求值（不执行任何 eval） ====================
+_BIN_OPS: dict[type, Any] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+}
+_UNARY_OPS: dict[type, Any] = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+_MAX_EXPR_LEN = 300
+_MAX_EXPONENT = 10
+
+
+def compute(expression: str, variables: dict[str, Any]) -> float:
+    """把 LLM 给出的表达式解析成 AST，只对白名单节点求值。
+
+    安全边界：
+    - 只允许 Constant(数字) / Name(变量) / BinOp(+ - * / **) / UnaryOp(+ -)；
+    - Call / Attribute / Subscript / Lambda / 比较 / 布尔运算一律拒绝，
+      因此不可能出现 ``__import__``、``os.system``、``().__class__`` 这类注入；
+    - 幂指数上限 10，避免 ``9**9**9`` 这类算力炸弹；
+    - 全程不调用 eval/exec。
+    """
+    if not isinstance(expression, str) or not expression.strip():
+        raise SolveError("模型没有给出可计算的 expression。")
+
+    expr = (
+        expression.replace("×", "*")
+        .replace("÷", "/")
+        .replace("−", "-")
+        .replace("^", "**")
+        .replace("，", "")
+        .replace(",", "")
+    )
+    if len(expr) > _MAX_EXPR_LEN:
+        raise SolveError(f"expression 过长，疑似异常：{expression[:200]}")
+
+    numeric: dict[str, float] = {}
+    for name, value in (variables or {}).items():
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            raise SolveError(f"变量 {name} 的值不是数字：{value!r}")
+        if not math.isfinite(number):
+            raise SolveError(f"变量 {name} 的值不是有限数：{value!r}")
+        numeric[str(name)] = number
+
+    try:
+        tree = ast.parse(expr, mode="eval")
+    except SyntaxError as exc:
+        raise SolveError(f"expression 语法错误：{expr} -> {exc}")
+    except (ValueError, MemoryError) as exc:
+        raise SolveError(f"expression 无法解析：{expr} -> {exc!r}")
+
+    def _eval(node: ast.AST) -> float:
+        if isinstance(node, ast.Expression):
+            return _eval(node.body)
+        if isinstance(node, ast.Constant):
+            if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
+                raise SolveError(f"expression 含非数值常量：{node.value!r}")
+            return float(node.value)
+        if isinstance(node, ast.Name):
+            if node.id not in numeric:
+                raise SolveError(
+                    f"expression 引用了未提供的变量 '{node.id}'；"
+                    f"已提供的变量：{sorted(numeric)}"
+                )
+            return numeric[node.id]
+        if isinstance(node, ast.BinOp):
+            op = _BIN_OPS.get(type(node.op))
+            if op is None:
+                raise SolveError(f"expression 使用了不允许的运算符：{type(node.op).__name__}")
+            left, right = _eval(node.left), _eval(node.right)
+            if isinstance(node.op, ast.Pow) and abs(right) > _MAX_EXPONENT:
+                raise SolveError(f"幂指数 {right} 超出上限 {_MAX_EXPONENT}，已拒绝")
+            return op(left, right)
+        if isinstance(node, ast.UnaryOp):
+            op = _UNARY_OPS.get(type(node.op))
+            if op is None:
+                raise SolveError(f"expression 使用了不允许的一元运算符：{type(node.op).__name__}")
+            return op(_eval(node.operand))
+        raise SolveError(f"expression 含不允许的语法节点：{type(node).__name__}，已拒绝")
+
+    value = float(_eval(tree))
+    if not math.isfinite(value):
+        raise SolveError("计算结果不是有限数值。")
+    return value
+
+# ==================== 3. DeepSeek 调用 ====================
+EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做计算。
+规则：
+1. 只能使用 <retrieved_formulas> 中出现的公式，禁止补充更高学段公式（如能量守恒、动量定理、微积分、矢量分解）。
+2. 数值一律换算到 SI 单位（m, s, kg, N, J, W, m/s, m/s^2）。
+3. 只输出一个 json 对象，不要任何解释文字、不要 Markdown 代码块。
+
+输出结构：
+{
+  "refuse": null,
+  "formula_ref": "所用片段对应的 doc_id",
+  "formula": "从片段中抄录的公式原文",
+  "known": [{"symbol": "v", "value": 10, "unit": "m/s", "meaning": "速度"}],
+  "expression": "v*t",
+  "variables": {"v": 10, "t": 3},
+  "target_unit": "m"
+}
+
+expression 只允许 + - * / ** ( ) 和 variables 里出现的变量名。
+如果片段不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
+
+EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。请输出中文 Markdown 分步解析，共五步：
+① 已知量 ② 公式选择（附 doc_id） ③ 代入 ④ 计算结果 ⑤ 结论与单位。
+硬性要求：数值只能照抄 <tool_result>，禁止改动、禁止重算、禁止引入 <plan> 和 <tool_result> 之外的新数字。
+只使用 <plan> 中记录的公式，不得引入其他学段公式。
+如果检索到的公式来自【低于当前用户学段】的教材，请务必先说明："这是一道需要用到【X年级】基础知识的题目，为你复习一下相关公式："，然后再进行解答。
+判断依据：检索片段标注了「来源学段」，请与 <grade> 中用户当前学段比较；来源学段更低时才加这句复习提示，同一学段不要加。"""
+
+def _deepseek(
+    messages: list[dict[str, str]],
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    json_mode: bool = False,
+    temperature: float = 0.0,
+) -> str:
+    key = _clean_key(api_key if api_key is not None else DEEPSEEK_API_KEY)
+    if not key:
+        raise SolveError("DeepSeek API Key 为空。请设置环境变量 DEEPSEEK_API_KEY。")
+
+    base = (base_url or DEEPSEEK_BASE_URL).strip().rstrip("/")
+    url = f"{base}/chat/completions"
+    payload: dict[str, Any] = {
+        "model": model or DEEPSEEK_MODEL,
+        "messages": messages,
+        "temperature": temperature,
+        "stream": False,
+    }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    print(f"[solver] POST {url} | model={payload['model']} | json_mode={json_mode}")
+
+    try:
+        resp = requests.post(url, json=payload, headers=headers, timeout=TIMEOUT)
+    except requests.RequestException as exc:
+        raise SolveError(f"无法连接 DeepSeek：{url}（{exc!r}）")
+
+    print(f"[solver] DeepSeek 响应 HTTP {resp.status_code}")
+    _raise_for_status(resp, "DeepSeek")
+
+    try:
+        body = resp.json()
+    except ValueError as exc:
+        raise SolveError(f"DeepSeek 响应不是 JSON（{exc}）。原文：{resp.text[:800]}")
+
+    choices = body.get("choices") or []
+    if not choices:
+        raise SolveError(f"DeepSeek 返回空 choices。原文：{resp.text[:800]}")
+    content = (choices[0].get("message") or {}).get("content") or ""
+    if not content.strip():
+        raise SolveError(f"DeepSeek 返回空 content。原文：{resp.text[:800]}")
+    return content
+
+# ==================== 4. 编排 ====================
+def _format_chunks(chunks: list[dict[str, Any]]) -> str:
+    """把检索片段渲染给大模型，并显式标注片段来源学段。
+
+    标注来源学段是为了让模型能判断「这段公式是否低于用户当前学段」，
+    从而触发 EXPLAIN_SYSTEM 里的复习提示；否则模型无从比较。
+    """
+    blocks = []
+    for i, c in enumerate(chunks):
+        source_grade = grade_of_document(c.get("title") or "") or "未知"
+        blocks.append(
+            f"[{i + 1}] doc_id={c['doc_id']} | 来源学段={source_grade} | {c['title']}\n{c['content']}"
+        )
+    return "\n\n".join(blocks)
+
+def solve(
+    question: str,
+    grade: str,
+    *,
+    base_url: str | None = None,
+    api_key: str | None = None,
+    dataset_id: str | None = None,
+    deepseek_key: str | None = None,
+    subject: str = RAGFLOW_SUBJECT,
+    top_k: int = 5,
+    use_grade_filter: bool = True,
+) -> dict[str, Any]:
+    """检索 → 抽参数 → 本地计算 → 生成解析。失败直接抛 SolveError。"""
+    question = (question or "").strip()
+    grade = (grade or "").strip()
+    if not question:
+        raise SolveError("问题为空。")
+    if not grade:
+        raise SolveError("年级为空。")
+
+    chunks = retrieve(
+        question,
+        grade,
+        base_url=base_url,
+        api_key=api_key,
+        dataset_id=dataset_id,
+        top_k=top_k,
+        use_grade_filter=use_grade_filter,
+    )
+
+    base_trace: dict[str, Any] = {
+        "grade": grade,
+        "subject": subject,
+        "gate": (
+            "manual:or(阶梯检索：所选学段及以下)" if use_grade_filter else "disabled"
+        ),
+        "allowed_grades": get_allowed_grades(grade) if use_grade_filter else [],
+        "chunks": len(chunks),
+    }
+    if not chunks:
+        return {
+            "answer": (
+                f"在【{grade}】及以下学段中都没有检索到可用公式，已按约束拒答。\n\n"
+                "如果确信知识库里有内容，请检查：① 文档 metadata 的 grade 取值是否与下拉框完全一致；"
+                "② 文档是否已完成解析并设为可用。"
+            ),
+            "plan": None,
+            "value": None,
+            "unit": "",
+            "chunks": [],
+            "trace": base_trace,
+        }
+
+    block = _format_chunks(chunks)
+    extract_user = (
+        f"<grade>{grade}</grade>\n"
+        f"<subject>{subject}</subject>\n"
+        f"<retrieved_formulas>\n{block}\n</retrieved_formulas>\n"
+        f"<question>{question}</question>\n"
+        "请输出参数抽取 json。"
+    )
+    raw_plan = _deepseek(
+        [
+            {"role": "system", "content": EXTRACT_SYSTEM},
+            {"role": "user", "content": extract_user},
+        ],
+        api_key=deepseek_key,
+        json_mode=True,
+    )
+    plan = _load_json(raw_plan)
+
+    if plan.get("refuse"):
+        return {
+            "answer": str(plan["refuse"]),
+            "plan": plan,
+            "value": None,
+            "unit": "",
+            "chunks": chunks,
+            "trace": {**base_trace, "refuse": True},
+        }
+
+    value = compute(plan.get("expression", ""), plan.get("variables") or {})
+    unit = str(plan.get("target_unit", "") or "")
+
+    explain_user = (
+        f"<grade>{grade}</grade>\n"
+        f"<plan>{json.dumps(plan, ensure_ascii=False)}</plan>\n"
+        f"<tool_result>{value} {unit}</tool_result>\n"
+        f"<question>{question}</question>"
+    )
+    try:
+        answer = _deepseek(
+            [
+                {"role": "system", "content": EXPLAIN_SYSTEM},
+                {"role": "user", "content": explain_user},
+            ],
+            api_key=deepseek_key,
+            json_mode=False,
+        )
+    except SolveError as exc:
+        # 讲解层失败也不能让用户看到空结果：降级成模板，数值仍来自本地计算
+        print(f"[solver] 讲解生成失败，使用模板降级：{exc}")
+        known = "、".join(
+            f"{k.get('symbol')}={k.get('value')}{k.get('unit', '')}"
+            for k in (plan.get("known") or [])
+            if isinstance(k, dict)
+        )
+        answer = (
+            f"**① 已知量**：{known or '见检索片段'}\n\n"
+            f"**② 公式**（{plan.get('formula_ref', '')}）：{plan.get('formula', '')}\n\n"
+            f"**③ 代入**：`{plan.get('expression', '')}`\n\n"
+            f"**④ 计算结果**：{value}\n\n"
+            f"**⑤ 结论**：{value} {unit}"
+        )
+
+    return {
+        "answer": answer,
+        "plan": plan,
+        "value": value,
+        "unit": unit,
+        "chunks": chunks,
+        "trace": {
+            **base_trace,
+            "formula_ref": plan.get("formula_ref"),
+            "formula": plan.get("formula"),
+            "expression": plan.get("expression"),
+            "variables": plan.get("variables"),
+            "tool_result": value,
+            "target_unit": unit,
+        },
+    }
+
+if __name__ == "__main__":
+    import sys
+
+    q = sys.argv[1] if len(sys.argv) > 1 else "一个物体以 10 m/s 匀速运动 3 秒，求路程"
+    g = sys.argv[2] if len(sys.argv) > 2 else "八年级"
+    try:
+        result = solve(q, g)
+    except SolveError as err:
+        print("调用失败：")
+        print(err)
+        raise SystemExit(1)
+    print("\n===== 解答 =====\n")
+    print(result["answer"])
+    print("\n===== 溯源 =====\n")
+    print(json.dumps(result["trace"], ensure_ascii=False, indent=2))
