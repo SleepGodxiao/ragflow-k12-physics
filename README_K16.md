@@ -3,9 +3,11 @@
 > **命名说明**：项目原名「K12 物理分年级检索」。因实际语料覆盖到大学物理，超出 K12（Kindergarten–12th grade，即幼儿园至高三）范围，自 2026-11-11 起更名为 **K-16**（Kindergarten through 16th grade，即幼儿园至大学本科）。
 > Gitee 仓库名仍为 `ragflow-k12-physics`，保持不变以免影响克隆地址；RAGFlow 内的数据集名 `K12_Physics_All_Grades` 亦为历史命名，未改动。
 
-在 [RAGFlow](https://github.com/infiniflow/ragflow) 通用 RAG 系统之上做的最小侵入式垂直化改造：为 K-16 物理学科检索增加**年级 / 学科门控**，在检索前把元数据条件折算为 `doc_ids` 做硬过滤，消除「跨年级课程泄漏」。
+在 [RAGFlow](https://github.com/infiniflow/ragflow) 通用 RAG 系统之上做的垂直化改造：为 K-16 物理学科检索增加**学段门控（阶梯式）**，并补建**结构化物理模型库**与**数值确定性解题链路**。
 
-> 本项目是 RAGFlow 的分支扩展，上游通用能力（通用问答、检索、Agent、解析等）保持原样，改造仅集中在 3 个业务文件、单一注入点。
+一句话定位：**内容不越级、公式可计算、结论可溯源。**
+
+> 本项目是 RAGFlow 的分支扩展，上游通用能力（通用问答、检索、Agent、解析等）保持原样，**上游改造仅集中在 3 个业务文件**；解题链路、模型库与评估体系以独立模块形式新增。
 
 ---
 
@@ -13,18 +15,34 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 基座 | RAGFlow（Quart + Peewee + ES/Infinity 检索引擎） |
-| 垂直场景 | K-16 物理学科问答（八年级 / 九年级） |
-| 核心改造 | 文档级 `grade` / `subject` 元数据 + 检索前硬过滤（push-down） |
+| 基座 | RAGFlow（**Quart** 异步 ASGI + Peewee + ES/Infinity 检索引擎） |
+| 垂直场景 | K-16（七年级至大学）物理学科检索与解题 |
+| 上游改造 | 文档级 `grade` / `subject` 元数据 + 检索前硬过滤（push-down） |
 | 注入点 | `api/db/services/dialog_service.py::async_ask` |
-| 改动规模 | 3 个业务文件，45 行新增，0 行底检索引擎改动 |
-| 评估方式 | 纯内存离线脚本（10 知识点 × 10 问题），可复现、可回归 |
+| 改动规模 | **3 个业务文件、45 行新增、0 行检索引擎改动** |
+| 知识库规模 | **1269 文档 / 1272 chunks**（七 2 / 八 351 / 九 360 / 高一 161 / 高二 183 / 高三 210 / 大学 2） |
+| 模型库 | **30 个结构化物理模型**（P0 4 / P1 10 / P2 16） |
+| 解题链路 | 检索 + 模型匹配 → DeepSeek 抽参 → **AST 白名单求值** → 五步解析 |
+| 评估方式 | **真实检索接口**：20 题评测集（6 题 held-out），三项指标 + 四类失败归因 |
 
-改造文件：
+### 上游改造的三个文件
 
-- [dialog_service.py](file:///s:/ai/ragflow-dev-20260916/api/db/services/dialog_service.py#L1705-L1721) —— 新增 `_build_subject_grade_gate()`，并在 `async_ask` 中串联门控
-- [search_api.py](file:///s:/ai/ragflow-dev-20260916/api/apps/restful_apis/search_api.py#L219-L223) —— 检索接口透传请求级 `grade` / `subject`
-- [bot_api.py](file:///s:/ai/ragflow-dev-20260916/api/apps/restful_apis/bot_api.py#L324-L328) —— 对话接口透传请求级 `grade` / `subject`
+- [dialog_service.py](api/db/services/dialog_service.py) —— 新增 `_build_subject_grade_gate()`，在 `async_ask` 中串联门控
+- [search_api.py](api/apps/restful_apis/search_api.py) —— 检索接口透传请求级 `grade` / `subject`
+- [bot_api.py](api/apps/restful_apis/bot_api.py) —— 对话接口透传请求级 `grade` / `subject`
+
+### 新增模块
+
+| 路径 | 作用 |
+| --- | --- |
+| `mvp/solver.py` | 阶梯检索 + 模型匹配 + 抽参 + AST 求值 + 分步解析 |
+| `mvp/app.py` | Streamlit 演示前端 |
+| `kb_models/models.json` | 30 个物理模型（条件 / 方程 / 变量 / 先修 / 不适用条件 / 触发词） |
+| `kb_models/eval_set.json` | 20 题分层评测集（含 6 题 held-out） |
+| `kb_models/coverage_snapshot.md` | 1269 个知识点文档的公式覆盖盘点 |
+| `prepare_physics_kb_v2.py` | 从 `aliases` / `annotations` 生成带公式正文的知识点文档 |
+| `rebuild_kb.py` / `wait_and_verify.py` | 知识库重建（删→传→补元数据→解析）与解析校验 |
+| `eval_real.py` | 真实检索评估脚本 |
 
 ---
 
@@ -36,9 +54,17 @@
 - 「热量」在八年级是热学概念，在九年级是焦耳定律；
 - 「力」「运动」「能量」等词在初高中教材中反复出现，向量空间里天然邻近。
 
-结果：八年级学生提问「电流和电压是什么关系」，系统会召回九年级的欧姆定律、焦耳定律，甚至高中内容。答案本身语法通顺、引经据典，但**超出学段**——对自学者是误导，对教学场景是硬伤。
+结果：八年级学生提问「电流和电压是什么关系」，系统会召回九年级的欧姆定律、焦耳定律，甚至高中内容。答案语法通顺、引经据典，但**超出学段**——对自学者是误导，对教学场景是硬伤。
 
 这类问题无法靠调 `similarity_threshold` 或换 embedding 模型解决：泄漏片段的语义相似度本来就高，**问题不在排序，而在候选集**。
+
+### 第二个痛点：知识点库回答不了应用题
+
+实测发现：1269 个知识点文档中**仅 13.4%（170 个）**的 `aliases` 含公式线索。30 个教材主干模型里有 **4 个「有概念无公式」**（机械能守恒 13 条匹配、0 条含公式）。
+
+因此「光滑斜面下滑求速度」这类题会出现：**检索命中了，但片段里没有可计算的公式**，模型只能按约束拒答。
+
+→ 这就是**模型库**存在的理由：把公式从"教学描述"里剥离出来，组织成结构化、可计算的方程。
 
 ---
 
@@ -48,17 +74,18 @@
 
 1. **先收窄，再检索**：把学段约束表达成候选集约束（`doc_ids`），而不是检索后的重排序或 prompt 约束。
 2. **零侵入检索引擎**：不碰向量库 schema、不改编排器、不改 `retriever.retrieval()` 签名，复用 RAGFlow 已有的元数据过滤设施。
-3. **可降级**：没有年级信息时行为与上游完全一致，通用问答不受影响。
+3. **数值与生成分离**：大模型只负责抽参与表达，**数值唯一来源是本地 AST 求值器**。
+4. **可降级**：没有年级信息时行为与上游完全一致，通用问答不受影响。
 
 ### 3.2 数据流
 
 ```mermaid
 flowchart TD
-    A[请求: question + grade/subject] --> B{_build_subject_grade_gate}
-    B -->|无年级无学科| C[返回 None · 不门控]
-    B -->|有年级/学科| D[manual 形态 meta_data_filter<br/>logic=and, grade=八年级, subject=物理]
+    A[请求: question + grade] --> B{_build_subject_grade_gate}
+    B -->|无年级| C[返回 None · 不门控]
+    B -->|有年级| D[manual filter<br/>logic=or, grade in 阶梯学段]
     E[已有 meta_data_filter<br/>auto / semi_auto / manual] --> F[apply_meta_data_filter]
-    D --> G[apply_meta_data_filter<br/>年级门控]
+    D --> G[apply_meta_data_filter<br/>学段门控]
     F -->|base_doc_ids| G
     G --> H[元数据索引 push-down<br/>ES / Infinity / GaussDB]
     H -->|不支持则回退| I[内存 meta_filter 精确过滤]
@@ -66,7 +93,14 @@ flowchart TD
     I --> J
     J --> K[retriever.retrieval doc_ids=...]
     C --> K
-    K --> L[召回结果只含目标学段]
+    K --> L[召回片段]
+    L --> M[模型库匹配<br/>学段 + trigger/exclude]
+    M --> N[候选模型方程]
+    L --> O[抽参 Prompt]
+    N --> O
+    O --> P[DeepSeek 输出 JSON]
+    P --> Q[AST 白名单求值]
+    Q --> R[DeepSeek 生成五步解析]
 ```
 
 ### 3.3 关键实现
@@ -87,26 +121,44 @@ def _build_subject_grade_gate(search_config: dict) -> dict | None:
     return {"method": "manual", "logic": "and", "manual": conditions}
 ```
 
-三个值得说明的工程决策：
+五个值得说明的工程决策：
 
 **① 串联而非合并 filter 列表。**
-最直接的做法是把 `grade` 条件塞进已有的 `meta_data_filter["manual"]`。但上游的 `method` 可能是 `auto` / `semi_auto`，这两种模式下 `manual` 列表根本不会被消费，条件会**静默失效**（不报错、不生效，最难排查的一类 bug）。因此这里改为顺序调用两次 `apply_meta_data_filter`，第二次以上一次输出的 `doc_ids` 作为 `base_doc_ids`，无论原有方法是什么都能正确收窄。
+最直接的做法是把 `grade` 条件塞进已有的 `meta_data_filter["manual"]`。但上游的 `method` 可能是 `auto` / `semi_auto`，这两种模式下 `manual` 列表根本不会被消费，条件会**静默失效**（不报错、不生效，最难排查的一类 bug）。因此改为顺序调用两次 `apply_meta_data_filter`，第二次以上一次输出的 `doc_ids` 作为 `base_doc_ids`。
 
 **② 收窄语义，而不是并集。**
-`apply_meta_data_filter` 内部用 `_constrain()` 把过滤命中集与调用方已有的 `base_doc_ids` 求**交集**：元数据过滤只能缩小检索范围，不能放大。这保证了「用户勾选某几个文档 + 选择八年级」时，不会因为元数据命中而越权召回范围外的文档。
+`apply_meta_data_filter` 内部用 `_constrain()` 把过滤命中集与调用方已有的 `base_doc_ids` 求**交集**：元数据过滤只能缩小检索范围，不能放大。
 
 **③ 空结果哨兵 `-999`。**
-当年份条件在知识库中不存在（如传 `高三`），manual 过滤命中 0 条时返回 `["-999"]` 而非空列表。这样检索层拿到的仍是一个合法的 `doc_ids` 参数，会稳定命中 0 条，而不是因为 `[]` / `None` 的语义差异退化成「不过滤」——**宁可零召回，不可全召回**。
+当学段条件在知识库中不存在时，manual 过滤命中 0 条返回 `["-999"]` 而非空列表。这样检索层拿到的仍是一个合法 `doc_ids` 参数，会稳定命中 0 条，而不是因为 `[]` / `None` 的语义差异退化成「不过滤」——**宁可零召回，不可全召回**。
 
-### 3.4 三级回退
+**④ 阶梯检索（`logic: "or"`）。**
+「只允许本学段」在产品上是错的：高三学生忘了初中公式，直接拒答不合理。因此过滤条件改为 **OR 多学段**，允许「所选学段及以下」——高学段仍拦截，低学段可复习。实现见 `mvp/solver.py::get_allowed_grades()`。
+
+> 代价说清楚：这让「防越级」的定义变窄了，从"只允许本学段"变成"只拦更高学段"。代码与文档口径已同步。
+
+**⑤ 上传接口不消费 `meta_fields`（真实踩坑）。**
+最初以为上传文档时带 `meta_fields` 就会写入元数据，结果 1059 个文档的 `meta_fields` 全是 `{}`，门控直接返回 0 条。读 `api/apps/restful_apis/document_api.py` 才确认：**上传接口只读 `request.files`**，只有「更新文档」接口才消费 `meta_fields`。正确做法是上传后调 `PATCH /api/v1/datasets/{id}/documents/metadatas` 批量补写。
+
+### 3.4 三级回退与学段策略
 
 | 优先级 | 来源 | 行为 |
 | --- | --- | --- |
-| 1 | 请求级 `search_config["grade"]` | 按用户当前所选年级过滤 |
-| 2 | 应用/助手配置 `default_grade` | 按应用默认年级过滤 |
+| 1 | 请求级 `search_config["grade"]` | 按用户所选学段（含更低学段）过滤 |
+| 2 | 应用/助手配置 `default_grade` | 按应用默认学段过滤 |
 | 3 | 两者皆无 | 返回 `None`，走上游通用检索 |
 
 学科（`subject`）为可选项，独立叠加，缺省时不参与过滤。
+
+### 3.5 解题链路：数值不由大模型产生
+
+大模型是 token 概率模型，算术对它不是"计算"而是"生成"，数值必然不可靠。因此链路被拆成三段：
+
+1. **抽参**：把题目 + 检索片段 + **模型库候选方程**一起给 DeepSeek，要求只输出 JSON（选哪个模型/公式、变量、表达式、单位）。
+2. **求值**：`expression` + `variables` 交给本地 `compute()`，用 **AST 白名单**求值——只允许 `Constant` / `Name` / `BinOp(+ - * / **)` / `UnaryOp`，函数调用**只放行 `sqrt`**，其余一律拒绝，全程不调用 `eval`。
+3. **表达**：把 plan 与 `tool_result` 回填，让模型写五步解析，且**数值只能照抄 `tool_result`**。
+
+即使第三段失败，也会降级为模板输出，数值仍取自本地——保证「算不出来」不会变成「编一个数出来」。
 
 ---
 
@@ -120,83 +172,141 @@ docker compose -f docker/docker-compose.base.yml up -d   # MySQL / Redis / MinIO
 export PYTHONPATH=$(pwd)
 ```
 
-Windows 下建议直接使用仓库自带的 `.venv`。
+### 4.2 构建知识库（数据管线）
 
-### 4.2 为知识库文档打元数据
+```bash
+# 1) 从 aliases/annotations 生成带公式正文的文档（output: kb_physics_v2/）
+python prepare_physics_kb_v2.py
 
-门控依赖文档级元数据，两个字段必须**精确匹配**（`op = "="`，区分大小写前的字符串相等）：
+# 2) 重建知识库：删除旧文档 → 并发上传 → 按学段补元数据 → 触发解析
+python rebuild_kb.py <RAGFLOW_API_KEY>
+
+# 3) 等待解析并做分学段检索验证
+python wait_and_verify.py <RAGFLOW_API_KEY>
+```
+
+> 注意：`prepare_physics_kb_v2.py` 读取的 `summary` 字段在该数据集中**100% 为空**，因此正文改用 `aliases`（含公式）+ `annotations`（学习目标/先修/误区）+ `textbooks`（教材出处）组装。这是第一版最大的坑——按 `summary` 生成的 1059 个文档全是空壳。
+
+### 4.3 为知识库文档打元数据
+
+门控依赖文档级元数据，两个字段必须**精确匹配**（`op = "="`）：
 
 | 字段 | 示例值 | 是否必填 |
 | --- | --- | --- |
-| `grade` | `八年级` / `九年级` | 开启门控时必填 |
+| `grade` | `八年级` / `九年级` / `高三` | 开启门控时必填 |
 | `subject` | `物理` | 建议填写 |
 
-在 RAGFlow 的「数据集 → 元数据管理」中批量设置，或通过文档元数据 API 写入。**未打标的文档在任何门控下都不会被召回**，这是有意的：门控开启即代表「检索范围由此元数据定义」。
-
-### 4.3 调用
+**必须注意**：上传接口不消费 `meta_fields`，需在上传后调用批量更新接口：
 
 ```bash
-# 检索接口
-curl -X POST http://localhost:9380/api/v1/search/completion \
+curl -X PATCH "http://localhost/api/v1/datasets/<DATASET_ID>/documents/metadatas" \
   -H "Authorization: Bearer <API_KEY>" \
   -H "Content-Type: application/json" \
-  -d '{"search_id":"<SEARCH_ID>","question":"电流跟电压、电阻是什么关系","grade":"八年级","subject":"物理"}'
+  -d '{"selector":{"document_ids":["<DOC_ID>"]},
+       "updates":[{"key":"grade","value":"八年级"},{"key":"subject","value":"物理"}]}'
 ```
+
+**未打标的文档在任何门控下都不会被召回**，这是有意的：门控开启即代表「检索范围由此元数据定义」。
+
+### 4.4 调用
 
 ```bash
-# 对话接口
-curl -X POST http://localhost:9380/api/v1/bot/completion \
+# 检索接口（元数据过滤走 metadata_condition）
+curl -X POST http://localhost/api/v1/retrieval \
   -H "Authorization: Bearer <API_KEY>" \
   -H "Content-Type: application/json" \
-  -d '{"question":"导体中电流与电压的关系","grade":"九年级","subject":"物理"}'
+  -d '{"dataset_ids":["<DATASET_ID>"],
+       "question":"一个物体以 10 m/s 匀速运动 3 秒，求路程",
+       "page_size":5,
+       "metadata_condition":{"logic":"or","conditions":[
+         {"name":"grade","comparison_operator":"is","value":"七年级"},
+         {"name":"grade","comparison_operator":"is","value":"八年级"}]}}'
 ```
 
-### 4.4 验证
+### 4.5 运行演示前端
+
+```powershell
+$env:RAGFLOW_BASE_URL   = "http://localhost"
+$env:RAGFLOW_API_KEY    = "ragflow-..."
+$env:RAGFLOW_DATASET_ID = "<DATASET_ID>"
+$env:DEEPSEEK_API_KEY   = "sk-..."
+python -m streamlit run mvp/app.py
+```
+
+侧边栏可填 RAGFlow 地址 / Key / dataset_id / DeepSeek Key，选择学段后提问；回答下方可展开「检索片段」与「调用溯源」。
+
+### 4.6 验证
 
 ```bash
 # 门控构造 + 元数据折算单测（4 个场景，无需 DB / ES）
 python test_gate.py
 
-# 跨年级泄漏率离线评估（纯内存，无需任何服务）
+# 离线镜像评估（纯内存，无需任何服务）
 python eval_leakage.py
+
+# 真实检索评估（需要 RAGFlow + DeepSeek）
+python eval_real.py                 # 全量 20 题
+python eval_real.py --limit 3       # 试跑 3 题
+python eval_real.py --no-llm        # 只跑检索指标，不消耗 LLM
 ```
 
-`test_gate.py` 覆盖：正常年级、无年级（门控关闭）、知识库不存在的年级（空结果哨兵）、`default_grade` 回退。它把 `kb_ids` 传空列表触发内存元数据回退，因此**不依赖任何外部服务**。
+`eval_real.py` 从 `.secrets/ragflow.key` 与 `.secrets/deepseek.key` 读取密钥（也支持环境变量），密钥目录已在 `.gitignore` 中排除。
 
 ---
 
-## 5. 评估数据
+## 5. 评估数据（真实检索，非仿真）
 
 ### 5.1 评测集
 
-- **知识点**：10 个，八年级 5（牛顿第一定律、二力平衡、压强、浮力、光的反射）+ 九年级 5（欧姆定律、电功率、焦耳定律、串并联电路、电磁感应）。
-- **问题**：10 个，八年级正常题 5 + 九年级题 3 + 跨级混淆题 2。跨级混淆题刻意使用「电流 / 电压 / 电阻 / 热量」等跨学段通用词，模拟真实检索中的语义邻近。
-- **指标定义**：跨年级泄漏率 = 召回的 Top-3 中**存在非提问年级知识点**的问题数 / 该年级问题总数。
+- **规模**：20 题，学段分布 七 2 / 八 4 / 九 4 / 高一 4 / 高二 4 / 高三 2。
+- **题型**：`normal` 10 / `leakage_trap` 5 / `structure_change` 5。
+- **held-out**：**6 题（30%）**，调优期禁用、仅在最终评估运行。
+- **字段**：每题引用模型库 `model_id`（`expected_models` / `forbidden_models`），数值题给出 `expected_answer{value, unit, tolerance}`。
+- **指标定义**：
+  - 泄漏率 = Top-3 中含**高于**目标学段文档的题数 / 参与统计题数
+  - Recall@5 = Top-5 中命中 `expected_models` 对应文档的题数 / 有期望模型的题数
+  - 模型匹配率 = `match_models()` 命中 `expected_models` 的题数 / 有期望模型的题数
+  - 解题正确率 = 最终答案落在容差内的题数 / 数值题数
 
 ### 5.2 结果
 
-| 指标 | 未门控 | 门控后 | 变化 |
+| 指标 | 未门控（A 组） | 阶梯门控（B 组） |
+| --- | --- | --- |
+| 泄漏率（Top-3 含更高学段） | **30.0%**（6/20） | **0.0%**（0/20） |
+| 陷阱题通过率 | — | **5/5** |
+
+三种题型分别看：
+
+| 类型 | 题数 | A 组泄漏 | B 组泄漏 |
 | --- | --- | --- | --- |
-| 八年级问题泄漏率（n=7） | **71.4%**（5/7） | **0.0%**（0/7） | −71.4 pt |
-| 跨级混淆题泄漏率（n=2） | 100%（2/2） | 0%（0/2） | −100 pt |
+| normal | 10 | 1 | **0** |
+| leakage_trap | 5 | **4** | **0** |
+| structure_change | 5 | 1 | **0** |
 
-典型样例（Top-3）：
+### 5.3 公式获取路径（三条通道）
 
-| 问题 | 类型 | 未门控 | 门控后 | 泄漏 |
-| --- | --- | --- | --- | --- |
-| Q1 物体不受外力时为什么保持匀速直线运动 | 八年级 | B1, N1, N3 | B1 | 是 → 否 |
-| Q3 书包带做得宽一些为什么更舒服 | 八年级 | B3, N2, N3 | B3 | 是 → 否 |
-| Q5 平面镜成像有什么特点 | 八年级 | B5, N1 | B5 | 是 → 否 |
-| Q9 电流跟电压、电阻之间是什么定量关系 | 跨级混淆 | N1, N3, N4 | —（0 条） | 是 → 否 |
-| Q10 电流通过导体产生的热量与哪些因素有关 | 跨级混淆 | N3, N1, N4 | —（0 条） | 是 → 否 |
+| 路径 | 命中率 | 说明 |
+| --- | --- | --- |
+| ① RAGFlow 检索片段（Recall@5） | **57.1%**（8/14） | 纯向量检索，受知识点正文质量限制 |
+| ② 模型库规则匹配 | **100.0%**（14/14） | 按学段 + 条件匹配，不依赖 embedding |
+| ③ 任一命中（系统实际能力） | **100.0%**（14/14） | 两条通道取并集 |
+| ④ 端到端解题正确率 | **100.0%**（14/14） | 最终答案落在容差内 |
 
-> `B*` = 八年级知识点，`N*` = 九年级知识点。
+### 5.4 如何解读这组数字
 
-### 5.3 如何解读这组数字
+- **泄漏率归零是结构性结果，不是调优出来的。** 门控把候选集限制在目标学段及以下，跨学段召回在结构上被排除。A 组 30% 的泄漏率证明问题真实存在，B 组 0% 证明门控有效。
+- **陷阱题 A 组泄漏 4/5**，说明这 5 道题设计得准——它们在无过滤时确实会召回高学段内容，而门控全部拦住。
+- **单看检索召回只有 57.1%，但系统实际公式获取率是 100%。** 原因是检索片段多为教学描述、常缺公式本体；模型库作为第二条独立通道补上了这部分。**这是本项目「检索 + 模型」双通道架构的直接证据。**
+- **structure_change 类题 5/5 通过**，说明系统能处理"同一物理模型、条件变化后需换模型"的情况（如粗糙斜面不能用机械能守恒，应改用动能定理）。
 
-- **泄漏率归零是必然的，不是调优出来的。** 门控把候选集限制在目标学段内，跨年级召回在结构上被排除。这份评估真正验证的是：门控确实生效、生效范围正确、且不会误伤同年级召回（八年级 5 题、九年级 3 题的 Top-3 全部保留）。
-- **Q9 / Q10 门控后返回 0 条**，这是预期行为：八年级知识库中确实没有对应知识点，此时正确的产品行为是「不回答 / 提示超出当前学段」，而不是拿九年级内容顶替。
-- **该脚本是仿真评估，不是端到端评测。** 检索层用关键词重叠模拟相似度，数据集规模为 10 × 10，结论用于验证机制而非给出线上指标。若要给出可对外声明的数字，需要接入真实向量库做 A/B。
+### 5.5 局限性（必须如实声明）
+
+- 样本量 20 题，**不足以支撑统计显著性**，仅用于验证机制与做纵向对比。
+- 检索 Recall 与模型匹配采用标题/关键词规则，**非人工标注**，可能低估或高估命中。
+- 模型匹配依赖 `trigger` / `exclude` 关键词，存在误匹配与漏匹配可能，未做人工核验。
+- 正确率仅覆盖 numerical 题；concept 题（如七年级概念题）未判分。
+- held-out 题在调优期间未参与提示或示例注入，但样本量仍小。
+- **早期 `eval_leakage.py` 的 71.4% → 0% 是纯内存仿真（10×10）**，仅验证门控构造逻辑；对外声明的数据以本章的真实检索结果为准。
 
 ---
 
@@ -204,12 +314,14 @@ python eval_leakage.py
 
 | 取舍 | 说明 |
 | --- | --- |
-| 硬过滤 vs 软加权 | 硬过滤可解释、可保证下限；软加权（给跨年级结果降权）会保留少量泄漏，不适合教学场景。 |
+| 硬过滤 vs 软加权 | 硬过滤可解释、可保证下限；软加权（给跨学段结果降权）会保留少量泄漏，不适合教学场景。 |
 | 前置过滤 vs 后置重排 | 前置过滤作用于候选集，成本低且不受 Top-K 截断影响；后置重排无法救回「候选集里根本没有正确答案」的情况。 |
+| 检索 vs 模型库 | 检索覆盖表述多样性，模型库保证公式可计算；两者互补而非替代。**题库被刻意排除在能力层之外**——题目空间无限、公式空间有限，用有限索引无限必然失败。 |
 | 复用现有元数据设施 | 不新建索引、不写新查询 DSL，直接复用 ES/Infinity/GaussDB 的元数据 push-down；后端不支持时自动走内存精确过滤。 |
-| 未打标文档即不可见 | 门控开启后，无 `grade` 元数据的文档不会被召回。这是强约束，需要在入库流程中保证元数据完整性。 |
-| 多值元数据 | 当前用 `=` 精确匹配。若同一文档需覆盖多个年级（如总复习资料），需要改为 `in` 或拆分为多篇文档。 |
+| 未打标文档即不可见 | 门控开启后，无 `grade` 元数据的文档不会被召回。强约束，需在入库流程中保证元数据完整性。 |
+| 多值元数据 | 当前用 `=` 精确匹配 + OR 组合。若同一文档需覆盖多个年级，应由入库流程拆分或使用多值。 |
 | 召回率代价 | 门控会缩小候选池，极端情况下（元数据标错）会导致漏召回；已通过「门控关闭时行为不变」和单测覆盖来限制影响面。 |
+| 不做并发承诺 | 单机 Docker 部署，未做压测。已知瓶颈：embedding 为外部 API（约 5 s/篇）、LLM 调用为延迟大头、`doc_ids` 上千时会形成大 terms 查询。 |
 
 ---
 
@@ -217,10 +329,16 @@ python eval_leakage.py
 
 | 文件 | 作用 |
 | --- | --- |
-| [dialog_service.py](file:///s:/ai/ragflow-dev-20260916/api/db/services/dialog_service.py#L1705-L1721) | 门控构造 + 串联注入 |
-| [metadata_utils.py](file:///s:/ai/ragflow-dev-20260916/common/metadata_utils.py#L153-L277) | 上游元数据过滤：三模式分发、push-down、交集收窄、空结果哨兵 |
-| [doc_metadata_service.py](file:///s:/ai/ragflow-dev-20260916/api/db/services/doc_metadata_service.py#L858-L901) | 元数据索引 push-down 实现（ES / Infinity / GaussDB） |
-| [test_gate.py](file:///s:/ai/ragflow-dev-20260916/test_gate.py) | 门控构造与元数据折算单测（4 场景） |
-| [eval_leakage.py](file:///s:/ai/ragflow-dev-20260916/eval_leakage.py) | 跨年级泄漏率离线评估 |
+| [dialog_service.py](api/db/services/dialog_service.py) | 门控构造 + 串联注入 |
+| [metadata_utils.py](common/metadata_utils.py) | 上游元数据过滤：三模式分发、push-down、交集收窄、空结果哨兵 |
+| [doc_metadata_service.py](api/db/services/doc_metadata_service.py) | 元数据索引 push-down 实现（ES / Infinity / GaussDB） |
+| [mvp/solver.py](mvp/solver.py) | 阶梯检索 + 模型匹配 + AST 求值 + 分步解析 |
+| [mvp/app.py](mvp/app.py) | Streamlit 演示前端 |
+| [kb_models/models.json](kb_models/models.json) | 30 个物理模型（条件/方程/变量/先修/不适用/触发词） |
+| [kb_models/eval_set.json](kb_models/eval_set.json) | 20 题分层评测集 |
+| [kb_models/coverage_snapshot.md](kb_models/coverage_snapshot.md) | 1269 个知识点文档的公式覆盖盘点 |
+| [eval_real.py](eval_real.py) | 真实检索评估（三条通道 + 四类归因） |
+| [test_gate.py](test_gate.py) | 门控构造与元数据折算单测（4 场景） |
+| [eval_leakage.py](eval_leakage.py) | 离线镜像评估（纯内存，仅验证机制） |
 
-上游 RAGFlow 的完整能力、部署方式与 API 文档见 [README.md](file:///s:/ai/ragflow-dev-20260916/README.md) 与 `docs/`。
+上游 RAGFlow 的完整能力、部署方式与 API 文档见 [README.md](README.md) 与 `docs/`。
