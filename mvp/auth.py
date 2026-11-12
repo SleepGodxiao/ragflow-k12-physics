@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS users (
     grade         TEXT NOT NULL,
     role          TEXT NOT NULL DEFAULT 'user',
     is_active     INTEGER NOT NULL DEFAULT 1,
+    session_version INTEGER NOT NULL DEFAULT 0,
     created_at    TEXT NOT NULL,
     last_login_at TEXT
 )
@@ -78,6 +79,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1")
     if "last_login_at" not in cols:
         conn.execute("ALTER TABLE users ADD COLUMN last_login_at TEXT")
+    if "session_version" not in cols:
+        conn.execute(
+            "ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0"
+        )
 
 
 def init_db() -> None:
@@ -231,6 +236,7 @@ def login(username: str, password: str) -> dict:
         "username": row["username"],
         "grade": row["grade"],
         "role": row["role"],
+        "session_version": row["session_version"],
     }
 
 
@@ -258,7 +264,8 @@ def change_own_password(user_id: int, old_password: str, new_password: str) -> N
         raise AuthError("原密码错误。")
     if len(new_password or "") < MIN_PASSWORD_LEN:
         raise AuthError(f"新密码至少 {MIN_PASSWORD_LEN} 位。")
-    _write_password(user_id, new_password)
+    # 自己改密码不递增版本：当前会话继续有效，避免"改完立刻被踢"
+    _write_password(user_id, new_password, bump_version=False)
 
 
 # ---------------- 管理员操作 ----------------
@@ -363,22 +370,34 @@ def admin_set_active(actor_id: int, user_id: int, active: bool) -> None:
     conn = _connect()
     try:
         with conn:
+            # 禁用时同时递增 session_version，让该用户已登录的会话立即失效
             conn.execute(
-                "UPDATE users SET is_active = ? WHERE id = ?", (1 if active else 0, user_id)
+                "UPDATE users SET is_active = ?,"
+                " session_version = session_version + ? WHERE id = ?",
+                (1 if active else 0, 0 if active else 1, user_id),
             )
     finally:
         conn.close()
 
 
-def _write_password(user_id: int, new_password: str) -> None:
+def _write_password(user_id: int, new_password: str, bump_version: bool = True) -> None:
+    """写入新密码。
+
+    bump_version=True 时递增 session_version，使该用户所有已登录会话在下次交互时失效
+    （管理员重置密码走这条路径）。
+    """
     hash_hex, salt_hex = hash_password(new_password)
+    sql = "UPDATE users SET password_hash = ?, salt = ?"
+    params: list = [hash_hex, salt_hex]
+    if bump_version:
+        sql += ", session_version = session_version + 1"
+    sql += " WHERE id = ?"
+    params.append(user_id)
+
     conn = _connect()
     try:
         with conn:
-            conn.execute(
-                "UPDATE users SET password_hash = ?, salt = ? WHERE id = ?",
-                (hash_hex, salt_hex, user_id),
-            )
+            conn.execute(sql, params)
     finally:
         conn.close()
 
@@ -404,6 +423,25 @@ def bootstrap_super_admin(username: str, password: str) -> int:
             conn.close()
         return int(existing["id"])
     return register(username, password, GRADES[-1], role="super_admin")
+
+
+# ---------------- 会话有效性校验 ----------------
+def check_session(user_id: int | None, expected_version: int | None) -> tuple[bool, str]:
+    """校验已登录会话是否仍然有效。返回 (是否有效, 失效原因)。
+
+    失效条件：账号被删除 / 被禁用 / session_version 变化（管理员重置过密码）。
+    前端应在每次 rerun 时调用，失效即强制登出。
+    """
+    if user_id is None:
+        return False, "未登录。"
+    user = get_user(user_id)
+    if user is None:
+        return False, "账号不存在。"
+    if not user.get("is_active", 1):
+        return False, "你的账号已被管理员禁用，请联系管理员。"
+    if expected_version is not None and user["session_version"] != expected_version:
+        return False, "密码已被管理员重置，请使用新密码重新登录。"
+    return True, ""
 
 
 # ---------------- 展示辅助 ----------------

@@ -156,6 +156,42 @@ check("verify_password 正确", auth.verify_password("same-password", h1, s1))
 check("verify_password 错误密码返回 False", not auth.verify_password("bad", h1, s1))
 check("count_super_admins 统计正确", auth.count_super_admins() == 1, f"n={auth.count_super_admins()}")
 
+
+print("\n=== 10. 会话有效性（强制退出机制） ===")
+root_login = auth.login("root", "rootpass1")
+root_v = root_login["session_version"]
+ok, reason = auth.check_session(root_id, root_v)
+check("正常会话有效", ok, reason)
+
+victim_id = auth.admin_create_user(root_id, "victim", "victim123", "八年级", "user")
+victim_v = auth.login("victim", "victim123")["session_version"]
+ok, _ = auth.check_session(victim_id, victim_v)
+check("重置前会话有效", ok)
+
+auth.admin_reset_password(root_id, victim_id, "newvictim1")
+ok, reason = auth.check_session(victim_id, victim_v)
+check("管理员重置密码后旧会话失效", not ok and "重置" in reason, reason)
+
+victim_v2 = auth.login("victim", "newvictim1")["session_version"]
+check("用新密码登录后版本递增", victim_v2 > victim_v, f"{victim_v} -> {victim_v2}")
+ok, _ = auth.check_session(victim_id, victim_v2)
+check("新会话有效", ok)
+
+auth.admin_set_active(root_id, victim_id, False)
+ok, reason = auth.check_session(victim_id, victim_v2)
+check("管理员禁用账号后会话失效", not ok and "禁用" in reason, reason)
+
+auth.admin_set_active(root_id, victim_id, True)
+auth.admin_delete_user(root_id, victim_id)
+ok, reason = auth.check_session(victim_id, victim_v2)
+check("账号被删除后会话失效", not ok and "不存在" in reason, reason)
+
+chg_id = auth.register("selfchg", "selfpass1", "八年级")
+chg_v = auth.login("selfchg", "selfpass1")["session_version"]
+auth.change_own_password(chg_id, "selfpass1", "selfpass2")
+ok, _ = auth.check_session(chg_id, chg_v)
+check("自己改密码后当前会话仍有效（不踢自己）", ok)
+
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")
 if failed:

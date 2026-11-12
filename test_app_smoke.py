@@ -42,13 +42,16 @@ adm_id = auth.register("viewer", "viewpass1", "八年级", role="admin")
 root_id = auth.register("root", "rootpass1", "高三", role="super_admin")
 
 
-def make_app(role: str, user_id: int, username: str, grade: str) -> AppTest:
+def make_app(
+    role: str, user_id: int, username: str, grade: str, session_version: int = 0
+) -> AppTest:
     at = AppTest.from_file("mvp/app.py", default_timeout=90)
     at.session_state["authenticated"] = True
     at.session_state["user_id"] = user_id
     at.session_state["username"] = username
     at.session_state["grade"] = grade
     at.session_state["role"] = role
+    at.session_state["session_version"] = session_version
     at.run()
     return at
 
@@ -97,6 +100,21 @@ labels3 = [b.label for b in at3.button]
 check("有「创建用户」入口", "创建用户" in labels3, f"buttons={labels3}")
 check("有「删除用户」入口", "删除用户" in labels3, f"buttons={labels3}")
 check("有「重置密码」入口", "重置密码" in labels3, f"buttons={labels3}")
+
+
+print("\n=== 5. 会话失效被强制登出 ===")
+at4 = make_app("user", stu_id, "alice", "八年级", session_version=99999)
+check("执行无异常", not at4.exception, str(at4.exception[0]) if at4.exception else "")
+check("失效会话的 authenticated 被清除", not at4.session_state["authenticated"])
+labels4 = [b.label for b in at4.button]
+check("回到登录页（无「开始解题」）", "开始解题" not in labels4, f"buttons={labels4}")
+warns = [str(w.value) for w in at4.warning]
+check("显示会话失效原因", any("会话已失效" in w for w in warns), f"warnings={warns}")
+
+print("\n=== 6. 正常会话不受影响 ===")
+at5 = make_app("user", stu_id, "alice", "八年级", session_version=0)
+check("正常会话保持登录", bool(at5.session_state["authenticated"]))
+check("正常会话有「开始解题」", "开始解题" in [b.label for b in at5.button])
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")

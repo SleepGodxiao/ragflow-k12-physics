@@ -25,7 +25,14 @@ ROLE_LABELS = auth.ROLE_LABELS
 st.set_page_config(page_title="K12 物理自适应辅导系统", page_icon="🧪", layout="wide")
 
 # ---------------- 会话状态 ----------------
-_EMPTY = {"authenticated": False, "user_id": None, "username": "", "grade": "", "role": ""}
+_EMPTY = {
+    "authenticated": False,
+    "user_id": None,
+    "username": "",
+    "grade": "",
+    "role": "",
+    "session_version": 0,
+}
 for _k, _v in _EMPTY.items():
     st.session_state.setdefault(_k, _v)
 
@@ -43,6 +50,7 @@ def _do_login(username: str, password: str) -> None:
         username=user["username"],
         grade=user["grade"],
         role=user["role"],
+        session_version=user["session_version"],
     )
     st.rerun()
 
@@ -50,11 +58,39 @@ def _do_login(username: str, password: str) -> None:
 def _do_logout() -> None:
     for k, v in _EMPTY.items():
         st.session_state[k] = v
+    st.session_state.pop("logout_reason", None)
     st.rerun()
 
 
+def _verify_session() -> None:
+    """每次 rerun 校验会话是否仍然有效。
+
+    失效条件：账号被删除 / 被禁用 / 密码被管理员重置（session_version 变化）。
+    失效时清空会话，并把原因带到登录页展示。
+    """
+    if not st.session_state.authenticated:
+        return
+    ok, reason = auth.check_session(
+        st.session_state.user_id, st.session_state.session_version
+    )
+    if ok:
+        return
+    for k, v in _EMPTY.items():
+        st.session_state[k] = v
+    st.session_state["logout_reason"] = reason
+    st.rerun()
+
+
+# 任何一次交互前先校验会话（被踢的会话在这里被清除）
+_verify_session()
+
 # ================= 未登录：登录 / 注册 =================
 if not st.session_state.authenticated:
+    _reason = st.session_state.get("logout_reason")
+    if _reason:
+        st.warning(f"会话已失效：{_reason}")
+        st.session_state["logout_reason"] = ""
+
     st.title("K12 物理自适应辅导系统")
     st.caption("登录后自动使用你绑定的学段检索；首次使用请先注册（注册时选择学段）")
 
