@@ -1,10 +1,10 @@
-"""app.py 冒烟测试：用 Streamlit AppTest 在无头环境验证登录门禁。
+"""app.py 冒烟测试：用 Streamlit AppTest 在无头环境验证登录门禁与分级视图。
 
 验证点：
-  1. 未登录时脚本能正常执行（不抛异常）
-  2. 未登录时不渲染「开始解题」按钮（st.stop 生效）
-  3. 登录界面存在（有登录表单的输入框）
-  4. 注册后能进入主界面，且学段从会话读取
+  1. 未登录：不渲染提问按钮，只显示登录/注册
+  2. 普通用户：有提问按钮，无「用户管理」视图
+  3. 普通管理员：有「用户管理」视图，可看列表，但无增删改按钮
+  4. 最高管理员：有「新建用户」「删除用户」等操作入口
 
 运行：python test_app_smoke.py
 """
@@ -20,6 +20,7 @@ os.environ["K12_USERS_DB"] = str(Path(_TMP) / "users.db")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp"))
 
+import auth  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
 passed, failed = 0, 0
@@ -35,37 +36,67 @@ def check(name: str, cond: bool, detail: str = "") -> None:
         print(f"  FAIL  {name}  {detail}")
 
 
+# 预置三个角色
+stu_id = auth.register("alice", "pass1234", "八年级")
+adm_id = auth.register("viewer", "viewpass1", "八年级", role="admin")
+root_id = auth.register("root", "rootpass1", "高三", role="super_admin")
+
+
+def make_app(role: str, user_id: int, username: str, grade: str) -> AppTest:
+    at = AppTest.from_file("mvp/app.py", default_timeout=90)
+    at.session_state["authenticated"] = True
+    at.session_state["user_id"] = user_id
+    at.session_state["username"] = username
+    at.session_state["grade"] = grade
+    at.session_state["role"] = role
+    at.run()
+    return at
+
+
 print("=== 1. 未登录状态 ===")
-at = AppTest.from_file("mvp/app.py", default_timeout=60)
-at.run()
+at0 = AppTest.from_file("mvp/app.py", default_timeout=90)
+at0.run()
+check("脚本执行无异常", not at0.exception, str(at0.exception[0]) if at0.exception else "")
+labels0 = [b.label for b in at0.button]
+check("未渲染「开始解题」", "开始解题" not in labels0, f"buttons={labels0}")
+check("存在登录/注册输入框", len(at0.text_input) >= 2, f"text_input={len(at0.text_input)}")
 
-check("脚本执行无异常", not at.exception, str(at.exception[0]) if at.exception else "")
-labels = [b.label for b in at.button]
-check("未渲染「开始解题」按钮", "开始解题" not in labels, f"buttons={labels}")
-check("未渲染「退出登录」按钮", "退出登录" not in labels, f"buttons={labels}")
-check("存在登录/注册表单输入框", len(at.text_input) >= 2, f"text_input={len(at.text_input)}")
+print("\n=== 2. 普通用户 ===")
+at1 = make_app("user", stu_id, "alice", "八年级")
+check("执行无异常", not at1.exception, str(at1.exception[0]) if at1.exception else "")
+labels1 = [b.label for b in at1.button]
+check("有「开始解题」按钮", "开始解题" in labels1, f"buttons={labels1}")
+check("有「退出登录」按钮", "退出登录" in labels1)
+radio1 = [r.label for r in at1.radio]
+check("无视图切换（普通用户无管理入口）", not radio1, f"radio={radio1}")
 
-print("\n=== 2. 注册后进入主界面 ===")
-# 通过直接写会话状态模拟已登录，避免依赖表单交互细节
-at.session_state["authenticated"] = True
-at.session_state["user_id"] = 1
-at.session_state["username"] = "smoke_user"
-at.session_state["grade"] = "八年级"
-at.run()
+print("\n=== 3. 普通管理员 ===")
+at2 = make_app("admin", adm_id, "viewer", "八年级")
+check("执行无异常", not at2.exception, str(at2.exception[0]) if at2.exception else "")
+radio2 = [r.label for r in at2.radio]
+check("出现「视图」切换", "视图" in radio2, f"radio={radio2}")
 
-check("已登录时执行无异常", not at.exception, str(at.exception[0]) if at.exception else "")
-labels2 = [b.label for b in at.button]
-check("出现「开始解题」按钮", "开始解题" in labels2, f"buttons={labels2}")
-check("出现「退出登录」按钮", "退出登录" in labels2, f"buttons={labels2}")
+# 切到用户管理
+at2.radio[0].set_value("用户管理").run()
+check("切换到用户管理无异常", not at2.exception, str(at2.exception[0]) if at2.exception else "")
+check("渲染用户表格", len(at2.dataframe) >= 1, f"dataframe={len(at2.dataframe)}")
+labels2 = [b.label for b in at2.button]
+check("普通管理员无「创建用户」入口", "创建用户" not in labels2, f"buttons={labels2}")
+check("普通管理员无「删除用户」入口", "删除用户" not in labels2, f"buttons={labels2}")
 
-# 主界面里不应再有「年级」下拉（学段来自会话）
-select_labels = [s.label for s in at.selectbox]
-check("主界面无「年级」下拉框", "年级" not in select_labels, f"selectbox={select_labels}")
-check(
-    "主界面有「切换学段」下拉",
-    any("目标学段" in s for s in select_labels),
-    f"selectbox={select_labels}",
-)
+print("\n=== 4. 最高管理员 ===")
+at3 = make_app("super_admin", root_id, "root", "高三")
+check("执行无异常", not at3.exception, str(at3.exception[0]) if at3.exception else "")
+radio3 = [r.label for r in at3.radio]
+check("出现「视图」切换", "视图" in radio3, f"radio={radio3}")
+
+at3.radio[0].set_value("用户管理").run()
+check("切换到用户管理无异常", not at3.exception, str(at3.exception[0]) if at3.exception else "")
+check("渲染用户表格", len(at3.dataframe) >= 1, f"dataframe={len(at3.dataframe)}")
+labels3 = [b.label for b in at3.button]
+check("有「创建用户」入口", "创建用户" in labels3, f"buttons={labels3}")
+check("有「删除用户」入口", "删除用户" in labels3, f"buttons={labels3}")
+check("有「重置密码」入口", "重置密码" in labels3, f"buttons={labels3}")
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")

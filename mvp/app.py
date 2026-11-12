@@ -1,8 +1,9 @@
-"""K12 物理自适应辅导系统 —— Streamlit 前端（登录 + 学段绑定）。
+"""K12 物理自适应辅导系统 —— Streamlit 前端（登录 + 学段绑定 + 分级管理）。
 
-流程：
-  未登录 → 登录 / 注册（注册时必选学段，写入用户记录）
-  已登录 → 提问时自动使用绑定学段，侧边栏可切换学段 / 退出登录
+角色：
+  user        普通用户：辅导提问、改自己的学段
+  admin       普通管理员：额外可查看全部用户（只读）
+  super_admin 最高管理员：可增删改用户、分配角色、重置密码、启用/禁用
 
 运行：streamlit run mvp/app.py
 """
@@ -17,12 +18,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auth  # noqa: E402
 import solver  # noqa: E402
 
-GRADES = auth.GRADES  # 与知识库 metadata 的 grade 取值一致
+GRADES = auth.GRADES
+ROLES = auth.ROLES
+ROLE_LABELS = auth.ROLE_LABELS
 
-st.set_page_config(page_title="K12 物理自适应辅导系统", page_icon="🧪", layout="centered")
+st.set_page_config(page_title="K12 物理自适应辅导系统", page_icon="🧪", layout="wide")
 
 # ---------------- 会话状态 ----------------
-_EMPTY = {"authenticated": False, "user_id": None, "username": "", "grade": ""}
+_EMPTY = {"authenticated": False, "user_id": None, "username": "", "grade": "", "role": ""}
 for _k, _v in _EMPTY.items():
     st.session_state.setdefault(_k, _v)
 
@@ -39,6 +42,7 @@ def _do_login(username: str, password: str) -> None:
         user_id=user["id"],
         username=user["username"],
         grade=user["grade"],
+        role=user["role"],
     )
     st.rerun()
 
@@ -57,10 +61,10 @@ if not st.session_state.authenticated:
     tab_login, tab_register = st.tabs(["登录", "注册"])
 
     with tab_login:
-        with st.form("login_form", clear_on_submit=False):
+        with st.form("login_form"):
             login_user = st.text_input("用户名", key="login_user")
             login_pass = st.text_input("密码", type="password", key="login_pass")
-            login_submit = st.form_submit_button("登录", type="primary", use_container_width=True)
+            login_submit = st.form_submit_button("登录", type="primary", width="stretch")
         if login_submit:
             try:
                 _do_login(login_user, login_pass)
@@ -68,17 +72,15 @@ if not st.session_state.authenticated:
                 st.error(str(exc))
 
     with tab_register:
-        with st.form("register_form", clear_on_submit=False):
+        with st.form("register_form"):
             reg_user = st.text_input("用户名", key="reg_user")
             reg_pass = st.text_input("密码（至少 6 位）", type="password", key="reg_pass")
             reg_pass2 = st.text_input("确认密码", type="password", key="reg_pass2")
             reg_grade = st.selectbox(
                 "选择你的学段（注册后绑定，可在登录后切换）",
-                GRADES,
-                index=1,
-                key="reg_grade",
+                GRADES, index=1, key="reg_grade",
             )
-            reg_submit = st.form_submit_button("注册并登录", type="primary", use_container_width=True)
+            reg_submit = st.form_submit_button("注册并登录", type="primary", width="stretch")
         if reg_submit:
             try:
                 if reg_pass != reg_pass2:
@@ -88,24 +90,29 @@ if not st.session_state.authenticated:
             except auth.AuthError as exc:
                 st.error(str(exc))
 
-    st.stop()  # 未登录不渲染提问界面
+    st.stop()  # 未登录不渲染任何业务界面
 
-# ================= 已登录：主界面 =================
+# ================= 已登录 =================
+role = st.session_state.role
+is_admin = role in ("admin", "super_admin")
+is_super = role == "super_admin"
+
 st.title("K12 物理自适应辅导系统")
 st.caption(
-    f"当前用户：**{st.session_state.username}** ｜ 学段：**{st.session_state.grade}** ｜ "
-    "阶梯式检索（所选学段及以下）→ 抽参数 → 本地 AST 计算 → 分步解析"
+    f"用户：**{st.session_state.username}** ｜ 角色：**{ROLE_LABELS.get(role, role)}** ｜ "
+    f"学段：**{st.session_state.grade}**"
 )
 
 with st.sidebar:
     st.header("当前会话")
     st.write(f"用户：`{st.session_state.username}`")
+    st.write(f"角色：`{ROLE_LABELS.get(role, role)}`")
     st.write(f"学段：`{st.session_state.grade}`")
 
     with st.expander("切换学段"):
         new_grade = st.selectbox("目标学段", GRADES, index=_grade_index(), key="switch_grade")
         confirmed = st.checkbox(f"我确认切换到「{new_grade}」", key="confirm_switch")
-        if st.button("确认切换", disabled=not confirmed, use_container_width=True):
+        if st.button("确认切换", disabled=not confirmed, width="stretch"):
             try:
                 auth.update_grade(st.session_state.user_id, new_grade)
                 st.session_state.grade = new_grade
@@ -114,18 +121,25 @@ with st.sidebar:
             except auth.AuthError as exc:
                 st.error(str(exc))
 
-    if st.button("退出登录", use_container_width=True):
+    if st.button("退出登录", width="stretch"):
         _do_logout()
+
+    view = "辅导"
+    if is_admin:
+        st.divider()
+        view = st.radio(
+            "视图",
+            ["辅导"] + (["用户管理"] if is_admin else []),
+            key="view_switch",
+            horizontal=False,
+        )
 
     st.divider()
     st.header("连接配置")
     base_url = st.text_input("RAGFlow 地址", value=solver.RAGFLOW_BASE_URL, key="cfg_base")
     api_key = st.text_input(
-        "RAGFlow API Key",
-        value=solver.RAGFLOW_API_KEY,
-        type="password",
-        help="以 ragflow- 开头；粘贴后不要带空格或换行",
-        key="cfg_key",
+        "RAGFlow API Key", value=solver.RAGFLOW_API_KEY, type="password",
+        help="以 ragflow- 开头；粘贴后不要带空格或换行", key="cfg_key",
     )
     dataset_id = st.text_input("知识库 dataset_id", value=solver.RAGFLOW_DATASET_ID, key="cfg_ds")
     deepseek_key = st.text_input(
@@ -134,76 +148,206 @@ with st.sidebar:
 
     st.divider()
     use_grade_filter = st.checkbox(
-        "启用学段元数据硬过滤",
-        value=True,
-        help="关闭后不再下推学段条件，仅用于排查 metadata 配置问题",
-        key="cfg_filter",
+        "启用学段元数据硬过滤", value=True,
+        help="关闭后不再下推学段条件，仅用于排查 metadata 配置问题", key="cfg_filter",
     )
     top_k = st.slider("检索条数", min_value=1, max_value=10, value=5, key="cfg_topk")
 
-    if st.button("测试连接", use_container_width=True):
+    if st.button("测试连接", width="stretch"):
         try:
             with st.spinner("正在请求 RAGFlow /api/v1/retrieval ..."):
                 probe = solver.retrieve(
-                    "速度",
-                    st.session_state.grade,
-                    base_url=base_url,
-                    api_key=api_key,
-                    dataset_id=dataset_id,
-                    top_k=1,
-                    use_grade_filter=use_grade_filter,
+                    "速度", st.session_state.grade,
+                    base_url=base_url, api_key=api_key, dataset_id=dataset_id,
+                    top_k=1, use_grade_filter=use_grade_filter,
                 )
             st.success(f"连接正常，命中 {len(probe)} 个 chunk")
         except Exception as exc:  # noqa: BLE001
             st.error(f"连接失败：{exc}")
 
-question = st.text_area(
-    "题目",
-    value="一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。",
-    height=120,
-    placeholder="把完整题干贴进来，包含已知量和所求量",
-    key="question_input",
-)
 
-if st.button("开始解题", type="primary", use_container_width=True):
+# ================= 视图一：辅导 =================
+def render_tutor() -> None:
+    question = st.text_area(
+        "题目",
+        value="一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。",
+        height=120,
+        placeholder="把完整题干贴进来，包含已知量和所求量",
+        key="question_input",
+    )
+
+    if not st.button("开始解题", type="primary", width="stretch"):
+        return
+
     if not question.strip():
         st.warning("请先输入题目。")
-    else:
-        try:
-            with st.spinner("检索公式 → 抽取参数 → 精确计算 → 生成解析…"):
-                result = solver.solve(
-                    question,
-                    st.session_state.grade,
-                    base_url=base_url,
-                    api_key=api_key,
-                    dataset_id=dataset_id,
-                    deepseek_key=deepseek_key,
-                    top_k=top_k,
-                    use_grade_filter=use_grade_filter,
-                )
-        except solver.SolveError as exc:
-            st.error("调用失败，错误详情如下：")
-            st.exception(exc)
-        except Exception as exc:  # noqa: BLE001
-            st.error("未预期的异常：")
-            st.exception(exc)
+        return
+
+    try:
+        with st.spinner("检索公式 → 抽取参数 → 精确计算 → 生成解析…"):
+            result = solver.solve(
+                question,
+                st.session_state.grade,
+                base_url=base_url,
+                api_key=api_key,
+                dataset_id=dataset_id,
+                deepseek_key=deepseek_key,
+                top_k=top_k,
+                use_grade_filter=use_grade_filter,
+            )
+    except solver.SolveError as exc:
+        st.error("调用失败，错误详情如下：")
+        st.exception(exc)
+        return
+    except Exception as exc:  # noqa: BLE001
+        st.error("未预期的异常：")
+        st.exception(exc)
+        return
+
+    st.markdown(result["answer"])
+    if result.get("trace", {}).get("tool_result") is not None:
+        st.metric(
+            label="本地计算结果",
+            value=f"{result['trace']['tool_result']} {result.get('unit', '')}".strip(),
+        )
+    with st.expander(f"检索片段（{len(result['chunks'])} 条）"):
+        for i, chunk in enumerate(result["chunks"], start=1):
+            st.markdown(
+                f"**[{i}] {chunk['title'] or '未命名'}**  "
+                f"`doc_id={chunk['doc_id']}`  similarity={chunk['similarity']}"
+            )
+            st.text(chunk["content"][:1200])
+    with st.expander("调用溯源"):
+        st.json(result["trace"])
+
+
+# ================= 视图二：用户管理 =================
+def render_admin() -> None:
+    st.subheader("用户管理")
+    if not is_super:
+        st.info("你是普通管理员：可以查看全部用户，但不能新增、修改或删除。")
+
+    c1, c2, c3 = st.columns(3)
+    kw = c1.text_input("用户名关键字", key="adm_kw")
+    role_sel = c2.selectbox("角色", ["全部"] + ROLES, format_func=lambda r: "全部" if r == "全部" else ROLE_LABELS[r], key="adm_role")
+    grade_sel = c3.selectbox("学段", ["全部"] + GRADES, key="adm_grade")
+
+    try:
+        users = auth.list_users(
+            st.session_state.user_id,
+            keyword=kw,
+            role="" if role_sel == "全部" else role_sel,
+            grade="" if grade_sel == "全部" else grade_sel,
+        )
+    except auth.AuthError as exc:
+        st.error(str(exc))
+        return
+
+    st.caption(f"共 {len(users)} 个用户")
+    st.dataframe(
+        [
+            {
+                "ID": u["id"],
+                "用户名": u["username"],
+                "角色": ROLE_LABELS.get(u["role"], u["role"]),
+                "学段": u["grade"],
+                "状态": "启用" if u["is_active"] else "已禁用",
+                "创建时间": u["created_at"],
+                "最后登录": u["last_login_at"] or "—",
+                "密码哈希（前16位）": auth.mask_hash(u["password_hash"]),
+            }
+            for u in users
+        ],
+        width="stretch",
+        hide_index=True,
+    )
+    st.caption(
+        "密码列为 PBKDF2 单向哈希前缀：**管理员也无法查看用户原密码**，只能重置。"
+        "这是不可逆哈希的必然结果，也是安全底线。"
+    )
+
+    if not is_super:
+        return
+
+    st.divider()
+    tab_create, tab_edit, tab_delete = st.tabs(["新建用户", "修改用户", "删除用户"])
+
+    # ---- 新建 ----
+    with tab_create:
+        with st.form("create_user_form"):
+            nu = st.text_input("用户名", key="new_u")
+            npw = st.text_input("初始密码（至少 6 位）", type="password", key="new_p")
+            ng = st.selectbox("学段", GRADES, index=1, key="new_g")
+            nr = st.selectbox("角色", ROLES, index=0, format_func=lambda r: ROLE_LABELS[r], key="new_r")
+            created = st.form_submit_button("创建用户", type="primary")
+        if created:
+            try:
+                auth.admin_create_user(st.session_state.user_id, nu, npw, ng, nr)
+                st.success(f"已创建用户「{nu}」（{ROLE_LABELS[nr]}）")
+                st.rerun()
+            except auth.AuthError as exc:
+                st.error(str(exc))
+
+    # ---- 修改 ----
+    with tab_edit:
+        options = {f"{u['id']} · {u['username']}": u for u in users}
+        if not options:
+            st.info("没有可修改的用户。")
         else:
-            st.markdown(result["answer"])
+            picked = st.selectbox("选择用户", list(options), key="edit_sel")
+            target = options[picked]
 
-            if result.get("trace", {}).get("tool_result") is not None:
-                st.metric(
-                    label="本地计算结果",
-                    value=f"{result['trace']['tool_result']} {result.get('unit', '')}".strip(),
-                )
+            e1, e2 = st.columns(2)
+            new_role = e1.selectbox(
+                "角色", ROLES,
+                index=ROLES.index(target["role"]) if target["role"] in ROLES else 0,
+                format_func=lambda r: ROLE_LABELS[r], key="edit_role",
+            )
+            new_active = e2.checkbox("账号启用", value=bool(target["is_active"]), key="edit_active")
+            if st.button("保存角色与状态", key="edit_save"):
+                try:
+                    if new_role != target["role"]:
+                        auth.admin_set_role(st.session_state.user_id, target["id"], new_role)
+                    if bool(new_active) != bool(target["is_active"]):
+                        auth.admin_set_active(st.session_state.user_id, target["id"], bool(new_active))
+                    st.success("已保存")
+                    st.rerun()
+                except auth.AuthError as exc:
+                    st.error(str(exc))
 
-            with st.expander(f"检索片段（{len(result['chunks'])} 条）"):
-                for i, chunk in enumerate(result["chunks"], start=1):
-                    st.markdown(
-                        f"**[{i}] {chunk['title'] or '未命名'}**  "
-                        f"`doc_id={chunk['doc_id']}`  "
-                        f"similarity={chunk['similarity']}"
-                    )
-                    st.text(chunk["content"][:1200])
+            st.divider()
+            st.caption("重置密码：不显示原密码，直接设置新密码。")
+            reset_pw = st.text_input("新密码（至少 6 位）", type="password", key="edit_pw")
+            confirm_reset = st.checkbox(f"我确认重置「{target['username']}」的密码", key="edit_confirm")
+            if st.button("重置密码", disabled=not confirm_reset, key="edit_reset"):
+                try:
+                    auth.admin_reset_password(st.session_state.user_id, target["id"], reset_pw)
+                    st.success("密码已重置，请通知该用户使用新密码登录。")
+                except auth.AuthError as exc:
+                    st.error(str(exc))
 
-            with st.expander("调用溯源"):
-                st.json(result["trace"])
+    # ---- 删除 ----
+    with tab_delete:
+        deletable = [u for u in users if u["id"] != st.session_state.user_id]
+        d_options = {f"{u['id']} · {u['username']}": u for u in deletable}
+        if not d_options:
+            st.info("没有可删除的用户（不能删除自己）。")
+        else:
+            dpick = st.selectbox("选择要删除的用户", list(d_options), key="del_sel")
+            dtarget = d_options[dpick]
+            ok_del = st.checkbox(
+                f"我确认删除「{dtarget['username']}」，此操作不可恢复", key="del_confirm"
+            )
+            if st.button("删除用户", type="secondary", disabled=not ok_del, key="del_btn"):
+                try:
+                    auth.admin_delete_user(st.session_state.user_id, dtarget["id"])
+                    st.success(f"已删除用户「{dtarget['username']}」")
+                    st.rerun()
+                except auth.AuthError as exc:
+                    st.error(str(exc))
+
+
+if view == "用户管理" and is_admin:
+    render_admin()
+else:
+    render_tutor()
