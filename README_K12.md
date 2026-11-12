@@ -1,9 +1,10 @@
-# K-16 物理自适应辅导系统（RAGFlow 二次开发）
+# K12 物理自适应辅导系统（RAGFlow 二次开发）
 
-> **命名说明**：项目原名「K12 物理分年级检索」。因实际语料覆盖到大学物理，超出 K12（Kindergarten–12th grade，即幼儿园至高三）范围，自 2026-11-11 起更名为 **K-16**（Kindergarten through 16th grade，即幼儿园至大学本科）。
-> Gitee 仓库名仍为 `ragflow-k12-physics`，保持不变以免影响克隆地址；RAGFlow 内的数据集名 `K12_Physics_All_Grades` 亦为历史命名，未改动。
+> **命名说明**：项目聚焦 **K12（七年级至高三）** 物理辅导，以补习机构课后辅导为典型场景，但不局限于此。
+> 2026-11-11 曾因语料包含大学物理而更名为 K-16；2026-11-12 因业务范围收缩（大学物理缺乏明确的课后辅导场景、且超出 K12 教学与评估口径）**裁剪大学模块，命名回退为 K12**。
+> Gitee 仓库名 `ragflow-k12-physics` 与 RAGFlow 数据集名 `K12_Physics_All_Grades` 一直未变，无需调整。
 
-在 [RAGFlow](https://github.com/infiniflow/ragflow) 通用 RAG 系统之上做的垂直化改造：为 K-16 物理学科检索增加**学段门控（阶梯式）**，并补建**结构化物理模型库**与**数值确定性解题链路**。
+在 [RAGFlow](https://github.com/infiniflow/ragflow) 通用 RAG 系统之上做的垂直化改造：为 K12 物理学科检索增加**学段门控（阶梯式）**，并补建**结构化物理模型库**与**数值确定性解题链路**。
 
 一句话定位：**内容不越级、公式可计算、结论可溯源。**
 
@@ -16,11 +17,11 @@
 | 项目 | 说明 |
 | --- | --- |
 | 基座 | RAGFlow（**Quart** 异步 ASGI + Peewee + ES/Infinity 检索引擎） |
-| 垂直场景 | K-16（七年级至大学）物理学科检索与解题 |
+| 垂直场景 | K12（七年级至高三）物理学科检索与解题 |
 | 上游改造 | 文档级 `grade` / `subject` 元数据 + 检索前硬过滤（push-down） |
 | 注入点 | `api/db/services/dialog_service.py::async_ask` |
 | 改动规模 | **3 个业务文件、45 行新增、0 行检索引擎改动** |
-| 知识库规模 | **1269 文档 / 1272 chunks**（七 2 / 八 351 / 九 360 / 高一 161 / 高二 183 / 高三 210 / 大学 2） |
+| 知识库规模 | **1267 文档 / 1270 chunks**（七 2 / 八 351 / 九 360 / 高一 161 / 高二 183 / 高三 210） |
 | 模型库 | **30 个结构化物理模型**（P0 4 / P1 10 / P2 16） |
 | 解题链路 | 检索 + 模型匹配 → DeepSeek 抽参 → **AST 白名单求值** → 五步解析 |
 | 评估方式 | **真实检索接口**：20 题评测集（6 题 held-out），三项指标 + 四类失败归因 |
@@ -39,7 +40,7 @@
 | `mvp/app.py` | Streamlit 演示前端 |
 | `kb_models/models.json` | 30 个物理模型（条件 / 方程 / 变量 / 先修 / 不适用条件 / 触发词） |
 | `kb_models/eval_set.json` | 20 题分层评测集（含 6 题 held-out） |
-| `kb_models/coverage_snapshot.md` | 1269 个知识点文档的公式覆盖盘点 |
+| `kb_models/coverage_snapshot.md` | 1267 个知识点文档的公式覆盖盘点 |
 | `prepare_physics_kb_v2.py` | 从 `aliases` / `annotations` 生成带公式正文的知识点文档 |
 | `rebuild_kb.py` / `wait_and_verify.py` | 知识库重建（删→传→补元数据→解析）与解析校验 |
 | `eval_real.py` | 真实检索评估脚本 |
@@ -48,7 +49,7 @@
 
 ## 2. 痛点：跨年级课程泄漏
 
-通用 RAG 的检索是**纯语义相似度**驱动，而 K-16 物理的知识点在跨学段上高度同构：
+通用 RAG 的检索是**纯语义相似度**驱动，而 K12 物理的知识点在跨学段上高度同构：
 
 - 「电流与电压、电阻的关系」在八年级是定性观察，在九年级是欧姆定律定量计算；
 - 「热量」在八年级是热学概念，在九年级是焦耳定律；
@@ -60,7 +61,7 @@
 
 ### 第二个痛点：知识点库回答不了应用题
 
-实测发现：1269 个知识点文档中**仅 13.4%（170 个）**的 `aliases` 含公式线索。30 个教材主干模型里有 **4 个「有概念无公式」**（机械能守恒 13 条匹配、0 条含公式）。
+实测发现：1267 个知识点文档中**仅 13.4%（170 个）**的 `aliases` 含公式线索。30 个教材主干模型里有 **4 个「有概念无公式」**（机械能守恒 13 条匹配、0 条含公式）。
 
 因此「光滑斜面下滑求速度」这类题会出现：**检索命中了，但片段里没有可计算的公式**，模型只能按约束拒答。
 
@@ -272,7 +273,7 @@ python eval_real.py --no-llm        # 只跑检索指标，不消耗 LLM
 
 | 指标 | 未门控（A 组） | 阶梯门控（B 组） |
 | --- | --- | --- |
-| 泄漏率（Top-3 含更高学段） | **30.0%**（6/20） | **0.0%**（0/20） |
+| 泄漏率（Top-3 含更高学段） | **25.0%**（5/20） | **0.0%**（0/20） |
 | 陷阱题通过率 | — | **5/5** |
 
 三种题型分别看：
@@ -336,7 +337,7 @@ python eval_real.py --no-llm        # 只跑检索指标，不消耗 LLM
 | [mvp/app.py](mvp/app.py) | Streamlit 演示前端 |
 | [kb_models/models.json](kb_models/models.json) | 30 个物理模型（条件/方程/变量/先修/不适用/触发词） |
 | [kb_models/eval_set.json](kb_models/eval_set.json) | 20 题分层评测集 |
-| [kb_models/coverage_snapshot.md](kb_models/coverage_snapshot.md) | 1269 个知识点文档的公式覆盖盘点 |
+| [kb_models/coverage_snapshot.md](kb_models/coverage_snapshot.md) | 1267 个知识点文档的公式覆盖盘点 |
 | [eval_real.py](eval_real.py) | 真实检索评估（三条通道 + 四类归因） |
 | [test_gate.py](test_gate.py) | 门控构造与元数据折算单测（4 场景） |
 | [eval_leakage.py](eval_leakage.py) | 离线镜像评估（纯内存，仅验证机制） |

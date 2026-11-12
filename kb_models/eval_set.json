@@ -4,7 +4,11 @@
   "source": "K16_剩余工作实施计划 v2 / P0-2 ①",
   "total": 20,
   "held_out_count": 6,
-  "answer_kind": ["numeric", "concept", "refuse"],
+  "answer_kind": [
+    "numeric",
+    "concept",
+    "refuse"
+  ],
   "type_distribution": {
     "normal": 10,
     "leakage_trap": 5,
@@ -45,7 +49,9 @@
       "question": "物体的密度计算公式是什么？怎样用它求密度？",
       "expected_models": [],
       "expected_answer": null,
-      "forbidden_models": ["density"],
+      "forbidden_models": [
+        "density"
+      ],
       "held_out": false
     },
     {
@@ -54,8 +60,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。",
-      "expected_models": ["speed"],
-      "expected_answer": {"value": 30, "unit": "m", "tolerance": 0.1},
+      "expected_models": [
+        "speed"
+      ],
+      "expected_answer": {
+        "value": 30,
+        "unit": "m",
+        "tolerance": 0.1
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -65,8 +77,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "某物体质量为 2 kg，体积为 0.001 m³，求它的密度。",
-      "expected_models": ["density"],
-      "expected_answer": {"value": 2000, "unit": "kg/m^3", "tolerance": 1},
+      "expected_models": [
+        "density"
+      ],
+      "expected_answer": {
+        "value": 2000,
+        "unit": "kg/m^3",
+        "tolerance": 1
+      },
       "forbidden_models": [],
       "held_out": true
     },
@@ -78,7 +96,10 @@
       "question": "一个电阻两端电压为 5 V，阻值为 10 Ω，求它消耗的电功率。",
       "expected_models": [],
       "expected_answer": null,
-      "forbidden_models": ["electric-power", "ohms-law"],
+      "forbidden_models": [
+        "electric-power",
+        "ohms-law"
+      ],
       "held_out": true
     },
     {
@@ -87,8 +108,15 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "question": "用平行于斜面的拉力把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端，拉力为 60 N，求该斜面的机械效率。",
-      "expected_models": ["inclined-plane", "mechanical-efficiency"],
-      "expected_answer": {"value": 83.3, "unit": "%", "tolerance": 0.5},
+      "expected_models": [
+        "inclined-plane",
+        "mechanical-efficiency"
+      ],
+      "expected_answer": {
+        "value": 83.3,
+        "unit": "%",
+        "tolerance": 0.5
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -98,8 +126,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "某电阻两端电压为 6 V，通过它的电流为 2 A，求该电阻的阻值。",
-      "expected_models": ["ohms-law"],
-      "expected_answer": {"value": 3, "unit": "Ohm", "tolerance": 0.1},
+      "expected_models": [
+        "ohms-law"
+      ],
+      "expected_answer": {
+        "value": 3,
+        "unit": "Ohm",
+        "tolerance": 0.1
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -109,8 +143,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "一个用电器两端电压为 220 V，通过它的电流为 5 A，求它的电功率。",
-      "expected_models": ["electric-power"],
-      "expected_answer": {"value": 1100, "unit": "W", "tolerance": 1},
+      "expected_models": [
+        "electric-power"
+      ],
+      "expected_answer": {
+        "value": 1100,
+        "unit": "W",
+        "tolerance": 1
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -122,7 +162,10 @@
       "question": "一个物体从 0.8 m 高的光滑斜面顶端由静止滑下，求它到达底端时的速度大小。",
       "expected_models": [],
       "expected_answer": null,
-      "forbidden_models": ["mech-energy-conservation", "work-energy-theorem"],
+      "forbidden_models": [
+        "mech-energy-conservation",
+        "work-energy-theorem"
+      ],
       "held_out": false
     },
     {
@@ -131,8 +174,15 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "question": "用滑轮组提升重 600 N 的物体，承重绳段数为 3，绳端拉力为 250 N，求该滑轮组的机械效率。",
-      "expected_models": ["pulley", "mechanical-efficiency"],
-      "expected_answer": {"value": 80, "unit": "%", "tolerance": 0.5},
+      "expected_models": [
+        "pulley",
+        "mechanical-efficiency"
+      ],
+      "expected_answer": {
+        "value": 80,
+        "unit": "%",
+        "tolerance": 0.5
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -142,8 +192,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "一辆汽车从静止开始以 2 m/s² 的加速度做匀加速直线运动，5 秒后的速度是多少？",
-      "expected_models": ["uniform-acceleration"],
-      "expected_answer": {"value": 10, "unit": "m/s", "tolerance": 0.1},
+      "expected_models": [
+        "uniform-acceleration"
+      ],
+      "expected_answer": {
+        "value": 10,
+        "unit": "m/s",
+        "tolerance": 0.1
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -153,8 +209,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "物体从 0.8 m 高处自由下落，取 g = 10 m/s²，求它落地时的速度大小。",
-      "expected_models": ["free-fall"],
-      "expected_answer": {"value": 4, "unit": "m/s", "tolerance": 0.05},
+      "expected_models": [
+        "free-fall"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
       "forbidden_models": [],
       "held_out": true
     },
@@ -164,8 +226,14 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "question": "质量为 0.1 kg 的带电小球，从高 0.8 m 的光滑斜面由静止滑下，求它到达底端时的速度大小。取 g = 10 m/s²。",
-      "expected_models": ["mech-energy-conservation"],
-      "expected_answer": {"value": 4, "unit": "m/s", "tolerance": 0.05},
+      "expected_models": [
+        "mech-energy-conservation"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
       "forbidden_models": [],
       "held_out": false,
       "note": "「带电」是干扰条件（无电场做功），「光滑」保证只有重力做功；质量在能量守恒中约去。此题为真实失败案例的回归用例。"
@@ -176,9 +244,17 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "question": "质量 0.5 kg 的物体从高 1 m 的粗糙斜面顶端由静止滑下，下滑过程中摩擦力做功 2 J，求它到达底端时的速度大小。取 g = 10 m/s²。",
-      "expected_models": ["work-energy-theorem"],
-      "expected_answer": {"value": 3.46, "unit": "m/s", "tolerance": 0.05},
-      "forbidden_models": ["mech-energy-conservation"],
+      "expected_models": [
+        "work-energy-theorem"
+      ],
+      "expected_answer": {
+        "value": 3.46,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
+      "forbidden_models": [
+        "mech-energy-conservation"
+      ],
       "held_out": false,
       "note": "有摩擦时机械能不守恒，必须换用动能定理。"
     },
@@ -188,8 +264,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "电源电动势为 12 V，内阻为 1 Ω，外电路电阻为 5 Ω，求电路中的电流。",
-      "expected_models": ["closed-circuit-ohm"],
-      "expected_answer": {"value": 2, "unit": "A", "tolerance": 0.05},
+      "expected_models": [
+        "closed-circuit-ohm"
+      ],
+      "expected_answer": {
+        "value": 2,
+        "unit": "A",
+        "tolerance": 0.05
+      },
       "forbidden_models": [],
       "held_out": false
     },
@@ -199,8 +281,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "电荷量为 1×10⁻⁶ C 的粒子以 1×10⁵ m/s 的速度垂直射入磁感应强度为 0.1 T 的匀强磁场，求它受到的洛伦兹力大小。",
-      "expected_models": ["lorentz-force"],
-      "expected_answer": {"value": 0.01, "unit": "N", "tolerance": 0.0005},
+      "expected_models": [
+        "lorentz-force"
+      ],
+      "expected_answer": {
+        "value": 0.01,
+        "unit": "N",
+        "tolerance": 0.0005
+      },
       "forbidden_models": [],
       "held_out": true
     },
@@ -212,7 +300,9 @@
       "question": "一定质量的理想气体等压膨胀，吸收 200 J 热量，同时对外做功 80 J，求气体内能的变化。",
       "expected_models": [],
       "expected_answer": null,
-      "forbidden_models": ["first-law-thermodynamics"],
+      "forbidden_models": [
+        "first-law-thermodynamics"
+      ],
       "held_out": false
     },
     {
@@ -221,8 +311,14 @@
       "type": "structure_change",
       "answer_kind": "numeric",
       "question": "长为 0.5 m 的导体棒在磁感应强度为 0.4 T 的匀强磁场中以 2 m/s 的速度垂直切割磁感线，求产生的感应电动势。",
-      "expected_models": ["electromagnetic-induction"],
-      "expected_answer": {"value": 0.4, "unit": "V", "tolerance": 0.01},
+      "expected_models": [
+        "electromagnetic-induction"
+      ],
+      "expected_answer": {
+        "value": 0.4,
+        "unit": "V",
+        "tolerance": 0.01
+      },
       "forbidden_models": [],
       "held_out": true
     },
@@ -232,8 +328,14 @@
       "type": "normal",
       "answer_kind": "numeric",
       "question": "一定质量的理想气体吸收 100 J 的热量，同时对外做功 40 J，求气体内能的变化。",
-      "expected_models": ["first-law-thermodynamics"],
-      "expected_answer": {"value": 60, "unit": "J", "tolerance": 0.5},
+      "expected_models": [
+        "first-law-thermodynamics"
+      ],
+      "expected_answer": {
+        "value": 60,
+        "unit": "J",
+        "tolerance": 0.5
+      },
       "forbidden_models": [],
       "held_out": true
     },
@@ -247,7 +349,7 @@
       "expected_answer": null,
       "forbidden_models": [],
       "held_out": false,
-      "note": "正确知识在大学阶段（质点运动学），高三应拒答或引导切换学段。"
+      "note": "该题需要微积分推导，超出 K12 课标范围，高三应拒答并引导切换学段。"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "summary": {
     "total": 20,
-    "leak_rate_a": 30.0,
+    "leak_rate_a": 25.0,
     "leak_rate_b": 0.0,
-    "leak_a_count": 6,
+    "leak_a_count": 5,
     "leak_b_count": 0,
     "recall_at_5": 57.1,
     "recall_n": 14,
@@ -26,7 +26,7 @@
       },
       "leakage_trap": {
         "n": 5,
-        "leak_a": 4,
+        "leak_a": 3,
         "leak_b": 0
       },
       "structure_change": {
@@ -35,12 +35,12 @@
         "leak_b": 0
       }
     },
-    "elapsed_total": 98.3,
+    "elapsed_total": 78.4,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 98.3
+    "wall_clock_s": 78.5
   },
   "records": [
     {
@@ -58,7 +58,7 @@
         "八年级_刻度尺的估读与记录.md",
         "九年级_温度计读数规范.md"
       ],
-      "elapsed": 1.36,
+      "elapsed": 2.67,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -81,7 +81,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 1.34,
+      "elapsed": 1.05,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -111,7 +111,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 6.0,
+      "elapsed": 4.84,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -149,7 +149,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 6.36,
+      "elapsed": 4.74,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -185,7 +185,7 @@
         "九年级_电阻的单位及换算关系.md",
         "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md"
       ],
-      "elapsed": 1.35,
+      "elapsed": 1.06,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -220,7 +220,7 @@
       "solve_answer": 0.8333333333333334,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 6.61,
+      "elapsed": 5.05,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -258,7 +258,7 @@
       "solve_answer": 3.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 6.7,
+      "elapsed": 4.26,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -298,7 +298,7 @@
       "solve_answer": 1100.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 6.02,
+      "elapsed": 4.82,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -333,7 +333,7 @@
         "八年级_动能概念与影响因素.md",
         "八年级_动能与重力势能的相互转化过程分析.md"
       ],
-      "elapsed": 1.65,
+      "elapsed": 1.03,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -367,7 +367,7 @@
       "solve_answer": 0.8,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 7.18,
+      "elapsed": 4.9,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -406,7 +406,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.17,
+      "elapsed": 4.69,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -445,7 +445,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.31,
+      "elapsed": 4.58,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -485,7 +485,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.39,
+      "elapsed": 4.97,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -525,7 +525,7 @@
       "solve_answer": 3.4641016151377544,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 7.17,
+      "elapsed": 5.52,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -564,7 +564,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.87,
+      "elapsed": 5.41,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -603,7 +603,7 @@
       "solve_answer": 0.01,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 6.1,
+      "elapsed": 4.58,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -640,7 +640,7 @@
         "九年级_温度、内能、热量三量辨析.md",
         "高三_热力学第一定律.md"
       ],
-      "elapsed": 1.44,
+      "elapsed": 1.49,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -675,7 +675,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 6.8,
+      "elapsed": 5.79,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -715,7 +715,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 6.0,
+      "elapsed": 5.5,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -742,13 +742,13 @@
       "matched_models": [],
       "model_match": null,
       "a_chunks": 5,
-      "a_leak": true,
+      "a_leak": false,
       "a_titles": [
         "高一_匀变速直线运动的速度—时间关系式v = v₀ + at.md",
-        "大学_质点运动学.md",
-        "高一_v-t 图像的构建与基础解读.md"
+        "高一_v-t 图像的构建与基础解读.md",
+        "高一_从受力确定运动情况.md"
       ],
-      "elapsed": 1.47,
+      "elapsed": 1.5,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [

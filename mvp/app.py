@@ -14,10 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solver  # noqa: E402
 
 # 必须与知识库文档 metadata 里的 grade 取值完全一致
-GRADES = ["七年级", "八年级", "九年级", "高一", "高二", "高三", "大学"]
+GRADES = ["七年级", "八年级", "九年级", "高一", "高二", "高三"]
 
-st.set_page_config(page_title="K-16 物理自适应辅导系统", page_icon="🧪", layout="centered")
-st.title("K-16 物理自适应辅导系统")
+st.set_page_config(page_title="K12 物理自适应辅导系统", page_icon="🧪", layout="centered")
+st.title("K12 物理自适应辅导系统")
 st.caption("阶梯式学段检索（所选学段及以下）→ DeepSeek 抽参数 → 本地 AST 精确计算 → 分步解析")
 
 with st.sidebar:
