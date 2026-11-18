@@ -61,14 +61,14 @@ at0 = AppTest.from_file("mvp/app.py", default_timeout=90)
 at0.run()
 check("脚本执行无异常", not at0.exception, str(at0.exception[0]) if at0.exception else "")
 labels0 = [b.label for b in at0.button]
-check("未渲染「开始解题」", "开始解题" not in labels0, f"buttons={labels0}")
+check("未渲染聊天输入框（未登录）", len(at0.chat_input) == 0, f"chat_input={len(at0.chat_input)}")
 check("存在登录/注册输入框", len(at0.text_input) >= 2, f"text_input={len(at0.text_input)}")
 
 print("\n=== 2. 普通用户 ===")
 at1 = make_app("user", stu_id, "alice", "八年级")
 check("执行无异常", not at1.exception, str(at1.exception[0]) if at1.exception else "")
 labels1 = [b.label for b in at1.button]
-check("有「开始解题」按钮", "开始解题" in labels1, f"buttons={labels1}")
+check("有底部聊天输入框", len(at1.chat_input) >= 1, f"chat_input={len(at1.chat_input)}")
 check("有「退出登录」按钮", "退出登录" in labels1)
 radio1 = [r.label for r in at1.radio]
 check("无视图切换（普通用户无管理入口）", not radio1, f"radio={radio1}")
@@ -107,14 +107,14 @@ at4 = make_app("user", stu_id, "alice", "八年级", session_version=99999)
 check("执行无异常", not at4.exception, str(at4.exception[0]) if at4.exception else "")
 check("失效会话的 authenticated 被清除", not at4.session_state["authenticated"])
 labels4 = [b.label for b in at4.button]
-check("回到登录页（无「开始解题」）", "开始解题" not in labels4, f"buttons={labels4}")
+check("回到登录页（无聊天输入框）", len(at4.chat_input) == 0, f"chat_input={len(at4.chat_input)}")
 warns = [str(w.value) for w in at4.warning]
 check("显示会话失效原因", any("会话已失效" in w for w in warns), f"warnings={warns}")
 
 print("\n=== 6. 正常会话不受影响 ===")
 at5 = make_app("user", stu_id, "alice", "八年级", session_version=0)
 check("正常会话保持登录", bool(at5.session_state["authenticated"]))
-check("正常会话有「开始解题」", "开始解题" in [b.label for b in at5.button])
+check("正常会话有聊天输入框", len(at5.chat_input) >= 1)
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")

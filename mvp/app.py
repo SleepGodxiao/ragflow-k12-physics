@@ -24,6 +24,19 @@ ROLE_LABELS = auth.ROLE_LABELS
 
 st.set_page_config(page_title="K12 物理自适应辅导系统", page_icon="🧪", layout="wide")
 
+# 聊天式布局的轻量美化：内容居中限宽、气泡圆角、底部留白
+st.markdown(
+    """
+    <style>
+      .block-container { max-width: 880px; padding-top: 2.2rem; padding-bottom: 1rem; }
+      [data-testid="stChatMessage"] { border-radius: 14px; padding: 0.6rem 0.9rem; }
+      [data-testid="stChatMessage"] p { margin-bottom: 0.4rem; }
+      header[data-testid="stHeader"] { background: transparent; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ---------------- 会话状态 ----------------
 _EMPTY = {
     "authenticated": False,
@@ -158,6 +171,10 @@ with st.sidebar:
             except auth.AuthError as exc:
                 st.error(str(exc))
 
+    if st.button("清空对话", width="stretch", key="clear_chat"):
+        st.session_state["turns"] = []
+        st.rerun()
+
     if st.button("退出登录", width="stretch"):
         _do_logout()
 
@@ -233,69 +250,22 @@ def _render_trace(trace: dict) -> None:
         st.json(trace)
 
 
-def render_tutor() -> None:
-    st.session_state.setdefault("history", [])
+def _render_answer_block(result: dict) -> None:
+    """渲染一轮回答（解析 + 溯源），历史回放与实时回答共用。"""
+    display = solver.strip_internal_refs(solver.normalize_latex(result["answer"]))
+    st.markdown(display)
 
-    if st.session_state.history:
-        with st.expander(f"对话历史（{len(st.session_state.history)} 轮，可追问「那 5 秒呢」）"):
-            for i, turn in enumerate(st.session_state.history[-5:], start=1):
-                st.markdown(f"**Q{i}**：{turn.get('question', '')}")
-            if st.button("清空对话", key="clear_history"):
-                st.session_state.history = []
-                st.rerun()
-
-    question = st.text_area(
-        "题目",
-        value="一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。",
-        height=120,
-        placeholder="把完整题干贴进来，包含已知量和所求量",
-        key="question_input",
-    )
-
-    if not st.button("开始解题", type="primary", width="stretch"):
-        return
-
-    if not question.strip():
-        st.warning("请先输入题目。")
-        return
-
-    try:
-        with st.spinner("检索公式 → 抽取参数 → 精确计算 → 生成解析…"):
-            result = solver.solve(
-                question,
-                st.session_state.grade,
-                base_url=base_url,
-                api_key=api_key,
-                dataset_id=dataset_id,
-                deepseek_key=deepseek_key,
-                top_k=top_k,
-                use_grade_filter=use_grade_filter,
-                history=st.session_state.history[-_MAX_HISTORY:],
-            )
-    except solver.SolveError as exc:
-        st.error("调用失败，错误详情如下：")
-        st.exception(exc)
-        return
-    except Exception as exc:  # noqa: BLE001
-        st.error("未预期的异常：")
-        st.exception(exc)
-        return
-
-    display_answer = solver.strip_internal_refs(solver.normalize_latex(result["answer"]))
-    st.markdown(display_answer)
-
-    st.session_state.history.append(
-        {"question": question, "answer": result["answer"]}
-    )
-    st.session_state.history = st.session_state.history[-_MAX_HISTORY:]
-    if result.get("trace", {}).get("tool_result") is not None:
+    trace = result.get("trace") or {}
+    if trace.get("tool_result") is not None:
         st.metric(
             label="本地计算结果",
-            value=f"{result['trace']['tool_result']} {result.get('unit', '')}".strip(),
+            value=f"{trace['tool_result']} {result.get('unit', '')}".strip(),
             help="该数值由本地 AST / sympy 计算，大模型无权修改",
         )
-    with st.expander(f"检索片段（{len(result['chunks'])} 条）"):
-        for i, chunk in enumerate(result["chunks"], start=1):
+
+    chunks = result.get("chunks") or []
+    with st.expander(f"检索片段（{len(chunks)} 条）"):
+        for i, chunk in enumerate(chunks, start=1):
             src_grade = solver.grade_of_document(chunk["title"] or "") or "未知学段"
             st.markdown(
                 f"**[{i}] {src_grade} · {chunk['title'] or '未命名'}**　"
@@ -303,11 +273,79 @@ def render_tutor() -> None:
             )
             st.text(chunk["content"][:800])
             st.caption(f"doc_id: {chunk['doc_id']}")
-            if i < len(result["chunks"]):
+            if i < len(chunks):
                 st.divider()
 
     with st.expander("调用溯源"):
-        _render_trace(result["trace"])
+        _render_trace(trace)
+
+
+def render_tutor() -> None:
+    """辅导视图：对话在上、输入固定在底部。"""
+    st.session_state.setdefault("turns", [])
+
+    st.caption(
+        f"当前学段 **{st.session_state.grade}** ｜ 阶梯检索（所选学段及以下）"
+        " ｜ 支持追问，例如「那 5 秒呢」"
+    )
+
+    # 历史对话
+    for turn in st.session_state.turns:
+        with st.chat_message("user", avatar="🧑‍🎓"):
+            st.markdown(turn["question"])
+        with st.chat_message("assistant", avatar="🧪"):
+            _render_answer_block(turn["result"])
+
+    # 空状态引导
+    if not st.session_state.turns:
+        with st.chat_message("assistant", avatar="🧪"):
+            st.markdown(
+                "你好，我是 K12 物理辅导助教。把题目贴进来就行，我会：\n\n"
+                "1. 只检索**你所在学段及以下**的内容，不会越级；\n"
+                "2. 先回顾本题用到的公式，再分五步解析；\n"
+                "3. 数值由本地计算器算出，大模型只负责讲解。\n\n"
+                "可以试试：*一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。*"
+            )
+
+    # 底部固定输入
+    prompt = st.chat_input("输入物理题…")
+    if not prompt:
+        return
+
+    with st.chat_message("user", avatar="🧑‍🎓"):
+        st.markdown(prompt)
+
+    with st.chat_message("assistant", avatar="🧪"):
+        history = [
+            {"question": turn["question"], "answer": turn["result"].get("answer", "")}
+            for turn in st.session_state.turns
+        ]
+        try:
+            with st.spinner("检索公式 → 抽取参数 → 精确计算 → 生成解析…"):
+                result = solver.solve(
+                    prompt,
+                    st.session_state.grade,
+                    base_url=base_url,
+                    api_key=api_key,
+                    dataset_id=dataset_id,
+                    deepseek_key=deepseek_key,
+                    top_k=top_k,
+                    use_grade_filter=use_grade_filter,
+                    history=history[-_MAX_HISTORY:],
+                )
+        except solver.SolveError as exc:
+            st.error("调用失败，错误详情如下：")
+            st.exception(exc)
+            return
+        except Exception as exc:  # noqa: BLE001
+            st.error("未预期的异常：")
+            st.exception(exc)
+            return
+
+        _render_answer_block(result)
+
+    st.session_state.turns.append({"question": prompt, "result": result})
+    st.session_state.turns = st.session_state.turns[-_MAX_HISTORY:]
 
 
 # ================= 视图二：用户管理 =================
