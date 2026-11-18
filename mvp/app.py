@@ -204,6 +204,35 @@ with st.sidebar:
 
 
 # ================= 视图一：辅导 =================
+def _render_trace(trace: dict) -> None:
+    """把 trace 渲染成分块可读信息，而不是一整坨 JSON。"""
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("**检索**")
+        st.markdown(f"- 学段门控：`{trace.get('gate', '—')}`")
+        allowed = trace.get("allowed_grades") or []
+        st.markdown(f"- 允许学段：{'、'.join(allowed) if allowed else '（未启用过滤）'}")
+        st.markdown(f"- 命中片段：{trace.get('chunks', 0)} 条")
+    with c2:
+        st.markdown("**求解**")
+        models = trace.get("matched_models") or []
+        st.markdown(f"- 匹配模型：{'、'.join(models) if models else '（无）'}")
+        mode = "方程组（多模型联立）" if trace.get("solve_mode") == "system" else "单表达式"
+        st.markdown(f"- 求解模式：{mode}")
+        st.markdown(f"- 结果：{trace.get('tool_result')} {trace.get('target_unit') or ''}")
+
+    if trace.get("equations"):
+        st.markdown("**方程组**")
+        for eq in trace["equations"]:
+            st.code(eq, language="text")
+    elif trace.get("expression"):
+        st.markdown(f"**表达式**：`{trace['expression']}`")
+        st.markdown(f"**变量**：`{trace.get('variables')}`")
+
+    with st.expander("完整原始数据（JSON）"):
+        st.json(trace)
+
+
 def render_tutor() -> None:
     st.session_state.setdefault("history", [])
 
@@ -263,16 +292,22 @@ def render_tutor() -> None:
         st.metric(
             label="本地计算结果",
             value=f"{result['trace']['tool_result']} {result.get('unit', '')}".strip(),
+            help="该数值由本地 AST / sympy 计算，大模型无权修改",
         )
     with st.expander(f"检索片段（{len(result['chunks'])} 条）"):
         for i, chunk in enumerate(result["chunks"], start=1):
+            src_grade = solver.grade_of_document(chunk["title"] or "") or "未知学段"
             st.markdown(
-                f"**[{i}] {chunk['title'] or '未命名'}**  "
-                f"`doc_id={chunk['doc_id']}`  similarity={chunk['similarity']}"
+                f"**[{i}] {src_grade} · {chunk['title'] or '未命名'}**　"
+                f"`similarity={chunk['similarity']}`"
             )
-            st.text(chunk["content"][:1200])
+            st.text(chunk["content"][:800])
+            st.caption(f"doc_id: {chunk['doc_id']}")
+            if i < len(result["chunks"]):
+                st.divider()
+
     with st.expander("调用溯源"):
-        st.json(result["trace"])
+        _render_trace(result["trace"])
 
 
 # ================= 视图二：用户管理 =================
