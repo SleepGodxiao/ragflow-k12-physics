@@ -12,14 +12,12 @@
     "combined_rate": 100.0,
     "combined_n": 90,
     "combined_hit": 90,
-    "solved_correct": 86,
-    "solved_n": 89,
-    "accuracy": 96.6,
+    "solved_correct": 90,
+    "solved_n": 90,
+    "accuracy": 100.0,
     "trap_pass": 11,
     "trap_n": 11,
-    "failures": {
-      "compute_fail": 1
-    },
+    "failures": {},
     "by_type": {
       "normal": {
         "n": 76,
@@ -42,12 +40,12 @@
         "leak_b": 0
       }
     },
-    "elapsed_total": 525.6,
+    "elapsed_total": 522.8,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 525.6
+    "wall_clock_s": 522.9
   },
   "records": [
     {
@@ -65,7 +63,7 @@
         "八年级_刻度尺的估读与记录.md",
         "九年级_温度计读数规范.md"
       ],
-      "elapsed": 1.15,
+      "elapsed": 1.03,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -88,7 +86,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 1.1,
+      "elapsed": 0.92,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -120,7 +118,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.99,
+      "elapsed": 4.07,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -158,7 +156,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 5.09,
+      "elapsed": 4.45,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -195,7 +193,7 @@
         "九年级_电阻的单位及换算关系.md",
         "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md"
       ],
-      "elapsed": 0.97,
+      "elapsed": 0.93,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -230,7 +228,7 @@
       "solve_answer": 0.8333333333333334,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 6.13,
+      "elapsed": 4.98,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -269,7 +267,7 @@
       "solve_answer": 3.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.89,
+      "elapsed": 4.59,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -309,7 +307,7 @@
       "solve_answer": 1100.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 5.21,
+      "elapsed": 4.72,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -346,7 +344,7 @@
         "八年级_动能概念与影响因素.md",
         "八年级_动能与重力势能的相互转化过程分析.md"
       ],
-      "elapsed": 1.15,
+      "elapsed": 1.21,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -380,7 +378,7 @@
       "solve_answer": 0.8,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 6.74,
+      "elapsed": 6.78,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -420,7 +418,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.61,
+      "elapsed": 5.48,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -460,7 +458,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 9.01,
+      "elapsed": 5.87,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -500,7 +498,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.35,
+      "elapsed": 6.75,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -540,7 +538,7 @@
       "solve_answer": 3.4641016151,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.94,
+      "elapsed": 7.3,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -580,7 +578,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.84,
+      "elapsed": 5.02,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -620,7 +618,7 @@
       "solve_answer": 0.01,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.33,
+      "elapsed": 5.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -657,7 +655,7 @@
         "九年级_温度、内能、热量三量辨析.md",
         "高三_热力学第一定律.md"
       ],
-      "elapsed": 1.21,
+      "elapsed": 1.19,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -692,7 +690,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 5.67,
+      "elapsed": 4.86,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -732,7 +730,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.82,
+      "elapsed": 5.42,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -767,7 +765,7 @@
         "高一_v-t 图像的构建与基础解读.md",
         "高一_从受力确定运动情况.md"
       ],
-      "elapsed": 1.22,
+      "elapsed": 1.21,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -802,7 +800,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.18,
+      "elapsed": 5.28,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -842,7 +840,7 @@
       "solve_answer": 1.0,
       "solve_unit": "s",
       "refuse": false,
-      "elapsed": 4.7,
+      "elapsed": 4.77,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -882,7 +880,7 @@
       "solve_answer": 340.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.76,
+      "elapsed": 4.58,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -920,7 +918,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.59,
+      "elapsed": 5.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -959,7 +957,7 @@
       "solve_answer": 30.0,
       "solve_unit": "°",
       "refuse": false,
-      "elapsed": 4.41,
+      "elapsed": 5.15,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -998,7 +996,7 @@
       "solve_answer": 50.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.86,
+      "elapsed": 4.98,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1038,7 +1036,7 @@
       "solve_answer": 20.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.19,
+      "elapsed": 5.11,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1076,7 +1074,7 @@
       "solve_answer": 15.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.67,
+      "elapsed": 4.55,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1116,7 +1114,7 @@
       "solve_answer": 20000.0,
       "solve_unit": "Pa",
       "refuse": false,
-      "elapsed": 5.39,
+      "elapsed": 4.39,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1156,7 +1154,7 @@
       "solve_answer": 10.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.89,
+      "elapsed": 5.41,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1196,7 +1194,7 @@
       "solve_answer": 20.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.2,
+      "elapsed": 5.83,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1236,7 +1234,7 @@
       "solve_answer": 20000.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 5.1,
+      "elapsed": 5.41,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1270,15 +1268,22 @@
         "八年级_眼镜度数与焦距的定量关系.md",
         "高二_质谱仪的工作原理与粒子分离机制.md"
       ],
-      "error": "方程引用了未声明的符号 ['W_useful']：W_useful = G * h",
-      "elapsed": 3.68,
+      "solve_answer": 125.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.12,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
         "八年级_眼镜度数与焦距的定量关系.md"
       ],
       "recall_hit": false,
-      "failure": "compute_fail"
+      "correct": true,
+      "expected": {
+        "value": 125,
+        "unit": "N",
+        "tolerance": 1
+      }
     },
     {
       "id": "e-034",
@@ -1301,7 +1306,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "Pa",
       "refuse": false,
-      "elapsed": 6.73,
+      "elapsed": 5.41,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1341,7 +1346,7 @@
       "solve_answer": 5.999999999999999,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.96,
+      "elapsed": 6.06,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1381,7 +1386,7 @@
       "solve_answer": 0.3,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 6.5,
+      "elapsed": 6.2,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1421,7 +1426,7 @@
       "solve_answer": 0.3,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 4.95,
+      "elapsed": 4.86,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1461,7 +1466,7 @@
       "solve_answer": 0.5,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.48,
+      "elapsed": 5.1,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1501,7 +1506,7 @@
       "solve_answer": 4.0,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 5.83,
+      "elapsed": 4.51,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1540,7 +1545,7 @@
       "solve_answer": 20.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.7,
+      "elapsed": 4.83,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1579,7 +1584,7 @@
       "solve_answer": 2400.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.99,
+      "elapsed": 4.95,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1619,7 +1624,7 @@
       "solve_answer": 792000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.77,
+      "elapsed": 4.81,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1658,7 +1663,7 @@
       "solve_answer": 484.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 6.54,
+      "elapsed": 4.82,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1698,7 +1703,7 @@
       "solve_answer": 25.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 6.47,
+      "elapsed": 5.81,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1738,7 +1743,7 @@
       "solve_answer": 3.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.25,
+      "elapsed": 5.19,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1778,7 +1783,7 @@
       "solve_answer": 420000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.39,
+      "elapsed": 5.58,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1817,7 +1822,7 @@
       "solve_answer": 30.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 5.54,
+      "elapsed": 4.93,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1856,7 +1861,7 @@
       "solve_answer": 8.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 6.59,
+      "elapsed": 5.09,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1895,7 +1900,7 @@
       "solve_answer": 2.5,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.32,
+      "elapsed": 5.31,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1933,7 +1938,7 @@
       "solve_answer": 5.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.77,
+      "elapsed": 5.9,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1969,10 +1974,10 @@
         "高一_共点力平衡问题的正交分解法.md",
         "高一_共点力平衡问题的矢量三角形法（合成法）.md"
       ],
-      "solve_answer": 8.0,
+      "solve_answer": 7.986355100472928,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.56,
+      "elapsed": 5.26,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2012,7 +2017,7 @@
       "solve_answer": 600.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.56,
+      "elapsed": 5.34,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2052,7 +2057,7 @@
       "solve_answer": 400.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.79,
+      "elapsed": 6.23,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2092,7 +2097,7 @@
       "solve_answer": 32.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.41,
+      "elapsed": 5.17,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2132,7 +2137,7 @@
       "solve_answer": 4.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 9.14,
+      "elapsed": 4.9,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2169,10 +2174,10 @@
         "高一_单摆模型中的机械能守恒应用.md",
         "高二_带电粒子在匀强磁场中圆周运动的周期公式 T = 2πm_(qB)."
       ],
-      "solve_answer": 2.23606797749979,
+      "solve_answer": 2.2360679775,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.89,
+      "elapsed": 5.56,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2212,7 +2217,7 @@
       "solve_answer": 1.25,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 7.23,
+      "elapsed": 5.46,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2251,7 +2256,7 @@
       "solve_answer": 6.67e-07,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.87,
+      "elapsed": 4.96,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2291,7 +2296,7 @@
       "solve_answer": 7907.670326967355,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.34,
+      "elapsed": 5.53,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2370,7 +2375,7 @@
       "solve_answer": 5.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 6.24,
+      "elapsed": 5.12,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2410,7 +2415,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s^2",
       "refuse": false,
-      "elapsed": 6.13,
+      "elapsed": 4.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2450,7 +2455,7 @@
       "solve_answer": 2.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.95,
+      "elapsed": 4.6,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2490,7 +2495,7 @@
       "solve_answer": 6.324555320336759,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.64,
+      "elapsed": 6.13,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2530,7 +2535,7 @@
       "solve_answer": 40.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 6.11,
+      "elapsed": 4.73,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2569,7 +2574,7 @@
       "solve_answer": 200000.0,
       "solve_unit": "N/C",
       "refuse": false,
-      "elapsed": 5.53,
+      "elapsed": 5.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2609,7 +2614,7 @@
       "solve_answer": 2e-07,
       "solve_unit": "F",
       "refuse": false,
-      "elapsed": 4.64,
+      "elapsed": 4.71,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2649,7 +2654,7 @@
       "solve_answer": 1.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 4.88,
+      "elapsed": 4.48,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2689,7 +2694,7 @@
       "solve_answer": 5.0,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 5.22,
+      "elapsed": 5.45,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2729,7 +2734,7 @@
       "solve_answer": 0.30000000000000004,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.03,
+      "elapsed": 4.65,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2769,7 +2774,7 @@
       "solve_answer": 16.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.87,
+      "elapsed": 5.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2804,25 +2809,25 @@
       "a_titles": [
         "高三_一维弹性碰撞的速度公式推导与应用.md",
         "八年级_动能概念与影响因素.md",
-        "八年级_惯性概念与质量-惯性关系.md"
+        "高三_动量守恒定律的一维应用（完全非弹性碰撞）.md"
       ],
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 8.16,
+      "elapsed": 6.68,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
         "八年级_动能概念与影响因素.md",
         "八年级_惯性概念与质量-惯性关系.md",
-        "高一_平抛运动的速度规律.md",
         "高一_曲线运动中质点的速度方向判定.md",
-        "高一_惯性的概念与质量作为惯性量度.md"
+        "高一_惯性的概念与质量作为惯性量度.md",
+        "高一_平抛运动的速度规律.md"
       ],
       "recall_hit": false,
-      "correct": false,
+      "correct": true,
       "expected": {
-        "value": 0,
+        "value": 4,
         "unit": "m/s",
         "tolerance": 0.05
       }
@@ -2849,7 +2854,7 @@
       "solve_answer": 1.9869176531592203,
       "solve_unit": "s",
       "refuse": false,
-      "elapsed": 5.37,
+      "elapsed": 4.16,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2887,7 +2892,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.42,
+      "elapsed": 4.83,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2920,12 +2925,12 @@
       "a_titles": [
         "高三_临界角的定义与计算.md",
         "八年级_光的折射定性规律（空气→水_玻璃）.md",
-        "高三_光的折射现象与折射定律.md"
+        "八年级_光的折射规律（定性）.md"
       ],
-      "solve_answer": 0.3398369094541219,
-      "solve_unit": "rad",
+      "solve_answer": 19.47122063449069,
+      "solve_unit": "度",
       "refuse": false,
-      "elapsed": 5.13,
+      "elapsed": 4.88,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2936,7 +2941,7 @@
         "八年级_光的折射光路可逆性.md"
       ],
       "recall_hit": false,
-      "correct": false,
+      "correct": true,
       "expected": {
         "value": 19.47,
         "unit": "°",
@@ -2960,21 +2965,21 @@
         "高三_全反射现象及其发生条件.md",
         "九年级_光导纤维利用全反射传输光信号的物理原理.md"
       ],
-      "solve_answer": 0.7853981633974482,
-      "solve_unit": "rad",
+      "solve_answer": 44.99999999999999,
+      "solve_unit": "度",
       "refuse": false,
-      "elapsed": 5.22,
+      "elapsed": 4.14,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
         "九年级_光导纤维利用全反射传输光信号的物理原理.md",
-        "八年级_光的折射规律（定性）.md",
         "八年级_光的折射定性规律（空气→水_玻璃）.md",
+        "八年级_光的折射规律（定性）.md",
         "九年级_光的折射规律（光疏→光密）.md",
         "八年级_光的折射现象定义与基本要素.md"
       ],
       "recall_hit": false,
-      "correct": false,
+      "correct": true,
       "expected": {
         "value": 45,
         "unit": "°",
@@ -3003,7 +3008,7 @@
       "solve_answer": 44.0,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 5.86,
+      "elapsed": 4.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3042,7 +3047,7 @@
       "solve_answer": 219.91020894901627,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.61,
+      "elapsed": 4.69,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3082,7 +3087,7 @@
       "solve_answer": 3.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.95,
+      "elapsed": 5.01,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3121,7 +3126,7 @@
       "solve_answer": 0.3,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.91,
+      "elapsed": 4.92,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -3157,7 +3162,7 @@
       "solve_answer": 12000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.61,
+      "elapsed": 4.5,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3197,7 +3202,7 @@
       "solve_answer": 50000.0,
       "solve_unit": "Pa",
       "refuse": false,
-      "elapsed": 6.67,
+      "elapsed": 5.34,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3237,7 +3242,7 @@
       "solve_answer": 0.02493,
       "solve_unit": "m^3",
       "refuse": false,
-      "elapsed": 4.91,
+      "elapsed": 4.66,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3277,7 +3282,7 @@
       "solve_answer": 2.14375,
       "solve_unit": "eV",
       "refuse": false,
-      "elapsed": 5.02,
+      "elapsed": 5.26,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3316,7 +3321,7 @@
       "solve_answer": 1.8888888889,
       "solve_unit": "eV",
       "refuse": false,
-      "elapsed": 7.37,
+      "elapsed": 6.6,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3354,7 +3359,7 @@
       "solve_answer": 0.125,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 6.43,
+      "elapsed": 5.8,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3394,7 +3399,7 @@
       "solve_answer": 90000000000000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.19,
+      "elapsed": 5.14,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3434,7 +3439,7 @@
       "solve_answer": 6.630000000000001e-10,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.61,
+      "elapsed": 5.24,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3474,7 +3479,7 @@
       "solve_answer": 0.0024999999999999996,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.2,
+      "elapsed": 5.31,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3507,7 +3512,7 @@
         "八年级_功的计算公式 W=Fs.md",
         "高一_滑动摩擦力的定量规律：F_f = μF_N.md"
       ],
-      "elapsed": 0.88,
+      "elapsed": 0.92,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -3532,7 +3537,7 @@
         "高一_牛顿第二定律的表述与物理意义.md",
         "高一_牛顿第二定律的数学表达式与单位制约定.md"
       ],
-      "elapsed": 1.02,
+      "elapsed": 1.11,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3560,7 +3565,7 @@
         "高一_滑动摩擦力的定量规律：F_f = μF_N.md",
         "高二_带电粒子在匀强磁场中圆周运动的轨道半径公式 r = mv_(qB)"
       ],
-      "elapsed": 1.21,
+      "elapsed": 1.08,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3588,7 +3593,7 @@
         "高三_动量守恒定律的推导与表述.md",
         "高三_动量守恒定律的实验验证原理与系统选取.md"
       ],
-      "elapsed": 1.22,
+      "elapsed": 1.11,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3616,7 +3621,7 @@
         "高三_爱因斯坦光电效应方程.md",
         "高三_光电效应.md"
       ],
-      "elapsed": 1.01,
+      "elapsed": 0.89,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3644,7 +3649,7 @@
         "高一_太阳与行星间引力的推导.md",
         "高一_卡文迪什扭秤实验原理.md"
       ],
-      "elapsed": 0.94,
+      "elapsed": 0.93,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -3676,7 +3681,7 @@
       "solve_answer": 2.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.51,
+      "elapsed": 4.96,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3715,7 +3720,7 @@
       "solve_answer": 0.39999999999999997,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.32,
+      "elapsed": 5.19,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3755,7 +3760,7 @@
       "solve_answer": 0.00019999999999999998,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.4,
+      "elapsed": 4.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3793,7 +3798,7 @@
       "solve_answer": 100.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.9,
+      "elapsed": 5.34,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3833,7 +3838,7 @@
       "solve_answer": 25.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 6.2,
+      "elapsed": 5.37,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3873,7 +3878,7 @@
       "solve_answer": 50.0,
       "solve_unit": "℃",
       "refuse": false,
-      "elapsed": 5.95,
+      "elapsed": 46.62,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3911,7 +3916,7 @@
       "solve_answer": 100.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.41,
+      "elapsed": 5.36,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [

@@ -1289,17 +1289,17 @@
       "grade": "高二",
       "type": "normal",
       "answer_kind": "numeric",
-      "question": "质量 1 kg 的小球以 4 m/s 的速度与静止的质量 1 kg 的小球发生弹性正碰，求碰撞后原来运动小球的速度。",
+      "question": "质量 1 kg 的小球 A 以 4 m/s 的速度与静止的质量 1 kg 的小球 B 发生弹性正碰。求碰撞后小球 B 的速度。",
       "expected_models": [
         "elastic-collision",
         "momentum-conservation"
       ],
       "expected_answer": {
-        "value": 0,
+        "value": 4,
         "unit": "m/s",
         "tolerance": 0.05
       },
-      "expected_concept": null,
+      "expected_concept": "等质量弹性正碰：A 停下，B 以 A 原速前进（多解时取唯一正值）",
       "forbidden_models": [],
       "held_out": true
     },
@@ -1346,7 +1346,7 @@
       "grade": "高二",
       "type": "normal",
       "answer_kind": "numeric",
-      "question": "光从空气射入折射率为 1.5 的介质，入射角为 30°，求折射角。已知 sin30° = 0.5。",
+      "question": "光从空气射入折射率为 1.5 的介质，入射角为 30°，求折射角（结果用度表示）。已知 sin30° = 0.5。",
       "expected_models": [
         "refraction-law"
       ],
@@ -1366,7 +1366,7 @@
       "grade": "高二",
       "type": "normal",
       "answer_kind": "numeric",
-      "question": "某种介质的折射率为 √2，求光从该介质射向空气时的全反射临界角。",
+      "question": "某种介质的折射率为 √2，求光从该介质射向空气时的全反射临界角（结果用度表示）。",
       "expected_models": [
         "total-reflection"
       ],

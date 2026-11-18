@@ -301,6 +301,8 @@ _AST_FUNCS: dict[str, Any] = {
     "asin": math.asin,
     "acos": math.acos,
     "atan": math.atan,
+    "degrees": math.degrees,
+    "radians": math.radians,
 }
 _AST_CONSTS: dict[str, float] = {"pi": math.pi, "e": math.e}
 _MAX_EXPR_LEN = 300
@@ -399,7 +401,7 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
     return value
 
 # ==================== 3. 方程组求解（多模型联立） ====================
-_ALLOWED_EQ_CHARS = re.compile(r"^[0-9a-zA-Z_+\-*/().\s=^]*$")
+_ALLOWED_EQ_CHARS = re.compile(r"^[0-9a-zA-Z_+\-*/().\s=^\u4e00-\u9fff]*$")
 _EQ_FUNCS = {"sqrt", "sin", "cos", "tan", "abs"}  # 注意：不要与 AST 求值器的 _ALLOWED_FUNCS 重名
 _EQ_CONSTS = {"pi", "e"}
 
@@ -448,6 +450,7 @@ def solve_equations(
 
     allowed_names = set(numeric) | set(unknowns) | _EQ_FUNCS | _EQ_CONSTS
 
+    extra_unknowns: set[str] = set()
     syms = {name: symbols(name) for name in set(numeric) | set(unknowns)}
     parsed = []
     for raw_eq in equations:
@@ -460,12 +463,13 @@ def solve_equations(
             bad = sorted(set(re.sub(r"[0-9a-zA-Z_+\-*/().\s=]", "", text)))
             raise SolveError(f"方程含非法字符 {bad}：{text}")
 
-        identifiers = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text))
+        identifiers = set(re.findall(r"[A-Za-z_\u4e00-\u9fff][A-Za-z0-9_\u4e00-\u9fff]*", text))
         if any(name.startswith("__") for name in identifiers):
             raise SolveError(f"方程含可疑标识符：{text}")
-        unknown_names = identifiers - allowed_names
-        if unknown_names:
-            raise SolveError(f"方程引用了未声明的符号 {sorted(unknown_names)}：{text}")
+        # 未声明的符号视为未知量（大模型常漏把中间量列进 unknowns）
+        declared_later = identifiers - allowed_names
+        if declared_later:
+            extra_unknowns |= declared_later
 
         # 物理写法 v^2 转成 sympy 的 v**2
         text = text.replace("^", "**")
@@ -487,6 +491,15 @@ def solve_equations(
 
     if not parsed:
         raise SolveError("没有解析出任何方程。")
+
+    if extra_unknowns:
+        for name in sorted(extra_unknowns):
+            if name in numeric or name in _EQ_FUNCS or name in _EQ_CONSTS:
+                continue
+            if name not in syms:
+                syms[name] = symbols(name)
+                unknowns.append(name)
+        print(f"[solver] 自动补全未知量：{sorted(extra_unknowns)}")
 
     subs = {syms[k]: v for k, v in numeric.items() if k in syms}
     parsed = [eq.subs(subs) for eq in parsed]
@@ -651,7 +664,8 @@ EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做�
 expression 的写作约束（模式 A，本地求值器会严格拒绝不合规的表达式）：
 - 只允许数字、变量名、+ - * / ** ( )；
 - 允许的函数：sqrt、sin、cos、tan、asin、acos、atan（各接受一个参数）；常量：pi、e；
-- 角度一律用弧度：题目给的是角度时先换算，例如 30° 写作 pi/6；
+- 角度输入一律用弧度：题目给的是角度时先换算，例如 30° 写作 pi/6；
+- 反三角函数 asin/acos/atan 返回弧度；若答案要求以「度」为单位，表达式必须写成 degrees(asin(...)) 或 (asin(...)*180/pi)；
 - 禁止其他函数（abs、pow、float、round 等一律不允许）；
 - 变量必须先在同名 variables 里给出数值。
 
@@ -678,6 +692,7 @@ EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。输出分两部分：知识�
 ① 已知量 ② 公式选择 ③ 代入 ④ 计算结果 ⑤ 结论与单位
 
 硬性要求：数值只能照抄 <tool_result>，禁止改动、禁止重算、禁止引入 <plan> 和 <tool_result> 之外的新数字。
+角度单位：若 <plan> 中的 target_unit 是「°」或「度」，直接用 tool_result 的数值并写单位「°」，不要再换算。
 只使用 <plan> 中记录的公式，不得引入其他学段公式。
 公式格式（必须遵守）：所有数学公式用 $...$ 包裹，例如 $v = 10\ \text{m/s}$；需要独立成行的公式用独占一行的 $$...$$。
 禁止使用 \(...\) 或 \[...\] 作为公式分隔符，也不要给公式额外套括号。
