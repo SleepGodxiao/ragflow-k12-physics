@@ -628,6 +628,8 @@ EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做�
 2. 禁止补充比用户学段更高的公式（如给初中生用微积分、动量定理）。
 3. 数值一律换算到 SI 单位（m, s, kg, N, J, W, m/s, m/s^2）。
 4. 只输出一个 json 对象，不要任何解释文字、不要 Markdown 代码块。
+5. 如果提供了 <history>，说明这是多轮对话中的追问（如「那 5 秒呢」「换成 2 kg 呢」「如果粗糙呢」）。
+   此时必须结合历史把追问补全成完整可解的题目，再抽参数；拿不准时优先沿用历史中的已知量。
 
 输出结构（两种模式，按题目复杂度选择）：
 
@@ -792,6 +794,22 @@ def _deepseek(
     return content
 
 # ==================== 7. 编排 ====================
+def _format_history(history: list[dict[str, Any]] | None, limit: int = 3) -> str:
+    """把最近几轮问答渲染成上下文块，供追问消解指代使用。"""
+    if not history:
+        return ""
+    lines: list[str] = []
+    for turn in history[-limit:]:
+        q = str(turn.get("question") or "").strip()
+        if not q:
+            continue
+        ans = str(turn.get("answer") or "").strip().replace("\n", " ")
+        lines.append(f"- 上一题：{q}")
+        if ans:
+            lines.append(f"  结论：{ans[:100]}")
+    return "\n".join(lines)
+
+
 def _format_chunks(chunks: list[dict[str, Any]]) -> str:
     """把检索片段渲染给大模型，并显式标注片段来源学段。
 
@@ -817,8 +835,13 @@ def solve(
     subject: str = RAGFLOW_SUBJECT,
     top_k: int = 5,
     use_grade_filter: bool = True,
+    history: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """检索 → 抽参数 → 本地计算 → 生成解析。失败直接抛 SolveError。"""
+    """检索 → 抽参数 → 本地计算 → 生成解析。失败直接抛 SolveError。
+
+    ``history`` 为最近几轮问答（``[{"question": ..., "answer": ...}]``），
+    用于支持「那 5 秒呢」这类追问；只影响抽取层对指代的理解，不影响门控。
+    """
     question = (question or "").strip()
     grade = (grade or "").strip()
     if not question:
@@ -826,8 +849,15 @@ def solve(
     if not grade:
         raise SolveError("年级为空。")
 
+    # 追问（如「那 5 秒呢」）本身信息量不足，检索与模型匹配要带上上一题
+    retrieval_query = question
+    if history:
+        prev_q = str(history[-1].get("question") or "").strip()
+        if prev_q and len(question) <= 30:
+            retrieval_query = f"{prev_q} {question}"
+
     chunks = retrieve(
-        question,
+        retrieval_query,
         grade,
         base_url=base_url,
         api_key=api_key,
@@ -838,7 +868,7 @@ def solve(
 
     # 模型库匹配：在检索片段之外，再提供一份「可计算的方程候选池」。
     # 即使检索片段为空，只要匹配到模型仍可继续解题（这正是模型库的价值）。
-    matched_models = match_models(question, grade, top_n=3)
+    matched_models = match_models(retrieval_query, grade, top_n=3)
 
     base_trace: dict[str, Any] = {
         "grade": grade,
@@ -866,10 +896,12 @@ def solve(
 
     block = _format_chunks(chunks) if chunks else "（本次没有检索到可用片段）"
     model_block = _format_candidate_models(matched_models) or "（没有匹配到候选模型）"
+    history_block = _format_history(history)
     extract_user = (
         f"<grade>{grade}</grade>\n"
         f"<subject>{subject}</subject>\n"
-        f"<candidate_models>\n{model_block}\n</candidate_models>\n"
+        + (f"<history>\n{history_block}\n</history>\n" if history_block else "")
+        + f"<candidate_models>\n{model_block}\n</candidate_models>\n"
         f"<retrieved_formulas>\n{block}\n</retrieved_formulas>\n"
         f"<question>{question}</question>\n"
         "请输出参数抽取 json。"

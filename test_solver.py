@@ -10,7 +10,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp"))
-from solver import SolveError, build_explain_system, compute, solve_equations  # noqa: E402
+from solver import (  # noqa: E402
+    SolveError,
+    _format_history,
+    build_explain_system,
+    compute,
+    solve_equations,
+)
 
 passed, failed = 0, 0
 
@@ -115,6 +121,32 @@ check(
     "高三出现模型识别要求",
     "模型识别" in build_explain_system("高三"),
 )
+
+
+print("\n=== 6. 多轮对话历史格式化 ===")
+check("空历史返回空串", _format_history(None) == "")
+check("空列表返回空串", _format_history([]) == "")
+
+h1 = [{"question": "以 10 m/s 跑 3 秒求路程", "answer": "30 m"}]
+out1 = _format_history(h1)
+check("单轮包含题目", "以 10 m/s 跑 3 秒求路程" in out1, out1)
+check("单轮包含结论", "30 m" in out1, out1)
+
+h3 = [
+    {"question": "题一", "answer": "答一"},
+    {"question": "题二", "answer": "答二"},
+    {"question": "题三", "answer": "答三"},
+    {"question": "题四", "answer": "答四"},
+]
+out3 = _format_history(h3, limit=2)
+check("只保留最近 limit 轮", "题三" in out3 and "题四" in out3 and "题一" not in out3, out3)
+
+h_nl = [{"question": "题", "answer": "第一行\n第二行"}]
+check("答案换行被压平", "\n" not in _format_history(h_nl).split("结论：")[1], _format_history(h_nl))
+
+h_empty = [{"question": "", "answer": "无题"}, {"question": "有效题", "answer": "答"}]
+out_e = _format_history(h_empty)
+check("跳过空题目轮次", "有效题" in out_e and "无题" not in out_e, out_e)
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")

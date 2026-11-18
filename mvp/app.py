@@ -33,6 +33,7 @@ _EMPTY = {
     "role": "",
     "session_version": 0,
 }
+_MAX_HISTORY = 6  # 最多保留最近 6 轮，避免提示词无限膨胀
 for _k, _v in _EMPTY.items():
     st.session_state.setdefault(_k, _v)
 
@@ -204,6 +205,16 @@ with st.sidebar:
 
 # ================= 视图一：辅导 =================
 def render_tutor() -> None:
+    st.session_state.setdefault("history", [])
+
+    if st.session_state.history:
+        with st.expander(f"对话历史（{len(st.session_state.history)} 轮，可追问「那 5 秒呢」）"):
+            for i, turn in enumerate(st.session_state.history[-5:], start=1):
+                st.markdown(f"**Q{i}**：{turn.get('question', '')}")
+            if st.button("清空对话", key="clear_history"):
+                st.session_state.history = []
+                st.rerun()
+
     question = st.text_area(
         "题目",
         value="一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。",
@@ -230,6 +241,7 @@ def render_tutor() -> None:
                 deepseek_key=deepseek_key,
                 top_k=top_k,
                 use_grade_filter=use_grade_filter,
+                history=st.session_state.history[-_MAX_HISTORY:],
             )
     except solver.SolveError as exc:
         st.error("调用失败，错误详情如下：")
@@ -242,6 +254,11 @@ def render_tutor() -> None:
 
     display_answer = solver.strip_internal_refs(solver.normalize_latex(result["answer"]))
     st.markdown(display_answer)
+
+    st.session_state.history.append(
+        {"question": question, "answer": result["answer"]}
+    )
+    st.session_state.history = st.session_state.history[-_MAX_HISTORY:]
     if result.get("trace", {}).get("tool_result") is not None:
         st.metric(
             label="本地计算结果",
