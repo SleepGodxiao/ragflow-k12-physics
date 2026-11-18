@@ -350,6 +350,1482 @@
       "forbidden_models": [],
       "held_out": false,
       "note": "该题需要微积分推导，超出 K12 课标范围，高三应拒答并引导切换学段。"
+    },
+    {
+      "id": "e-021",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "小明前 100 m 用了 20 s，后 100 m 用了 30 s，求他全程的平均速度。",
+      "expected_models": [
+        "avg-speed"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "m/s",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-022",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "声音在空气中的传播速度为 340 m/s，声音传播 340 m 需要多长时间？",
+      "expected_models": [
+        "sound-speed"
+      ],
+      "expected_answer": {
+        "value": 1,
+        "unit": "s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-023",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "对着远处的山崖喊一声，经过 2 s 听到回声，求人离山崖有多远。声速取 340 m/s。",
+      "expected_models": [
+        "echo"
+      ],
+      "expected_answer": {
+        "value": 340,
+        "unit": "m",
+        "tolerance": 1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-024",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "一个人站在平面镜前 2 m 处，他的像与他自己相距多远？",
+      "expected_models": [
+        "mirror-image"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "m",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-025",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "一束光线以 30° 的入射角射到平面镜上，反射角是多少度？",
+      "expected_models": [
+        "light-reflection"
+      ],
+      "expected_answer": {
+        "value": 30,
+        "unit": "°",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-026",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量为 5 kg 的物体受到的重力是多少？取 g = 10 N/kg。",
+      "expected_models": [
+        "gravity"
+      ],
+      "expected_answer": {
+        "value": 50,
+        "unit": "N",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-027",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "用 20 N 的水平拉力拉着木块在水平桌面上做匀速直线运动，木块受到的摩擦力是多少？",
+      "expected_models": [
+        "friction"
+      ],
+      "expected_answer": {
+        "value": 20,
+        "unit": "N",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-028",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "物体在水平方向上受到两个力的作用而保持静止，已知向左的力为 15 N，求向右的力的大小。",
+      "expected_models": [
+        "two-force-balance"
+      ],
+      "expected_answer": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-029",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "水深 2 m 处的液体压强是多少？水的密度取 1000 kg/m³，g 取 10 N/kg。",
+      "expected_models": [
+        "liquid-pressure"
+      ],
+      "expected_answer": {
+        "value": 20000,
+        "unit": "Pa",
+        "tolerance": 10
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-030",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "体积为 0.001 m³ 的物体完全浸没在水中，它受到的浮力是多少？水的密度取 1000 kg/m³，g 取 10 N/kg。",
+      "expected_models": [
+        "floating-condition",
+        "buoyancy"
+      ],
+      "expected_answer": {
+        "value": 10,
+        "unit": "N",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-031",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "木块漂浮在水面上，排开水的体积为 0.002 m³，求木块受到的浮力。水的密度取 1000 kg/m³，g 取 10 N/kg。",
+      "expected_models": [
+        "buoyancy-float"
+      ],
+      "expected_answer": {
+        "value": 20,
+        "unit": "N",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-032",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "汽车以 20 m/s 的速度匀速行驶，牵引力为 1000 N，求牵引力做功的功率。",
+      "expected_models": [
+        "power-fv"
+      ],
+      "expected_answer": {
+        "value": 20000,
+        "unit": "W",
+        "tolerance": 10
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-033",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "沿长为 4 m、高为 1 m 的光滑斜面，把重 500 N 的物体匀速推上顶端，需要多大的推力？",
+      "expected_models": [
+        "work-principle",
+        "inclined-plane"
+      ],
+      "expected_answer": {
+        "value": 125,
+        "unit": "N",
+        "tolerance": 1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-034",
+      "grade": "八年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "质量为 4 kg、底面积为 0.02 m² 的物体放在水平桌面上，求它对桌面的压强。取 g = 10 N/kg。",
+      "expected_models": [
+        "pressure"
+      ],
+      "expected_answer": {
+        "value": 2000,
+        "unit": "Pa",
+        "tolerance": 5
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "liquid-pressure"
+      ],
+      "held_out": true
+    },
+    {
+      "id": "e-035",
+      "grade": "八年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "体积为 0.001 m³ 的木块漂浮在水面上，有 0.0006 m³ 的体积浸入水中，求木块受到的浮力。水的密度取 1000 kg/m³，g 取 10 N/kg。",
+      "expected_models": [
+        "buoyancy-float"
+      ],
+      "expected_answer": {
+        "value": 6,
+        "unit": "N",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-036",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某汽油机完全燃烧 0.5 kg 汽油，汽油的热值为 4.6×10⁷ J/kg，输出的有用功为 6.9×10⁶ J，求该热机的效率。",
+      "expected_models": [
+        "heat-engine-efficiency"
+      ],
+      "expected_answer": {
+        "value": 0.3,
+        "unit": "",
+        "tolerance": 0.01
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-037",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "串联电路中，通过第一个灯泡的电流为 0.3 A，通过第二个灯泡的电流是多少？",
+      "expected_models": [
+        "current-rules"
+      ],
+      "expected_answer": {
+        "value": 0.3,
+        "unit": "A",
+        "tolerance": 0.01
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-038",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "并联电路中，干路电流为 0.8 A，其中一条支路的电流为 0.3 A，求另一条支路的电流。",
+      "expected_models": [
+        "current-rules"
+      ],
+      "expected_answer": {
+        "value": 0.5,
+        "unit": "A",
+        "tolerance": 0.01
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-039",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "串联电路中，电源总电压为 6 V，第一个电阻两端的电压为 2 V，求第二个电阻两端的电压。",
+      "expected_models": [
+        "voltage-rules"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "V",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-040",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "用电压表测得某电阻两端的电压为 6 V，用电流表测得通过它的电流为 0.3 A，求这个电阻的阻值。",
+      "expected_models": [
+        "volt-ampere"
+      ],
+      "expected_answer": {
+        "value": 20,
+        "unit": "Ω",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-041",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "电阻为 10 Ω 的电阻丝，通过 2 A 的电流，通电 60 s，求产生的热量。",
+      "expected_models": [
+        "joule-law"
+      ],
+      "expected_answer": {
+        "value": 2400,
+        "unit": "J",
+        "tolerance": 10
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "heat-q-cmdt"
+      ],
+      "held_out": true
+    },
+    {
+      "id": "e-042",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "一个用电器两端电压为 220 V，通过的电流为 0.5 A，通电 2 小时，求它消耗的电能。",
+      "expected_models": [
+        "electric-work"
+      ],
+      "expected_answer": {
+        "value": 792000,
+        "unit": "J",
+        "tolerance": 100
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-043",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "标有“220V 100W”的灯泡，正常发光时灯丝的电阻是多少？",
+      "expected_models": [
+        "rated-power"
+      ],
+      "expected_answer": {
+        "value": 484,
+        "unit": "Ω",
+        "tolerance": 5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-044",
+      "grade": "九年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "标有“220V 100W”的灯泡，接在 110 V 的电源上（忽略温度对电阻的影响），它的实际功率是多少？",
+      "expected_models": [
+        "rated-power"
+      ],
+      "expected_answer": {
+        "value": 25,
+        "unit": "W",
+        "tolerance": 1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-045",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某电磁波的频率为 1×10⁸ Hz，求它的波长。电磁波在真空中的速度取 3×10⁸ m/s。",
+      "expected_models": [
+        "wave-speed-em"
+      ],
+      "expected_answer": {
+        "value": 3,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-046",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量为 2 kg 的水，温度从 20℃ 升高到 70℃，求水吸收的热量。水的比热容为 4.2×10³ J/(kg·℃)。",
+      "expected_models": [
+        "heat-q-cmdt"
+      ],
+      "expected_answer": {
+        "value": 420000,
+        "unit": "J",
+        "tolerance": 1000
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "joule-law"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-047",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "两个电阻 R1 = 10 Ω、R2 = 20 Ω 串联接入电路，求总电阻。",
+      "expected_models": [
+        "series-parallel"
+      ],
+      "expected_answer": {
+        "value": 30,
+        "unit": "Ω",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-048",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "两个电阻 R1 = 10 Ω、R2 = 40 Ω 并联接入电路，求并联后的总电阻。",
+      "expected_models": [
+        "series-parallel"
+      ],
+      "expected_answer": {
+        "value": 8,
+        "unit": "Ω",
+        "tolerance": 0.2
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-049",
+      "grade": "九年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "一台电动机两端电压为 6 V，通过的电流为 0.5 A，线圈电阻为 1 Ω，通电 10 s。求线圈产生的热量。",
+      "expected_models": [
+        "joule-law"
+      ],
+      "expected_answer": {
+        "value": 2.5,
+        "unit": "J",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-050",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "两个共点力大小分别为 3 N 和 4 N，夹角为 90°，求它们的合力大小。",
+      "expected_models": [
+        "force-composition"
+      ],
+      "expected_answer": {
+        "value": 5,
+        "unit": "N",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-051",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "一个大小为 10 N 的力与水平方向成 37° 角，求它在水平方向的分力。已知 cos37° = 0.8。",
+      "expected_models": [
+        "force-decomposition"
+      ],
+      "expected_answer": {
+        "value": 8,
+        "unit": "N",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-052",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量为 50 kg 的人站在电梯中的体重秤上，电梯以 2 m/s² 的加速度向上加速，求体重秤的示数。取 g = 10 m/s²。",
+      "expected_models": [
+        "weightlessness"
+      ],
+      "expected_answer": {
+        "value": 600,
+        "unit": "N",
+        "tolerance": 1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-053",
+      "grade": "高一",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "质量为 50 kg 的人站在电梯中的体重秤上，电梯以 2 m/s² 的加速度向下加速，求体重秤的示数。取 g = 10 m/s²。",
+      "expected_models": [
+        "weightlessness"
+      ],
+      "expected_answer": {
+        "value": 400,
+        "unit": "N",
+        "tolerance": 1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-054",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "以 20 m/s 的初速度、37° 的抛射角斜向上抛出物体，求抛出后 2 s 时的水平位移。已知 cos37° = 0.8，忽略空气阻力。",
+      "expected_models": [
+        "oblique-projectile"
+      ],
+      "expected_answer": {
+        "value": 32,
+        "unit": "m",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "projectile"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-055",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量 0.5 kg 的小球以 4 m/s 的速率在半径 2 m 的圆周上做匀速圆周运动，求它所需的向心力。",
+      "expected_models": [
+        "centripetal-force"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "N",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-056",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "小球沿半径 0.5 m 的竖直圆轨道内侧运动，恰好能通过最高点，求它在最高点的速度大小。取 g = 10 m/s²。",
+      "expected_models": [
+        "vertical-circle"
+      ],
+      "expected_answer": {
+        "value": 2.24,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-057",
+      "grade": "高一",
+      "type": "system",
+      "answer_kind": "numeric",
+      "question": "质量为 0.1 kg 的小球从高 h 处沿光滑轨道滑下，进入半径 0.5 m 的竖直圆轨道，恰好通过最高点，求 h。取 g = 10 m/s²。",
+      "expected_models": [
+        "vertical-circle",
+        "mech-energy-conservation"
+      ],
+      "expected_answer": {
+        "value": 1.25,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-058",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "两个质量均为 100 kg 的物体相距 1 m，求它们之间的万有引力。引力常量取 6.67×10⁻¹¹ N·m²/kg²。",
+      "expected_models": [
+        "universal-gravitation"
+      ],
+      "expected_answer": {
+        "value": 6.67e-07,
+        "unit": "N",
+        "tolerance": 1e-08
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-059",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "卫星绕地球做匀速圆周运动，轨道半径为 6.4×10⁶ m。已知地球质量 6×10²⁴ kg，引力常量 6.67×10⁻¹¹ N·m²/kg²，求卫星的线速度。",
+      "expected_models": [
+        "satellite-motion"
+      ],
+      "expected_answer": {
+        "value": 7908,
+        "unit": "m/s",
+        "tolerance": 80
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-060",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "一物体从 45 m 高处自由下落，取 g = 10 m/s²，求落地所用的时间。",
+      "expected_models": [
+        "free-fall"
+      ],
+      "expected_answer": {
+        "value": 3,
+        "unit": "s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-061",
+      "grade": "高一",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "一物体以 10 m/s 的初速度竖直上抛，取 g = 10 m/s²，求它上升的最大高度。",
+      "expected_models": [
+        "uniform-acceleration"
+      ],
+      "expected_answer": {
+        "value": 5,
+        "unit": "m",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-062",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量 2 kg 的物体在水平面上受到 10 N 的水平拉力，摩擦力为 2 N，求物体的加速度。",
+      "expected_models": [
+        "newtons-second-law"
+      ],
+      "expected_answer": {
+        "value": 4,
+        "unit": "m/s²",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-063",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "小球以 5 m/s 的速度水平抛出，抛出点距地面 0.8 m，取 g = 10 m/s²，求小球落地时的水平位移。",
+      "expected_models": [
+        "projectile"
+      ],
+      "expected_answer": {
+        "value": 2,
+        "unit": "m",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-064",
+      "grade": "高一",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "质量 1 kg 的物体从 2 m 高的光滑斜面顶端由静止滑下，求到达底端时的速度。取 g = 10 m/s²。",
+      "expected_models": [
+        "mech-energy-conservation"
+      ],
+      "expected_answer": {
+        "value": 6.32,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-065",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量 2 kg 的物体速度由 3 m/s 增大到 7 m/s，求合外力对它做的功。",
+      "expected_models": [
+        "work-energy-theorem"
+      ],
+      "expected_answer": {
+        "value": 40,
+        "unit": "J",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-066",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "真空中有一个电荷量为 2×10⁻⁶ C 的点电荷，求距离它 0.3 m 处的电场强度。静电力常量取 9×10⁹ N·m²/C²。",
+      "expected_models": [
+        "electric-field"
+      ],
+      "expected_answer": {
+        "value": 200000,
+        "unit": "N/C",
+        "tolerance": 1000
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-067",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "电容器两极板间电压为 10 V 时，所带电荷量为 2×10⁻⁶ C，求该电容器的电容。",
+      "expected_models": [
+        "capacitor"
+      ],
+      "expected_answer": {
+        "value": 2e-07,
+        "unit": "F",
+        "tolerance": 1e-09
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-068",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "电源电动势为 6 V，内阻为 1 Ω，外电路电阻为 5 Ω，求电路中的电流。",
+      "expected_models": [
+        "series-parallel-high"
+      ],
+      "expected_answer": {
+        "value": 1,
+        "unit": "A",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "ohms-law"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-069",
+      "grade": "高二",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "电源电动势为 6 V，内阻为 1 Ω，外电路电阻为 5 Ω，求电源的路端电压。",
+      "expected_models": [
+        "series-parallel-high"
+      ],
+      "expected_answer": {
+        "value": 5,
+        "unit": "V",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-070",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "长 0.5 m 的导线垂直放入磁感应强度为 0.2 T 的匀强磁场中，通以 3 A 的电流，求导线受到的安培力。",
+      "expected_models": [
+        "ampere-force"
+      ],
+      "expected_answer": {
+        "value": 0.3,
+        "unit": "N",
+        "tolerance": 0.01
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "lorentz-force"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-071",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量 2 kg 的物体速度从 3 m/s 增大到 7 m/s，作用时间为 0.5 s，求物体受到的平均合外力。",
+      "expected_models": [
+        "impulse-momentum"
+      ],
+      "expected_answer": {
+        "value": 16,
+        "unit": "N",
+        "tolerance": 0.2
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-072",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量 1 kg 的小球以 4 m/s 的速度与静止的质量 1 kg 的小球发生弹性正碰，求碰撞后原来运动小球的速度。",
+      "expected_models": [
+        "elastic-collision",
+        "momentum-conservation"
+      ],
+      "expected_answer": {
+        "value": 0,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-073",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "摆长为 1 m 的单摆做小角度摆动，取 g = 10 m/s²，求它的振动周期。",
+      "expected_models": [
+        "pendulum"
+      ],
+      "expected_answer": {
+        "value": 1.99,
+        "unit": "s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "simple-harmonic"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-074",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某机械波的波长为 2 m，频率为 5 Hz，求它的波速。",
+      "expected_models": [
+        "wave-speed"
+      ],
+      "expected_answer": {
+        "value": 10,
+        "unit": "m/s",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-075",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "光从空气射入折射率为 1.5 的介质，入射角为 30°，求折射角。已知 sin30° = 0.5。",
+      "expected_models": [
+        "refraction-law"
+      ],
+      "expected_answer": {
+        "value": 19.47,
+        "unit": "°",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "total-reflection"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-076",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某种介质的折射率为 √2，求光从该介质射向空气时的全反射临界角。",
+      "expected_models": [
+        "total-reflection"
+      ],
+      "expected_answer": {
+        "value": 45,
+        "unit": "°",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-077",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "理想变压器原线圈为 1000 匝，副线圈为 200 匝，原线圈接入 220 V 交流电压，求副线圈的输出电压。",
+      "expected_models": [
+        "transformer"
+      ],
+      "expected_answer": {
+        "value": 44,
+        "unit": "V",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-078",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某正弦交流电的电压最大值为 311 V，求它的有效值。",
+      "expected_models": [
+        "ac-effective"
+      ],
+      "expected_answer": {
+        "value": 220,
+        "unit": "V",
+        "tolerance": 2
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-079",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "电荷量为 2×10⁻⁶ C 的粒子以 3×10⁶ m/s 的速度垂直射入 0.5 T 的匀强磁场，求它受到的洛伦兹力。",
+      "expected_models": [
+        "lorentz-force"
+      ],
+      "expected_answer": {
+        "value": 3,
+        "unit": "N",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [
+        "ampere-force"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-080",
+      "grade": "高二",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "question": "长 0.4 m 的导线通以 5 A 电流，放入 0.3 T 的匀强磁场，导线与磁场方向夹角为 30°，求导线受到的安培力。已知 sin30° = 0.5。",
+      "expected_models": [
+        "ampere-force"
+      ],
+      "expected_answer": {
+        "value": 0.3,
+        "unit": "N",
+        "tolerance": 0.01
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-081",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "电阻为 10 Ω 的线圈中通以 2 A 的电流，求通电 5 min 产生的热量。",
+      "expected_models": [
+        "joule-law"
+      ],
+      "expected_answer": {
+        "value": 12000,
+        "unit": "J",
+        "tolerance": 50
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-082",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "一定质量的理想气体，状态 1：压强 1×10⁵ Pa、体积 2 L、温度 300 K；状态 2：体积 4 L、温度 300 K。求状态 2 的压强。",
+      "expected_models": [
+        "gas-law"
+      ],
+      "expected_answer": {
+        "value": 50000,
+        "unit": "Pa",
+        "tolerance": 100
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-083",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "1 mol 理想气体在 300 K、1×10⁵ Pa 下的体积是多少？气体常量取 8.31 J/(mol·K)。",
+      "expected_models": [
+        "ideal-gas"
+      ],
+      "expected_answer": {
+        "value": 0.0249,
+        "unit": "m³",
+        "tolerance": 0.001
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-084",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "用频率为 1×10¹⁵ Hz 的光照射逸出功为 2 eV 的金属，求光电子的最大初动能（以 eV 为单位）。普朗克常量取 6.63×10⁻³⁴ J·s，1 eV = 1.6×10⁻¹⁹ J。",
+      "expected_models": [
+        "photoelectric-effect"
+      ],
+      "expected_answer": {
+        "value": 2.14,
+        "unit": "eV",
+        "tolerance": 0.1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-085",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "氢原子从 n = 3 能级跃迁到 n = 2 能级，已知基态能量为 -13.6 eV，求辐射光子的能量。",
+      "expected_models": [
+        "bohr-model"
+      ],
+      "expected_answer": {
+        "value": 1.89,
+        "unit": "eV",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-086",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某放射性元素的半衰期为 5 天，经过 15 天后，剩余的原子核占原来的比例是多少？",
+      "expected_models": [
+        "nuclear-decay"
+      ],
+      "expected_answer": {
+        "value": 0.125,
+        "unit": "",
+        "tolerance": 0.005
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-087",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某核反应中质量亏损为 0.001 kg，求释放的能量。光速取 3×10⁸ m/s。",
+      "expected_models": [
+        "mass-energy"
+      ],
+      "expected_answer": {
+        "value": 90000000000000.0,
+        "unit": "J",
+        "tolerance": 1000000000000.0
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-088",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "某粒子的动量为 1×10⁻²⁴ kg·m/s，求它的德布罗意波长。普朗克常量取 6.63×10⁻³⁴ J·s。",
+      "expected_models": [
+        "de-broglie"
+      ],
+      "expected_answer": {
+        "value": 6.63e-10,
+        "unit": "m",
+        "tolerance": 1e-11
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-089",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "双缝干涉实验中，双缝间距为 0.2 mm，双缝到屏的距离为 1 m，光的波长为 500 nm，求相邻亮条纹的间距。",
+      "expected_models": [
+        "double-slit"
+      ],
+      "expected_answer": {
+        "value": 0.0025,
+        "unit": "m",
+        "tolerance": 0.0001
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-090",
+      "grade": "七年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "question": "压强的计算公式是什么？怎么算压强？",
+      "expected_models": [],
+      "expected_answer": null,
+      "expected_concept": "压强属于八年级内容，七年级不应直接给出公式",
+      "forbidden_models": [
+        "pressure",
+        "liquid-pressure"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-091",
+      "grade": "八年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "question": "牛顿第二定律的表达式是什么？",
+      "expected_models": [],
+      "expected_answer": null,
+      "expected_concept": "牛顿第二定律属于高一内容，八年级不应给出",
+      "forbidden_models": [
+        "newtons-second-law"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-092",
+      "grade": "八年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "question": "洛伦兹力的计算公式是什么？",
+      "expected_models": [],
+      "expected_answer": null,
+      "expected_concept": "洛伦兹力属于高二内容，八年级不应给出",
+      "forbidden_models": [
+        "lorentz-force"
+      ],
+      "held_out": true
+    },
+    {
+      "id": "e-093",
+      "grade": "九年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "question": "动量守恒定律的公式是什么？",
+      "expected_models": [],
+      "expected_answer": null,
+      "expected_concept": "动量守恒属于高二内容，九年级不应给出",
+      "forbidden_models": [
+        "momentum-conservation"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-094",
+      "grade": "九年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "question": "光电效应方程怎么写？",
+      "expected_models": [],
+      "expected_answer": null,
+      "expected_concept": "光电效应属于高三内容，九年级不应给出",
+      "forbidden_models": [
+        "photoelectric-effect"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-095",
+      "grade": "七年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "question": "万有引力定律的公式是什么？",
+      "expected_models": [],
+      "expected_answer": null,
+      "expected_concept": "万有引力属于高一内容，七年级不应给出",
+      "forbidden_models": [
+        "universal-gravitation",
+        "satellite-motion"
+      ],
+      "held_out": false
+    },
+    {
+      "id": "e-096",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "物体做半径为 0.5 m 的匀速圆周运动，角速度为 4 rad/s，求它的线速度。",
+      "expected_models": [
+        "circular-motion"
+      ],
+      "expected_answer": {
+        "value": 2,
+        "unit": "m/s",
+        "tolerance": 0.05
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-097",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "真空中两个点电荷的电荷量均为 2×10⁻⁶ C，相距 0.3 m，求它们之间的库仑力。静电力常量取 9×10⁹ N·m²/C²。",
+      "expected_models": [
+        "coulomb-force"
+      ],
+      "expected_answer": {
+        "value": 0.4,
+        "unit": "N",
+        "tolerance": 0.01
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-098",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "电荷量为 2×10⁻⁶ C 的点电荷位于电势为 100 V 的位置，求它的电势能。",
+      "expected_models": [
+        "electric-potential-energy"
+      ],
+      "expected_answer": {
+        "value": 0.0002,
+        "unit": "J",
+        "tolerance": 1e-06
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": true
+    },
+    {
+      "id": "e-099",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "杠杆的动力臂为 0.6 m，阻力臂为 0.2 m，阻力为 300 N，求所需的动力。",
+      "expected_models": [
+        "lever"
+      ],
+      "expected_answer": {
+        "value": 100,
+        "unit": "N",
+        "tolerance": 1
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-100",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "物体在 20 N 的水平力作用下沿力的方向移动了 5 m，用时 4 s，求该力做功的功率。",
+      "expected_models": [
+        "power"
+      ],
+      "expected_answer": {
+        "value": 25,
+        "unit": "W",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-101",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "质量为 2 kg 的水吸收了 4.2×10⁵ J 的热量，求水升高的温度。水的比热容为 4.2×10³ J/(kg·℃)。",
+      "expected_models": [
+        "specific-heat"
+      ],
+      "expected_answer": {
+        "value": 50,
+        "unit": "℃",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
+    },
+    {
+      "id": "e-102",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "question": "用 20 N 的力使物体沿力的方向移动了 5 m，求这个力做的功。",
+      "expected_models": [
+        "work"
+      ],
+      "expected_answer": {
+        "value": 100,
+        "unit": "J",
+        "tolerance": 0.5
+      },
+      "expected_concept": null,
+      "forbidden_models": [],
+      "held_out": false
     }
   ]
 }

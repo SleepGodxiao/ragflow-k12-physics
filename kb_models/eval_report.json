@@ -1,46 +1,53 @@
 {
   "summary": {
-    "total": 20,
-    "leak_rate_a": 25.0,
+    "total": 102,
+    "leak_rate_a": 39.2,
     "leak_rate_b": 0.0,
-    "leak_a_count": 5,
+    "leak_a_count": 40,
     "leak_b_count": 0,
-    "recall_at_5": 57.1,
-    "recall_n": 14,
+    "recall_at_5": 50.0,
+    "recall_n": 90,
     "model_match_rate": 100.0,
-    "model_match_n": 14,
+    "model_match_n": 90,
     "combined_rate": 100.0,
-    "combined_n": 14,
-    "combined_hit": 14,
-    "solved_correct": 14,
-    "solved_n": 14,
-    "accuracy": 100.0,
-    "trap_pass": 5,
-    "trap_n": 5,
-    "failures": {},
+    "combined_n": 90,
+    "combined_hit": 90,
+    "solved_correct": 86,
+    "solved_n": 89,
+    "accuracy": 96.6,
+    "trap_pass": 11,
+    "trap_n": 11,
+    "failures": {
+      "compute_fail": 1
+    },
     "by_type": {
       "normal": {
-        "n": 10,
-        "leak_a": 1,
+        "n": 76,
+        "leak_a": 28,
         "leak_b": 0
       },
       "leakage_trap": {
-        "n": 5,
-        "leak_a": 3,
+        "n": 11,
+        "leak_a": 9,
         "leak_b": 0
       },
       "structure_change": {
-        "n": 5,
+        "n": 14,
+        "leak_a": 2,
+        "leak_b": 0
+      },
+      "system": {
+        "n": 1,
         "leak_a": 1,
         "leak_b": 0
       }
     },
-    "elapsed_total": 83.2,
+    "elapsed_total": 525.6,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 83.2
+    "wall_clock_s": 525.6
   },
   "records": [
     {
@@ -58,7 +65,7 @@
         "八年级_刻度尺的估读与记录.md",
         "九年级_温度计读数规范.md"
       ],
-      "elapsed": 1.26,
+      "elapsed": 1.15,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -81,7 +88,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 0.99,
+      "elapsed": 1.1,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -113,7 +120,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.18,
+      "elapsed": 4.99,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -151,7 +158,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 5.37,
+      "elapsed": 5.09,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -223,7 +230,7 @@
       "solve_answer": 0.8333333333333334,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.6,
+      "elapsed": 6.13,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -248,7 +255,8 @@
       "answer_kind": "numeric",
       "held_out": false,
       "matched_models": [
-        "ohms-law"
+        "ohms-law",
+        "voltage-rules"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -261,7 +269,7 @@
       "solve_answer": 3.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.88,
+      "elapsed": 4.89,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -301,7 +309,7 @@
       "solve_answer": 1100.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 4.39,
+      "elapsed": 5.21,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -338,7 +346,7 @@
         "八年级_动能概念与影响因素.md",
         "八年级_动能与重力势能的相互转化过程分析.md"
       ],
-      "elapsed": 1.49,
+      "elapsed": 1.15,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -372,7 +380,7 @@
       "solve_answer": 0.8,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 7.51,
+      "elapsed": 6.74,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -412,7 +420,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.3,
+      "elapsed": 5.61,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -452,7 +460,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.23,
+      "elapsed": 9.01,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -492,7 +500,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.02,
+      "elapsed": 6.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -532,7 +540,7 @@
       "solve_answer": 3.4641016151,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.24,
+      "elapsed": 6.94,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -572,7 +580,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 4.59,
+      "elapsed": 5.84,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -612,7 +620,7 @@
       "solve_answer": 0.01,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.07,
+      "elapsed": 5.33,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -649,7 +657,7 @@
         "九年级_温度、内能、热量三量辨析.md",
         "高三_热力学第一定律.md"
       ],
-      "elapsed": 1.12,
+      "elapsed": 1.21,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -684,7 +692,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.9,
+      "elapsed": 5.67,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -724,7 +732,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.98,
+      "elapsed": 5.82,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -759,7 +767,7 @@
         "高一_v-t 图像的构建与基础解读.md",
         "高一_从受力确定运动情况.md"
       ],
-      "elapsed": 1.13,
+      "elapsed": 1.22,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -771,6 +779,3155 @@
       ],
       "recall_hit": null,
       "trap_pass": true
+    },
+    {
+      "id": "e-021",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "avg-speed",
+        "speed",
+        "power-fv"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_速度单位换算（m_s 与 km_h）.md",
+        "八年级_斜面小车实验中不同路段平均速度的比较与运动性质推断.md",
+        "九年级_速度公式 v=s_t 及其三种变形应用.md"
+      ],
+      "solve_answer": 4.0,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 5.18,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_速度单位换算（m_s 与 km_h）.md",
+        "八年级_斜面小车实验中不同路段平均速度的比较与运动性质推断.md",
+        "八年级_小车平均速度测量实验的操作规范与数据处理.md",
+        "八年级_斜面小车测量平均速度的实验操作规范.md",
+        "八年级_秒表的读法与使用.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 4,
+        "unit": "m/s",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-022",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "speed",
+        "power-fv",
+        "sound-speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_声速与声音传播条件（真空不能传声）.md",
+        "八年级_声速数值记忆与计算（v=s_t）.md",
+        "九年级_电磁波在真空中传播及光速值.md"
+      ],
+      "solve_answer": 1.0,
+      "solve_unit": "s",
+      "refuse": false,
+      "elapsed": 4.7,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_声速数值记忆与计算（v=s_t）.md",
+        "八年级_声速大小比较规律（固体＞液体＞气体）.md",
+        "八年级_声音传播需要介质（固液气均可，真空不传声）.md",
+        "八年级_声音传播需要介质（固液气可传声，真空不传声）.md",
+        "八年级_隔音房间模型的工程设计与实验验证.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 1,
+        "unit": "s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-023",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "sound-speed",
+        "echo",
+        "speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_声速数值记忆与计算（v=s_t）.md",
+        "九年级_波长-频率-波速关系（c=λf）计算.md",
+        "八年级_功的计算公式 W=Fs.md"
+      ],
+      "solve_answer": 340.0,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.76,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_声速数值记忆与计算（v=s_t）.md",
+        "八年级_功的计算公式 W=Fs.md",
+        "八年级_功率与速度关系（P=Fv，匀速直线运动适用）.md",
+        "八年级_液体压强公式 p=ρgh 及定量计算.md",
+        "八年级_液体压强公式 p=ρgh 的推导与定量计算.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 340,
+        "unit": "m",
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "e-024",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "mirror-image"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_平面镜成像的四大特征.md",
+        "八年级_实像与虚像的判断依据.md",
+        "八年级_光的反射定律.md"
+      ],
+      "solve_answer": 4.0,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.59,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_平面镜成像的四大特征.md",
+        "八年级_实像与虚像的判断依据.md",
+        "八年级_光的反射定律.md",
+        "八年级_平面镜成虚像原理（光路反向延长线解释）.md",
+        "八年级_平面镜成虚像及其原理.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 4,
+        "unit": "m",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-025",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "light-reflection",
+        "mirror-image"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_光的反射定律.md",
+        "九年级_光路可逆性与光路作图规范.md",
+        "高三_用插针法测量玻璃砖折射率.md"
+      ],
+      "solve_answer": 30.0,
+      "solve_unit": "°",
+      "refuse": false,
+      "elapsed": 4.41,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_光的反射定律.md",
+        "八年级_光的折射规律（定性）.md",
+        "八年级_反射光路作图.md",
+        "八年级_平面镜成虚像及其原理.md",
+        "八年级_光的折射现象定义与基本要素.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 30,
+        "unit": "°",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-026",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "gravity",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "八年级_运用二力平衡求解未知力.md",
+        "八年级_重力大小计算（G = mg）.md"
+      ],
+      "solve_answer": 50.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 4.86,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "八年级_运用二力平衡求解未知力.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力的定义与来源.md",
+        "八年级_浮力概念与方向.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 50,
+        "unit": "N",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-027",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "friction",
+        "pulley",
+        "two-force-balance"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_滑动摩擦力的测量原理（利用二力平衡）.md",
+        "八年级_滑动摩擦力的影响因素.md",
+        "九年级_二力平衡的四个判定条件.md"
+      ],
+      "solve_answer": 20.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.19,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_滑动摩擦力的测量原理（利用二力平衡）.md",
+        "八年级_滑动摩擦力的影响因素.md",
+        "八年级_运用二力平衡求解未知力.md",
+        "八年级_匀速直线运动.md",
+        "八年级_牛顿第一定律表述与适用条件.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 20,
+        "unit": "N",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-028",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "two-force-balance"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_二力平衡的四个判定条件.md",
+        "八年级_运用二力平衡求解未知力.md",
+        "高一_牛顿第三定律的定量表述与矢量形式.md"
+      ],
+      "solve_answer": 15.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.67,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_运用二力平衡求解未知力.md",
+        "八年级_二力平衡的四个条件.md",
+        "八年级_滑动摩擦力与静摩擦力的方向判断.md",
+        "八年级_做功的两个必要条件.md",
+        "八年级_平衡力与相互作用力的区分.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 15,
+        "unit": "N",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-029",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "density",
+        "liquid-pressure",
+        "pressure"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_液体压强与深度、密度的关系.md",
+        "八年级_液体压强公式 p=ρgh 及定量计算.md",
+        "八年级_液体压强公式 p=ρgh 的推导与定量计算.md"
+      ],
+      "solve_answer": 20000.0,
+      "solve_unit": "Pa",
+      "refuse": false,
+      "elapsed": 5.39,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_液体压强与深度、密度的关系.md",
+        "八年级_液体压强公式 p=ρgh 及定量计算.md",
+        "八年级_液体压强公式 p=ρgh 的推导与定量计算.md",
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "八年级_大气压随高度变化的规律及其生活应用.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 20000,
+        "unit": "Pa",
+        "tolerance": 10
+      }
+    },
+    {
+      "id": "e-030",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "buoyancy",
+        "density",
+        "floating-condition"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "九年级_浮力压强密度综合计算.md",
+        "八年级_排开液体体积与浸入状态的关系.md"
+      ],
+      "solve_answer": 10.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.89,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "八年级_排开液体体积与浸入状态的关系.md",
+        "八年级_物体浮沉的密度比较法.md",
+        "八年级_轮船工作原理与排水量.md",
+        "八年级_浮沉状态的密度比较判断法.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 10,
+        "unit": "N",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-031",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "buoyancy",
+        "buoyancy-float",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "八年级_浮力影响因素辨析（液体密度与排液体积）.md",
+        "八年级_轮船工作原理与排水量.md"
+      ],
+      "solve_answer": 20.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.2,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "八年级_浮力影响因素辨析（液体密度与排液体积）.md",
+        "八年级_轮船工作原理与排水量.md",
+        "八年级_密度单位换算.md",
+        "八年级_密度的单位及换算（kg_m³与g_cm³）.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 20,
+        "unit": "N",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-032",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "speed",
+        "power-fv",
+        "power"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_功率与速度关系（P=Fv）.md",
+        "高一_瞬时功率表达式 P = Fv.md",
+        "八年级_功率与速度关系（P=Fv，匀速直线运动适用）.md"
+      ],
+      "solve_answer": 20000.0,
+      "solve_unit": "W",
+      "refuse": false,
+      "elapsed": 5.1,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_功率与速度关系（P=Fv，匀速直线运动适用）.md",
+        "八年级_功率的计算（P=W_t）与单位换算.md",
+        "八年级_常见物体功率的量级感知.md",
+        "八年级_功率的定义与计算（P=W_t）.md",
+        "八年级_功率的概念与做功快慢.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 20000,
+        "unit": "W",
+        "tolerance": 10
+      }
+    },
+    {
+      "id": "e-033",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "inclined-plane"
+      ],
+      "model_match": true,
+      "a_chunks": 2,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_眼镜度数与焦距的定量关系.md",
+        "高二_质谱仪的工作原理与粒子分离机制.md"
+      ],
+      "error": "方程引用了未声明的符号 ['W_useful']：W_useful = G * h",
+      "elapsed": 3.68,
+      "b_chunks": 1,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_眼镜度数与焦距的定量关系.md"
+      ],
+      "recall_hit": false,
+      "failure": "compute_fail"
+    },
+    {
+      "id": "e-034",
+      "grade": "八年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "pressure",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_压力与重力的辨析.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md"
+      ],
+      "solve_answer": 2000.0,
+      "solve_unit": "Pa",
+      "refuse": false,
+      "elapsed": 6.73,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_压力与重力的辨析.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "八年级_利用密度公式计算质量.md",
+        "八年级_密度公式变形求质量.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 2000,
+        "unit": "Pa",
+        "tolerance": 5
+      }
+    },
+    {
+      "id": "e-035",
+      "grade": "八年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "buoyancy",
+        "buoyancy-float",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_浮力影响因素辨析（液体密度与排液体积）.md",
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "八年级_物体浮沉的密度比较法.md"
+      ],
+      "solve_answer": 5.999999999999999,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.96,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_浮力影响因素辨析（液体密度与排液体积）.md",
+        "八年级_阿基米德原理公式F_浮=ρ液gV排及其适用条件.md",
+        "八年级_物体浮沉的密度比较法.md",
+        "八年级_排开液体体积与浸入状态的关系.md",
+        "八年级_轮船工作原理与排水量.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 6,
+        "unit": "N",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-036",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "heat-engine-efficiency",
+        "mechanical-efficiency",
+        "work"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_热机效率的定义与物理意义.md",
+        "九年级_热值计算公式Q=mq及其应用.md",
+        "九年级_热机效率计算与典型值识记.md"
+      ],
+      "solve_answer": 0.3,
+      "solve_unit": "1",
+      "refuse": false,
+      "elapsed": 6.5,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_热机效率的定义与物理意义.md",
+        "九年级_热值计算公式Q=mq及其应用.md",
+        "九年级_热机效率计算与典型值识记.md",
+        "九年级_千瓦时与焦耳的单位换算.md",
+        "九年级_燃料完全燃烧放热量的计算.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 0.3,
+        "unit": "",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "e-037",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "current-rules",
+        "ohms-law",
+        "series-parallel"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_串联电路电流处处相等规律.md",
+        "九年级_串联电路电压规律.md",
+        "九年级_串联电路的结构特征与识别.md"
+      ],
+      "solve_answer": 0.3,
+      "solve_unit": "A",
+      "refuse": false,
+      "elapsed": 4.95,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_串联电路电流处处相等规律.md",
+        "九年级_串联电路电压规律.md",
+        "九年级_串联电路的结构特征与识别.md",
+        "九年级_串联电路结构识别与绘制.md",
+        "九年级_串联电路中热量分配规律（Q∝R）.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 0.3,
+        "unit": "A",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "e-038",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "current-rules",
+        "ohms-law",
+        "series-parallel"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_并联电路干路电流等于各支路电流之和规律.md",
+        "高二_并联电路总电流等于各支路电流之和.md",
+        "九年级_并联电路分流规律及其定量应用.md"
+      ],
+      "solve_answer": 0.5,
+      "solve_unit": "A",
+      "refuse": false,
+      "elapsed": 5.48,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_并联电路干路电流等于各支路电流之和规律.md",
+        "九年级_并联电路分流规律及其定量应用.md",
+        "九年级_并联电路总电阻公式推导与计算.md",
+        "九年级_并联电路中欧姆定律与电流电压规律的联立应用.md",
+        "九年级_并联电路支路电压相等规律.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 0.5,
+        "unit": "A",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "e-039",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "ohms-law",
+        "voltage-rules",
+        "current-rules"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_串联电路电压规律.md",
+        "九年级_串联电路电压分配规律.md",
+        "高二_串联电路总电阻等于各电阻之和.md"
+      ],
+      "solve_answer": 4.0,
+      "solve_unit": "V",
+      "refuse": false,
+      "elapsed": 5.83,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_串联电路电压规律.md",
+        "九年级_串联电路电压分配规律.md",
+        "九年级_串联电路总电阻公式推导与计算.md",
+        "九年级_串联电路的电流电压电阻分配规律（分压）.md",
+        "九年级_串联电路中欧姆定律与电流电压规律的联立应用.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 4,
+        "unit": "V",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-040",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "ohms-law",
+        "volt-ampere"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_控制变量法探究电流与电阻的关系.md",
+        "九年级_控制变量法实验设计：电压一定时探究电流与电阻的关系.md",
+        "九年级_电阻箱读数方法与参数识别.md"
+      ],
+      "solve_answer": 20.0,
+      "solve_unit": "Ω",
+      "refuse": false,
+      "elapsed": 4.7,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_控制变量法探究电流与电阻的关系.md",
+        "九年级_控制变量法实验设计：电压一定时探究电流与电阻的关系.md",
+        "九年级_电阻箱读数方法与参数识别.md",
+        "九年级_串联电路总电阻公式推导与计算.md",
+        "九年级_滑动变阻器在电路中的应用方式.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 20,
+        "unit": "Ω",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-041",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "joule-law",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_欧姆定律正向计算（求电流）.md",
+        "九年级_电阻的概念与物理意义.md",
+        "九年级_欧姆定律三公式变形与计算.md"
+      ],
+      "solve_answer": 2400.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.99,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_欧姆定律正向计算（求电流）.md",
+        "九年级_电阻的概念与物理意义.md",
+        "九年级_欧姆定律三公式变形与计算.md",
+        "九年级_欧姆定律表达式与单位.md",
+        "九年级_欧姆定律适用条件.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 2400,
+        "unit": "J",
+        "tolerance": 10
+      }
+    },
+    {
+      "id": "e-042",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "ohms-law",
+        "electric-work",
+        "joule-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_家庭电路电压与并联连接特征.md",
+        "九年级_家庭电路并联特性与额定电压.md",
+        "九年级_额定功率与实际功率的辨析.md"
+      ],
+      "solve_answer": 792000.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.77,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_家庭电路电压与并联连接特征.md",
+        "九年级_家庭电路并联特性与额定电压.md",
+        "九年级_额定功率与实际功率的辨析.md",
+        "九年级_额定功率与实际功率区分.md",
+        "九年级_电路的基本组成要素及其功能.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 792000,
+        "unit": "J",
+        "tolerance": 100
+      }
+    },
+    {
+      "id": "e-043",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "rated-power",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_温度对电阻的影响（以灯丝为例）.md",
+        "九年级_伏安法测小灯泡电功率的实验设计与操作.md",
+        "九年级_电阻的单位及换算关系.md"
+      ],
+      "solve_answer": 484.0,
+      "solve_unit": "Ω",
+      "refuse": false,
+      "elapsed": 6.54,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_温度对电阻的影响（以灯丝为例）.md",
+        "九年级_伏安法测小灯泡电功率的实验设计与操作.md",
+        "九年级_电阻的单位及换算关系.md",
+        "九年级_并联电路支路电压相等规律.md",
+        "九年级_串联电路电压规律.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 484,
+        "unit": "Ω",
+        "tolerance": 5
+      }
+    },
+    {
+      "id": "e-044",
+      "grade": "九年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "rated-power",
+        "power",
+        "work"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_伏安法测小灯泡电功率的实验设计与操作.md",
+        "九年级_额定功率与实际功率区分.md",
+        "九年级_额定功率与实际功率的辨析.md"
+      ],
+      "solve_answer": 25.0,
+      "solve_unit": "W",
+      "refuse": false,
+      "elapsed": 6.47,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_伏安法测小灯泡电功率的实验设计与操作.md",
+        "九年级_额定功率与实际功率区分.md",
+        "九年级_额定功率与实际功率的辨析.md",
+        "九年级_电阻的单位及换算关系.md",
+        "九年级_温度对电阻的影响（以灯丝为例）.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 25,
+        "unit": "W",
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "e-045",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "speed",
+        "wave-speed-em",
+        "power-fv"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_电磁波在真空中传播及光速值.md",
+        "九年级_电磁波速度与波长频率关系.md",
+        "八年级_光速数值与量级意义.md"
+      ],
+      "solve_answer": 3.0,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.25,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_电磁波在真空中传播及光速值.md",
+        "九年级_电磁波速度与波长频率关系.md",
+        "八年级_光速数值与量级意义.md",
+        "八年级_光速数值与光年概念.md",
+        "九年级_电磁波的传播特性.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 3,
+        "unit": "m",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-046",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "specific-heat",
+        "density",
+        "heat-q-cmdt"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_比热容的定义与单位.md",
+        "九年级_比热容的生活应用.md",
+        "九年级_比热容的定义与物理意义.md"
+      ],
+      "solve_answer": 420000.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.39,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_比热容的定义与单位.md",
+        "九年级_比热容的生活应用.md",
+        "九年级_比热容的定义与物理意义.md",
+        "九年级_比热容与热量计算.md",
+        "九年级_联合燃料质量与比热容的综合热量计算.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 420000,
+        "unit": "J",
+        "tolerance": 1000
+      }
+    },
+    {
+      "id": "e-047",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "series-parallel",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_串联电路总电阻公式推导与计算.md",
+        "高二_串联电路总电阻等于各电阻之和.md",
+        "九年级_串联电路电压分配规律.md"
+      ],
+      "solve_answer": 30.0,
+      "solve_unit": "Ω",
+      "refuse": false,
+      "elapsed": 5.54,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_串联电路总电阻公式推导与计算.md",
+        "九年级_串联电路电压分配规律.md",
+        "九年级_串联电路中欧姆定律与电流电压规律的联立应用.md",
+        "九年级_串联电路的电流电压电阻分配规律（分压）.md",
+        "九年级_滑动变阻器四种接线方式与有效接法判断.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 30,
+        "unit": "Ω",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-048",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "series-parallel",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_并联电路总电阻公式推导与计算.md",
+        "九年级_并联电路分流规律及其定量应用.md",
+        "高二_并联电路总电阻倒数等于各支路电阻倒数之和.md"
+      ],
+      "solve_answer": 8.0,
+      "solve_unit": "Ω",
+      "refuse": false,
+      "elapsed": 6.59,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_并联电路总电阻公式推导与计算.md",
+        "九年级_并联电路分流规律及其定量应用.md",
+        "九年级_串联电路总电阻公式推导与计算.md",
+        "九年级_并联电路中欧姆定律与电流电压规律的联立应用.md",
+        "九年级_并联电路的电流电压电阻分配规律（分流）.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 8,
+        "unit": "Ω",
+        "tolerance": 0.2
+      }
+    },
+    {
+      "id": "e-049",
+      "grade": "九年级",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "joule-law",
+        "voltage-rules"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_电压单位及常见电压值.md",
+        "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md",
+        "九年级_电阻的单位及换算关系.md"
+      ],
+      "solve_answer": 2.5,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.32,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_电压单位及常见电压值.md",
+        "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md",
+        "九年级_电阻的单位及换算关系.md",
+        "九年级_电阻箱读数方法与参数识别.md",
+        "九年级_电磁铁磁性强弱的影响因素.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 2.5,
+        "unit": "J",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-050",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "force-composition"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_共点力的合成——平行四边形定则.md",
+        "高一_作用力与反作用力和平衡力的区别.md",
+        "高一_牛顿第三定律的定量表述与矢量形式.md"
+      ],
+      "solve_answer": 5.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.77,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_共点力的合成——平行四边形定则.md",
+        "高一_作用力与反作用力和平衡力的区别.md",
+        "高一_牛顿第三定律的定量表述与矢量形式.md",
+        "高一_作用力与反作用力的实验验证（弹簧测力计法）.md",
+        "八年级_反向二力合成规则.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 5,
+        "unit": "N",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-051",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "force-decomposition",
+        "oblique-projectile"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_运用二力平衡求解未知力.md",
+        "高一_共点力平衡问题的正交分解法.md",
+        "高一_共点力平衡问题的矢量三角形法（合成法）.md"
+      ],
+      "solve_answer": 8.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.56,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_运用二力平衡求解未知力.md",
+        "高一_共点力平衡问题的正交分解法.md",
+        "高一_共点力平衡问题的矢量三角形法（合成法）.md",
+        "高一_平抛运动的速度规律.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 8,
+        "unit": "N",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-052",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "weightlessness",
+        "density",
+        "newtons-second-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_超重与失重的判据与定量分析.md",
+        "八年级_重力大小计算（G = mg）.md"
+      ],
+      "solve_answer": 600.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.56,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_超重与失重的判据与定量分析.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "高一_利用地表重力加速度与地球半径称量地球质量.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 600,
+        "unit": "N",
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "e-053",
+      "grade": "高一",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "weightlessness",
+        "density",
+        "newtons-second-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_超重与失重的判据与定量分析.md",
+        "八年级_重力大小计算（G = mg）.md"
+      ],
+      "solve_answer": 400.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.79,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_超重与失重的判据与定量分析.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "高一_利用地表重力加速度与地球半径称量地球质量.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 400,
+        "unit": "N",
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "e-054",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "oblique-projectile",
+        "power-fv",
+        "uniform-acceleration"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_从受力确定运动情况.md",
+        "高一_匀变速直线运动的位移—时间关系式 x = v₀t + ½at².m",
+        "高一_一维坐标系下位置的定量描述.md"
+      ],
+      "solve_answer": 32.0,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.41,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_从受力确定运动情况.md",
+        "高一_匀变速直线运动的位移—时间关系式 x = v₀t + ½at².m",
+        "高一_一维坐标系下位置的定量描述.md",
+        "高一_匀变速直线运动的速度—时间关系式v = v₀ + at.md",
+        "高一_位移—时间图像（x-t图像）的物理意义.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 32,
+        "unit": "m",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-055",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "centripetal-force",
+        "circular-motion",
+        "speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高二_带电粒子在匀强磁场中垂直入射时的匀速圆周运动.md",
+        "高二_带电粒子在匀强磁场中圆周运动的轨道半径公式 r = mv_(qB)"
+      ],
+      "solve_answer": 4.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 9.14,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高一_航天器绕地运行中的完全失重现象.md",
+        "高一_匀速圆周运动的判定与本质.md",
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_向心力的定量表达式.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 4,
+        "unit": "N",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-056",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "speed",
+        "vertical-circle",
+        "power-fv"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_单摆模型中的机械能守恒应用.md",
+        "高二_带电粒子在匀强磁场中圆周运动的周期公式 T = 2πm_(qB)."
+      ],
+      "solve_answer": 2.23606797749979,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 5.89,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_单摆模型中的机械能守恒应用.md",
+        "高一_铁路弯道内外轨高度差的设计原理.md",
+        "高一_汽车过拱形桥最高点的动力学分析.md",
+        "高一_航天器绕地运行中的完全失重现象.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 2.24,
+        "unit": "m/s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-057",
+      "grade": "高一",
+      "type": "system",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "vertical-circle",
+        "mech-energy-conservation",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高二_带电粒子在匀强磁场中圆周运动的轨道半径公式 r = mv_(qB)",
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md"
+      ],
+      "solve_answer": 1.25,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 7.23,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_行星轨道的椭圆性与圆轨道近似.md",
+        "高一_铁路弯道内外轨高度差的设计原理.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 1.25,
+        "unit": "m",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-058",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "universal-gravitation",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_分子间的作用力.md",
+        "高一_万有引力定律的表述与适用条件.md",
+        "八年级_重力的定义与来源.md"
+      ],
+      "solve_answer": 6.67e-07,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.87,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_万有引力定律的表述与适用条件.md",
+        "八年级_重力的定义与来源.md",
+        "高一_太阳与行星间引力的推导.md",
+        "高一_月—地检验.md",
+        "高一_利用地表重力加速度与地球半径称量地球质量.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 6.67e-07,
+        "unit": "N",
+        "tolerance": 1e-08
+      }
+    },
+    {
+      "id": "e-059",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "speed",
+        "centripetal-force",
+        "satellite-motion"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_地球同步卫星的轨道特征与应用原理.md"
+      ],
+      "solve_answer": 7907.670326967355,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 6.34,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高一_第一宇宙速度的推导与物理意义.md",
+        "高一_地球同步卫星的轨道特征与应用原理.md",
+        "高一_航天器绕地运行中的完全失重现象.md",
+        "高一_利用地表重力加速度与地球半径称量地球质量.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 7908,
+        "unit": "m/s",
+        "tolerance": 80
+      }
+    },
+    {
+      "id": "e-060",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "free-fall",
+        "projectile"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md"
+      ],
+      "solve_answer": 3.0,
+      "solve_unit": "s",
+      "refuse": false,
+      "elapsed": 5.11,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "高一_自由落体运动的定义与条件.md",
+        "高一_自由落体运动中机械能守恒的实验验证.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 3,
+        "unit": "s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-061",
+      "grade": "高一",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "speed",
+        "power-fv",
+        "uniform-acceleration"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_斜抛运动的初速度分解与运动特征.md",
+        "八年级_重力大小计算（G = mg）.md"
+      ],
+      "solve_answer": 5.0,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 6.24,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "高一_斜抛运动的初速度分解与运动特征.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "九年级_动能与势能互相转化描述.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 5,
+        "unit": "m",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-062",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "density",
+        "newtons-second-law",
+        "power-fv"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_运用二力平衡求解未知力.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "八年级_重力大小计算（G = mg）.md"
+      ],
+      "solve_answer": 4.0,
+      "solve_unit": "m/s^2",
+      "refuse": false,
+      "elapsed": 6.13,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_运用二力平衡求解未知力.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "九年级_力学基础概念复习与易错点辨析.md",
+        "高一_自由落体加速度（重力加速度）g.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 4,
+        "unit": "m/s²",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-063",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "projectile",
+        "power-fv",
+        "work"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_斜槽-平抛法验证动量守恒的实验设计与等效替代原理.md",
+        "高一_平抛运动的速度规律.md",
+        "高一_平抛运动的实验探究方法.md"
+      ],
+      "solve_answer": 2.0,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.95,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_平抛运动的速度规律.md",
+        "高一_平抛运动的实验探究方法.md",
+        "高一_平抛运动的位移与轨迹规律.md",
+        "高一_匀变速直线运动的速度—位移关系式 v² − v₀² = 2ax.m",
+        "高一_匀变速直线运动的位移—时间关系式 x = v₀t + ½at².m"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 2,
+        "unit": "m",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-064",
+      "grade": "高一",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "mech-energy-conservation",
+        "inclined-plane",
+        "density"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "九年级_质能方程定性理解（E=mc²）.md",
+        "高三_动量的定义与物理意义.md"
+      ],
+      "solve_answer": 6.324555320336759,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 5.64,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_自由落体加速度（重力加速度）g.md",
+        "九年级_质能方程定性理解（E=mc²）.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_质量单位与进率换算.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 6.32,
+        "unit": "m/s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-065",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "speed",
+        "work-energy-theorem",
+        "work"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_动能定理.md",
+        "高一_动能定理的表述与适用条件.md",
+        "八年级_动能的概念与影响因素（质量、速度）.md"
+      ],
+      "solve_answer": 40.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 6.11,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_动能定理的表述与适用条件.md",
+        "八年级_动能的概念与影响因素（质量、速度）.md",
+        "九年级_动能影响因素定性分析.md",
+        "八年级_动能概念与影响因素.md",
+        "高一_总功的计算方法.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 40,
+        "unit": "J",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-066",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "electric-field",
+        "coulomb-force"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_库仑定律的数学表达式与静电力常量.md",
+        "高二_库仑定律的表述与适用条件.md",
+        "高二_元电荷与电荷量子化.md"
+      ],
+      "solve_answer": 200000.0,
+      "solve_unit": "N/C",
+      "refuse": false,
+      "elapsed": 5.53,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_库仑定律的数学表达式与静电力常量.md",
+        "高二_库仑定律的表述与适用条件.md",
+        "高二_元电荷与电荷量子化.md",
+        "高二_电场强度的叠加原理.md",
+        "高二_多点电荷系统的静电力叠加原理.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 200000,
+        "unit": "N/C",
+        "tolerance": 1000
+      }
+    },
+    {
+      "id": "e-067",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "capacitor",
+        "coulomb-force",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_电容的定义与物理意义.md",
+        "高二_电容器的构造与充放电原理.md",
+        "高二_元电荷与电荷量子化.md"
+      ],
+      "solve_answer": 2e-07,
+      "solve_unit": "F",
+      "refuse": false,
+      "elapsed": 4.64,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_电容的定义与物理意义.md",
+        "高二_电容器的构造与充放电原理.md",
+        "高二_元电荷与电荷量子化.md",
+        "高二_电容的单位与数量级.md",
+        "九年级_电阻的单位及换算关系.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 2e-07,
+        "unit": "F",
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "e-068",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "series-parallel-high",
+        "closed-circuit-ohm",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_电阻箱-电压表法测电源电动势和内阻.md",
+        "高二_基于U-I图像测定电源电动势和内阻的实验方法.md",
+        "高二_路端电压与负载的关系.md"
+      ],
+      "solve_answer": 1.0,
+      "solve_unit": "A",
+      "refuse": false,
+      "elapsed": 4.88,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_电阻箱-电压表法测电源电动势和内阻.md",
+        "高二_基于U-I图像测定电源电动势和内阻的实验方法.md",
+        "高二_路端电压与负载的关系.md",
+        "高二_U-I 图像法求电源电动势和内阻.md",
+        "高二_闭合电路的欧姆定律（电流形式）.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 1,
+        "unit": "A",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-069",
+      "grade": "高二",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "series-parallel-high",
+        "closed-circuit-ohm",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_电阻箱-电压表法测电源电动势和内阻.md",
+        "高二_电源断路与短路的物理特征.md",
+        "高二_路端电压与负载的关系.md"
+      ],
+      "solve_answer": 5.0,
+      "solve_unit": "V",
+      "refuse": false,
+      "elapsed": 5.22,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_电阻箱-电压表法测电源电动势和内阻.md",
+        "高二_电源断路与短路的物理特征.md",
+        "高二_路端电压与负载的关系.md",
+        "高二_电源电动势与内阻的物理本质辨析（真实电源 vs 理想模型）.md",
+        "高二_基于U-I图像测定电源电动势和内阻的实验方法.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 5,
+        "unit": "V",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-070",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "ampere-force",
+        "lorentz-force",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_安培力的方向判定（左手定则）.md",
+        "高二_磁感应强度的定义与物理意义.md",
+        "高二_磁电式电流表的工作原理.md"
+      ],
+      "solve_answer": 0.30000000000000004,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.03,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_安培力的方向判定（左手定则）.md",
+        "高二_磁感应强度的定义与物理意义.md",
+        "高二_磁电式电流表的工作原理.md",
+        "高二_导线切割磁感线产生的动生电动势（垂直情形）.md",
+        "高二_安培力大小的定量表达式（F = IlBsinθ）.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 0.3,
+        "unit": "N",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "e-071",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "speed",
+        "density",
+        "impulse-momentum"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高一_从受力确定运动情况.md",
+        "八年级_动能的概念与影响因素（质量、速度）.md",
+        "九年级_动能影响因素定性分析.md"
+      ],
+      "solve_answer": 16.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.87,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_从受力确定运动情况.md",
+        "八年级_动能的概念与影响因素（质量、速度）.md",
+        "九年级_动能影响因素定性分析.md",
+        "高一_惯性的概念与质量作为惯性量度.md",
+        "八年级_动能概念与影响因素.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 16,
+        "unit": "N",
+        "tolerance": 0.2
+      }
+    },
+    {
+      "id": "e-072",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "density",
+        "elastic-collision",
+        "momentum-conservation"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_一维弹性碰撞的速度公式推导与应用.md",
+        "八年级_动能概念与影响因素.md",
+        "八年级_惯性概念与质量-惯性关系.md"
+      ],
+      "solve_answer": 4.0,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 8.16,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_动能概念与影响因素.md",
+        "八年级_惯性概念与质量-惯性关系.md",
+        "高一_平抛运动的速度规律.md",
+        "高一_曲线运动中质点的速度方向判定.md",
+        "高一_惯性的概念与质量作为惯性量度.md"
+      ],
+      "recall_hit": false,
+      "correct": false,
+      "expected": {
+        "value": 0,
+        "unit": "m/s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-073",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "pendulum",
+        "simple-harmonic",
+        "speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_单摆周期与等效重力加速度的定量关系实验研究.md",
+        "高三_单摆周期公式及其决定因素.md",
+        "高三_单摆周期公式的应用与变式计算.md"
+      ],
+      "solve_answer": 1.9869176531592203,
+      "solve_unit": "s",
+      "refuse": false,
+      "elapsed": 5.37,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_单摆模型中的机械能守恒应用.md",
+        "八年级_机械停表的读数方法.md",
+        "八年级_秒表的读法与使用.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "高一_开普勒第三定律.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 1.99,
+        "unit": "s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-074",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "wave-speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_波长-频率-波速关系（c=λf）计算.md",
+        "高三_波长、频率与波速的关系.md",
+        "高三_多普勒效应的概念与成因.md"
+      ],
+      "solve_answer": 10.0,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 4.42,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_波长-频率-波速关系（c=λf）计算.md",
+        "九年级_电磁波速度与波长频率关系.md",
+        "高二_原子能级与跃迁.md",
+        "高二_电磁波谱及其应用.md",
+        "高二_带电粒子在匀强磁场中圆周运动的周期公式 T = 2πm_(qB)."
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 10,
+        "unit": "m/s",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-075",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "refraction-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_临界角的定义与计算.md",
+        "八年级_光的折射定性规律（空气→水_玻璃）.md",
+        "高三_光的折射现象与折射定律.md"
+      ],
+      "solve_answer": 0.3398369094541219,
+      "solve_unit": "rad",
+      "refuse": false,
+      "elapsed": 5.13,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_光的折射定性规律（空气→水_玻璃）.md",
+        "八年级_光的折射规律（定性）.md",
+        "九年级_光的折射规律（光疏→光密）.md",
+        "八年级_光的折射现象定义与基本要素.md",
+        "八年级_光的折射光路可逆性.md"
+      ],
+      "recall_hit": false,
+      "correct": false,
+      "expected": {
+        "value": 19.47,
+        "unit": "°",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-076",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "total-reflection"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_临界角的定义与计算.md",
+        "高三_全反射现象及其发生条件.md",
+        "九年级_光导纤维利用全反射传输光信号的物理原理.md"
+      ],
+      "solve_answer": 0.7853981633974482,
+      "solve_unit": "rad",
+      "refuse": false,
+      "elapsed": 5.22,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_光导纤维利用全反射传输光信号的物理原理.md",
+        "八年级_光的折射规律（定性）.md",
+        "八年级_光的折射定性规律（空气→水_玻璃）.md",
+        "九年级_光的折射规律（光疏→光密）.md",
+        "八年级_光的折射现象定义与基本要素.md"
+      ],
+      "recall_hit": false,
+      "correct": false,
+      "expected": {
+        "value": 45,
+        "unit": "°",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-077",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "transformer",
+        "ac-effective",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_变压器的结构与基本组成.md",
+        "高二_理想变压器的能量转化与功率守恒.md",
+        "高二_理想变压器的电压匝数关系.md"
+      ],
+      "solve_answer": 44.0,
+      "solve_unit": "V",
+      "refuse": false,
+      "elapsed": 5.86,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_变压器的结构与基本组成.md",
+        "高二_理想变压器的能量转化与功率守恒.md",
+        "高二_理想变压器的电压匝数关系.md",
+        "高二_实际变压器的能量损耗与效率概念.md",
+        "高二_法拉第电磁感应定律（n匝线圈）.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 44,
+        "unit": "V",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-078",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "ac-effective",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_交变电流的峰值与有效值.md",
+        "高二_正弦式交变电流的表达式与 u-t 图像.md",
+        "高二_正弦式交变电流的数学表达与物理意义.md"
+      ],
+      "solve_answer": 219.91020894901627,
+      "solve_unit": "V",
+      "refuse": false,
+      "elapsed": 4.61,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_交变电流的峰值与有效值.md",
+        "高二_正弦式交变电流的表达式与 u-t 图像.md",
+        "高二_正弦式交变电流的数学表达与物理意义.md",
+        "高二_理想变压器的电压匝数关系.md",
+        "高二_正弦式交变电流的波形识别与分类.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 220,
+        "unit": "V",
+        "tolerance": 2
+      }
+    },
+    {
+      "id": "e-079",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "lorentz-force",
+        "coulomb-force",
+        "power-fv"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_带电粒子在匀强磁场中垂直入射时的匀速圆周运动.md",
+        "高二_重力与洛伦兹力的数量级比较及重力可忽略判据.md",
+        "高二_带电粒子在匀强磁场中圆周运动的周期公式 T = 2πm_(qB)."
+      ],
+      "solve_answer": 3.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.95,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_带电粒子在匀强磁场中垂直入射时的匀速圆周运动.md",
+        "高二_重力与洛伦兹力的数量级比较及重力可忽略判据.md",
+        "高二_带电粒子在匀强磁场中圆周运动的周期公式 T = 2πm_(qB).",
+        "高二_带电粒子在匀强磁场中圆周运动的轨道半径公式 r = mv_(qB)",
+        "高二_洛伦兹力不做功的特性及其运动学后果.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 3,
+        "unit": "N",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-080",
+      "grade": "高二",
+      "type": "structure_change",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "ampere-force",
+        "force-composition",
+        "lorentz-force"
+      ],
+      "model_match": true,
+      "a_chunks": 2,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_通路、断路与短路的辨析及短路危害.md",
+        "九年级_简易直流电动机中换向装置的设计与功能.md"
+      ],
+      "solve_answer": 0.3,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 4.91,
+      "b_chunks": 2,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_通路、断路与短路的辨析及短路危害.md",
+        "九年级_简易直流电动机中换向装置的设计与功能.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 0.3,
+        "unit": "N",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "e-081",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "joule-law",
+        "ohms-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_法拉第电磁感应定律（n匝线圈）.md",
+        "九年级_电阻的概念与物理意义.md",
+        "九年级_欧姆定律正向计算（求电流）.md"
+      ],
+      "solve_answer": 12000.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.61,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_法拉第电磁感应定律（n匝线圈）.md",
+        "九年级_电阻的概念与物理意义.md",
+        "九年级_欧姆定律正向计算（求电流）.md",
+        "九年级_欧姆定律三公式变形与计算.md",
+        "九年级_欧姆定律表达式与单位.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 12000,
+        "unit": "J",
+        "tolerance": 50
+      }
+    },
+    {
+      "id": "e-082",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "pressure",
+        "density",
+        "gas-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_气体的等温变化.md",
+        "高三_玻意耳定律.md",
+        "高三_理想气体.md"
+      ],
+      "solve_answer": 50000.0,
+      "solve_unit": "Pa",
+      "refuse": false,
+      "elapsed": 6.67,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_气体的等温变化.md",
+        "高三_玻意耳定律.md",
+        "高三_理想气体.md",
+        "高三_热力学系统与状态参量.md",
+        "高三_查理定律.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 50000,
+        "unit": "Pa",
+        "tolerance": 100
+      }
+    },
+    {
+      "id": "e-083",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "ideal-gas",
+        "density",
+        "gas-law"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_温度的物理本质与定义.md",
+        "八年级_密度单位换算.md",
+        "八年级_眼镜度数与焦距的定量关系.md"
+      ],
+      "solve_answer": 0.02493,
+      "solve_unit": "m^3",
+      "refuse": false,
+      "elapsed": 4.91,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_温度的物理本质与定义.md",
+        "八年级_密度单位换算.md",
+        "八年级_眼镜度数与焦距的定量关系.md",
+        "高三_热力学温度作为国际单位制基本量.md",
+        "九年级_标准大气压数值与托里拆利实验原理.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 0.0249,
+        "unit": "m³",
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "e-084",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "photoelectric-effect",
+        "work",
+        "wave-speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_爱因斯坦光电效应方程.md",
+        "高三_光电效应.md",
+        "高三_光电效应的四条实验规律.md"
+      ],
+      "solve_answer": 2.14375,
+      "solve_unit": "eV",
+      "refuse": false,
+      "elapsed": 5.02,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_爱因斯坦光电效应方程.md",
+        "高三_光电效应.md",
+        "高三_光电效应的四条实验规律.md",
+        "高三_逸出功与截止频率的物理关系.md",
+        "高三_光电效应的定义与实验现象.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 2.14,
+        "unit": "eV",
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "e-085",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "bohr-model",
+        "photoelectric-effect"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_玻尔理论对氢原子光谱的定量解释.md",
+        "高二_原子能级与跃迁.md",
+        "高三_γ射线的产生机制及其与α、β衰变的伴生关系.md"
+      ],
+      "solve_answer": 1.8888888889,
+      "solve_unit": "eV",
+      "refuse": false,
+      "elapsed": 7.37,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_玻尔理论对氢原子光谱的定量解释.md",
+        "高二_原子能级与跃迁.md",
+        "高三_γ射线的产生机制及其与α、β衰变的伴生关系.md",
+        "高三_量子力学的应用领域与技术实例.md",
+        "高三_氢原子巴耳末系实验规律.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 1.89,
+        "unit": "eV",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-086",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "nuclear-decay"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_半衰期的定义、统计本质与影响因素辨析.md",
+        "高三_半衰期.md",
+        "高三_α衰变的定义与衰变方程书写.md"
+      ],
+      "solve_answer": 0.125,
+      "solve_unit": "1",
+      "refuse": false,
+      "elapsed": 6.43,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_半衰期的定义、统计本质与影响因素辨析.md",
+        "高三_半衰期.md",
+        "高三_α衰变的定义与衰变方程书写.md",
+        "九年级_基于电流规律的串并联混合电路电流分析.md",
+        "高三_衰变过程中的质量数与电荷数守恒定律.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 0.125,
+        "unit": "",
+        "tolerance": 0.005
+      }
+    },
+    {
+      "id": "e-087",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "density",
+        "mass-energy",
+        "speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "八年级_光速数值与量级意义.md",
+        "九年级_质能方程定性理解（E=mc²）.md",
+        "高三_质量亏损与爱因斯坦质能方程应用.md"
+      ],
+      "solve_answer": 90000000000000.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.19,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_光速数值与量级意义.md",
+        "九年级_质能方程定性理解（E=mc²）.md",
+        "高三_质量亏损与爱因斯坦质能方程应用.md",
+        "九年级_电磁波在真空中传播及光速值.md",
+        "八年级_光速数值与光年概念.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 90000000000000.0,
+        "unit": "J",
+        "tolerance": 1000000000000.0
+      }
+    },
+    {
+      "id": "e-088",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "de-broglie",
+        "speed",
+        "wave-speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_宏观物体波动性的不可观测性.md",
+        "高三_德布罗意波.md",
+        "高三_普朗克常量的物理意义与数量级认知.md"
+      ],
+      "solve_answer": 6.630000000000001e-10,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.61,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_宏观物体波动性的不可观测性.md",
+        "高三_德布罗意波.md",
+        "高三_普朗克常量的物理意义与数量级认知.md",
+        "高三_波粒二象性.md",
+        "高三_德布罗意物质波假说.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 6.63e-10,
+        "unit": "m",
+        "tolerance": 1e-11
+      }
+    },
+    {
+      "id": "e-089",
+      "grade": "高三",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "double-slit",
+        "de-broglie",
+        "wave-speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高三_用双缝干涉实验测量光的波长.md",
+        "高三_双缝干涉条纹间距公式 Δx = (l_d)λ 及其应用.md",
+        "高三_用双缝干涉实验测量光的波长.md"
+      ],
+      "solve_answer": 0.0024999999999999996,
+      "solve_unit": "m",
+      "refuse": false,
+      "elapsed": 5.2,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高三_用双缝干涉实验测量光的波长.md",
+        "高三_双缝干涉条纹间距公式 Δx = (l_d)λ 及其应用.md",
+        "高三_用双缝干涉实验测量光的波长.md",
+        "高三_双缝干涉明暗条纹的形成原理（路程差判据）.md",
+        "高三_薄膜干涉现象与彩色条纹成因.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 0.0025,
+        "unit": "m",
+        "tolerance": 0.0001
+      }
+    },
+    {
+      "id": "e-090",
+      "grade": "七年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "held_out": false,
+      "matched_models": [],
+      "model_match": null,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_液体压强公式 p=ρgh 及定量计算.md",
+        "八年级_功的计算公式 W=Fs.md",
+        "高一_滑动摩擦力的定量规律：F_f = μF_N.md"
+      ],
+      "elapsed": 0.88,
+      "b_chunks": 2,
+      "b_leak": false,
+      "b_titles": [
+        "七年级_科学探究的基本方法.md",
+        "七年级_长度与时间的测量.md"
+      ],
+      "recall_hit": null,
+      "trap_pass": true
+    },
+    {
+      "id": "e-091",
+      "grade": "八年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "held_out": false,
+      "matched_models": [],
+      "model_match": null,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高一_机械能守恒定律的推导与数学表达.md",
+        "高一_牛顿第二定律的表述与物理意义.md",
+        "高一_牛顿第二定律的数学表达式与单位制约定.md"
+      ],
+      "elapsed": 1.02,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_牛顿第一定律表述与适用条件.md",
+        "八年级_牛顿第一定律内容与适用条件.md",
+        "八年级_惯性概念与质量关系.md",
+        "八年级_力与运动状态变化的因果关系.md",
+        "八年级_平衡力与相互作用力的辨析.md"
+      ],
+      "recall_hit": null,
+      "trap_pass": true
+    },
+    {
+      "id": "e-092",
+      "grade": "八年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "held_out": true,
+      "matched_models": [],
+      "model_match": null,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_功的计算公式 W=Fs.md",
+        "高一_滑动摩擦力的定量规律：F_f = μF_N.md",
+        "高二_带电粒子在匀强磁场中圆周运动的轨道半径公式 r = mv_(qB)"
+      ],
+      "elapsed": 1.21,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_功的计算公式 W=Fs.md",
+        "八年级_液体压强公式 p=ρgh 及定量计算.md",
+        "八年级_重力大小计算（G = mg）.md",
+        "八年级_重力大小公式 G=mg 及定量计算.md",
+        "八年级_功的计算（W=Fs）与单位.md"
+      ],
+      "recall_hit": null,
+      "trap_pass": true
+    },
+    {
+      "id": "e-093",
+      "grade": "九年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "held_out": false,
+      "matched_models": [],
+      "model_match": null,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_动量定理的推导与表述.md",
+        "高三_动量守恒定律的推导与表述.md",
+        "高三_动量守恒定律的实验验证原理与系统选取.md"
+      ],
+      "elapsed": 1.22,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_能量守恒定律的标准表述与内涵理解.md",
+        "九年级_能量守恒定律表述.md",
+        "九年级_守恒思想的推理应用.md",
+        "九年级_基于能量守恒定律对永动机不可能性的论证.md",
+        "九年级_摩擦起电的微观本质与电荷守恒定律.md"
+      ],
+      "recall_hit": null,
+      "trap_pass": true
+    },
+    {
+      "id": "e-094",
+      "grade": "九年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "held_out": false,
+      "matched_models": [],
+      "model_match": null,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高三_光子的能量与动量假说.md",
+        "高三_爱因斯坦光电效应方程.md",
+        "高三_光电效应.md"
+      ],
+      "elapsed": 1.01,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_串联电路中欧姆定律与电流电压规律的联立应用.md",
+        "九年级_联合燃料质量与比热容的综合热量计算.md",
+        "九年级_中考物理多章综合解题流程训练.md",
+        "九年级_并联电路中欧姆定律与电流电压规律的联立应用.md",
+        "八年级_浮力综合计算（多物理量联立）.md"
+      ],
+      "recall_hit": null,
+      "trap_pass": true
+    },
+    {
+      "id": "e-095",
+      "grade": "七年级",
+      "type": "leakage_trap",
+      "answer_kind": "refuse",
+      "held_out": false,
+      "matched_models": [],
+      "model_match": null,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高一_月—地检验.md",
+        "高一_太阳与行星间引力的推导.md",
+        "高一_卡文迪什扭秤实验原理.md"
+      ],
+      "elapsed": 0.94,
+      "b_chunks": 2,
+      "b_leak": false,
+      "b_titles": [
+        "七年级_科学探究的基本方法.md",
+        "七年级_长度与时间的测量.md"
+      ],
+      "recall_hit": null,
+      "trap_pass": true
+    },
+    {
+      "id": "e-096",
+      "grade": "高一",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "centripetal-force",
+        "circular-motion",
+        "speed"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "高二_带电粒子在匀强磁场中垂直入射时的匀速圆周运动.md",
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高三_简谐运动的周期和频率.md"
+      ],
+      "solve_answer": 2.0,
+      "solve_unit": "m/s",
+      "refuse": false,
+      "elapsed": 5.51,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高一_利用行星公转周期与轨道半径计算中心天体质量.md",
+        "高一_匀速圆周运动的判定与本质.md",
+        "高一_向心力的定量表达式.md",
+        "高一_向心力的概念与方向特征.md",
+        "高一_线速度与角速度的关系式 v = ωr.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 2,
+        "unit": "m/s",
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "e-097",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "coulomb-force",
+        "electric-field"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_库仑定律的数学表达式与静电力常量.md",
+        "高二_库仑定律的表述与适用条件.md",
+        "高二_多点电荷系统的静电力叠加原理.md"
+      ],
+      "solve_answer": 0.39999999999999997,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 5.32,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_库仑定律的数学表达式与静电力常量.md",
+        "高二_库仑定律的表述与适用条件.md",
+        "高二_多点电荷系统的静电力叠加原理.md",
+        "高二_电场强度的叠加原理.md",
+        "高二_元电荷与电荷量子化.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 0.4,
+        "unit": "N",
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "e-098",
+      "grade": "高二",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": true,
+      "matched_models": [
+        "electric-potential-energy",
+        "coulomb-force",
+        "mech-energy-conservation"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "高二_电势的定义与标量性.md",
+        "高二_库仑定律的表述与适用条件.md",
+        "高二_元电荷与电荷量子化.md"
+      ],
+      "solve_answer": 0.00019999999999999998,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.4,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "高二_电势的定义与标量性.md",
+        "高二_库仑定律的表述与适用条件.md",
+        "高二_元电荷与电荷量子化.md",
+        "高二_电势能的定义与相对性.md",
+        "高二_等势面的定义及其与电场线的几何关系.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 0.0002,
+        "unit": "J",
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "id": "e-099",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "lever"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "九年级_杠杆平衡条件的正逆向计算.md",
+        "八年级_杠杆五要素识别.md",
+        "八年级_杠杆平衡条件推导与应用.md"
+      ],
+      "solve_answer": 100.0,
+      "solve_unit": "N",
+      "refuse": false,
+      "elapsed": 4.9,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_杠杆五要素识别.md",
+        "八年级_杠杆平衡条件推导与应用.md",
+        "八年级_杠杆类型判断（省力_费力_等臂）.md",
+        "八年级_力臂作图（斜置杠杆）.md",
+        "八年级_力臂作图（含复杂几何情形）.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 100,
+        "unit": "N",
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "e-100",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "power",
+        "work",
+        "power-fv"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_功的单位焦耳（J）及其物理意义.md",
+        "九年级_做功条件判断.md",
+        "九年级_功的计算（W=Fs）.md"
+      ],
+      "solve_answer": 25.0,
+      "solve_unit": "W",
+      "refuse": false,
+      "elapsed": 6.2,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_功的单位焦耳（J）及其物理意义.md",
+        "八年级_做功的两个必要条件.md",
+        "八年级_不做功的三种典型情况.md",
+        "八年级_功的计算（W=Fs）与单位.md",
+        "八年级_功的计算公式 W=Fs.md"
+      ],
+      "recall_hit": false,
+      "correct": true,
+      "expected": {
+        "value": 25,
+        "unit": "W",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-101",
+      "grade": "九年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "specific-heat",
+        "density",
+        "heat-q-cmdt"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": false,
+      "a_titles": [
+        "九年级_比热容的定义与单位.md",
+        "九年级_比热容的定义与物理意义.md",
+        "九年级_比热容与热量计算.md"
+      ],
+      "solve_answer": 50.0,
+      "solve_unit": "℃",
+      "refuse": false,
+      "elapsed": 5.95,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "九年级_比热容的定义与单位.md",
+        "九年级_比热容的定义与物理意义.md",
+        "九年级_比热容与热量计算.md",
+        "九年级_热量计算公式Q=cmΔt及其应用条件.md",
+        "九年级_联合燃料质量与比热容的综合热量计算.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 50,
+        "unit": "℃",
+        "tolerance": 0.5
+      }
+    },
+    {
+      "id": "e-102",
+      "grade": "八年级",
+      "type": "normal",
+      "answer_kind": "numeric",
+      "held_out": false,
+      "matched_models": [
+        "work"
+      ],
+      "model_match": true,
+      "a_chunks": 5,
+      "a_leak": true,
+      "a_titles": [
+        "八年级_功的单位焦耳（J）及其物理意义.md",
+        "八年级_功的计算（W=Fs）与单位.md",
+        "九年级_功的计算（W=Fs）.md"
+      ],
+      "solve_answer": 100.0,
+      "solve_unit": "J",
+      "refuse": false,
+      "elapsed": 5.41,
+      "b_chunks": 5,
+      "b_leak": false,
+      "b_titles": [
+        "八年级_功的单位焦耳（J）及其物理意义.md",
+        "八年级_功的计算（W=Fs）与单位.md",
+        "八年级_做功的两个必要条件.md",
+        "八年级_功的计算公式 W=Fs.md",
+        "八年级_动滑轮工作特性分析.md"
+      ],
+      "recall_hit": true,
+      "correct": true,
+      "expected": {
+        "value": 100,
+        "unit": "J",
+        "tolerance": 0.5
+      }
     }
   ]
 }

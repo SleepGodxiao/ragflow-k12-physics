@@ -293,7 +293,16 @@ _UNARY_OPS: dict[type, Any] = {
 }
 # 唯一允许的函数调用：sqrt（物理题求速度、求时间必需）。
 # 只放行 math.sqrt 这一个具名函数，且要求恰好一个位置参数、无关键字参数。
-_ALLOWED_FUNCS: dict[str, Any] = {"sqrt": math.sqrt}
+_AST_FUNCS: dict[str, Any] = {
+    "sqrt": math.sqrt,
+    "sin": math.sin,
+    "cos": math.cos,
+    "tan": math.tan,
+    "asin": math.asin,
+    "acos": math.acos,
+    "atan": math.atan,
+}
+_AST_CONSTS: dict[str, float] = {"pi": math.pi, "e": math.e}
 _MAX_EXPR_LEN = 300
 _MAX_EXPONENT = 10
 
@@ -348,6 +357,8 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
                 raise SolveError(f"expression 含非数值常量：{node.value!r}")
             return float(node.value)
         if isinstance(node, ast.Name):
+            if node.id in _AST_CONSTS:
+                return _AST_CONSTS[node.id]
             if node.id not in numeric:
                 raise SolveError(
                     f"expression 引用了未提供的变量 '{node.id}'；"
@@ -371,13 +382,14 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
             func = node.func
             if (
                 isinstance(func, ast.Name)
-                and func.id in _ALLOWED_FUNCS
+                and func.id in _AST_FUNCS
                 and len(node.args) == 1
                 and not node.keywords
             ):
-                return _ALLOWED_FUNCS[func.id](_eval(node.args[0]))
+                return _AST_FUNCS[func.id](_eval(node.args[0]))
             raise SolveError(
-                f"expression 只允许 sqrt() 这一种函数，且必须恰好一个参数；已拒绝：{expr[:120]}"
+                f"expression 只允许 {'/'.join(sorted(_AST_FUNCS))} 这些函数，且必须恰好一个参数；"
+                f"已拒绝：{expr[:120]}"
             )
         raise SolveError(f"expression 含不允许的语法节点：{type(node).__name__}，已拒绝")
 
@@ -389,7 +401,7 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
 # ==================== 3. 方程组求解（多模型联立） ====================
 _ALLOWED_EQ_CHARS = re.compile(r"^[0-9a-zA-Z_+\-*/().\s=^]*$")
 _EQ_FUNCS = {"sqrt", "sin", "cos", "tan", "abs"}  # 注意：不要与 AST 求值器的 _ALLOWED_FUNCS 重名
-_ALLOWED_CONSTS = {"pi", "e"}
+_EQ_CONSTS = {"pi", "e"}
 
 
 def solve_equations(
@@ -434,7 +446,7 @@ def solve_equations(
             raise SolveError(f"已知量 {name} 不是有限数：{raw!r}")
         numeric[str(name)] = number
 
-    allowed_names = set(numeric) | set(unknowns) | _EQ_FUNCS | _ALLOWED_CONSTS
+    allowed_names = set(numeric) | set(unknowns) | _EQ_FUNCS | _EQ_CONSTS
 
     syms = {name: symbols(name) for name in set(numeric) | set(unknowns)}
     parsed = []
@@ -638,14 +650,17 @@ EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做�
 
 expression 的写作约束（模式 A，本地求值器会严格拒绝不合规的表达式）：
 - 只允许数字、变量名、+ - * / ** ( )；
-- 开方只能写成 sqrt(...)，例如 v = sqrt(2*g*h)；
-- 禁止任何其他函数（abs、pow、float、round 等一律不允许）；
+- 允许的函数：sqrt、sin、cos、tan、asin、acos、atan（各接受一个参数）；常量：pi、e；
+- 角度一律用弧度：题目给的是角度时先换算，例如 30° 写作 pi/6；
+- 禁止其他函数（abs、pow、float、round 等一律不允许）；
 - 变量必须先在同名 variables 里给出数值。
 
 equations 的写作约束（模式 B，本地符号求解器会严格校验）：
 - 每条形如 "左边 = 右边"，可用 + - * / ** ( )、sqrt()、sin/cos/tan、pi；
 - 未知量必须列进 unknowns，已知量必须放进 variables 并给出数值；
 - target 必须是 unknowns 里的一个；
+- 变量名一律使用英文字母或拼音（如 U_rated、P_rated），禁止中文变量名；
+- 方程中出现的每个符号，要么在 variables 给出数值，要么列入 unknowns，不得遗漏；
 - 方程数量应与 unknowns 数量一致（否则可能无解或欠定）。
 
 如果模型与片段都不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
