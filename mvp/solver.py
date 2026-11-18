@@ -386,7 +386,38 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
         raise SolveError("计算结果不是有限数值。")
     return value
 
-# ==================== 3. DeepSeek 调用 ====================
+# ==================== 3. 公式格式规范化 ====================
+_BLOCK_LATEX = re.compile(r"\\\[(.+?)\\\]", re.S)
+_INLINE_LATEX = re.compile(r"\\\((.+?)\\\)", re.S)
+
+
+def normalize_latex(text: str) -> str:
+    """把 LaTeX 原生分隔符转成 Streamlit 支持的 $ / $$。
+
+    Streamlit 的 st.markdown 只认 ``$...$``（行内）与独占一行的 ``$$...$$``（块级），
+    不认 ``\\(...\\)`` 和 ``\\[...\\]``；而大模型习惯输出后者，导致公式被当成普通文本。
+
+    转换规则：
+      \\[ ... \\]  ->  换行 + $$ + 内容 + $$ + 换行（保证 $$ 独占一行）
+      \\( ... \\)  ->  $内容$
+    未闭合的分隔符保持原样，不吞文本。
+    """
+    if not isinstance(text, str) or not text:
+        return text
+
+    def _block(m: "re.Match[str]") -> str:
+        body = m.group(1).strip()
+        return f"\n$$\n{body}\n$$\n"
+
+    def _inline(m: "re.Match[str]") -> str:
+        return f"${m.group(1).strip()}$"
+
+    text = _BLOCK_LATEX.sub(_block, text)
+    text = _INLINE_LATEX.sub(_inline, text)
+    return text
+
+
+# ==================== 4. DeepSeek 调用 ====================
 EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做计算。
 规则：
 1. 公式来源有两个，优先级如下：
@@ -422,7 +453,9 @@ EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。请输出中文 Markdown 分
 硬性要求：数值只能照抄 <tool_result>，禁止改动、禁止重算、禁止引入 <plan> 和 <tool_result> 之外的新数字。
 只使用 <plan> 中记录的公式，不得引入其他学段公式。
 如果检索到的公式来自【低于当前用户学段】的教材，请务必先说明："这是一道需要用到【X年级】基础知识的题目，为你复习一下相关公式："，然后再进行解答。
-判断依据：检索片段标注了「来源学段」，请与 <grade> 中用户当前学段比较；来源学段更低时才加这句复习提示，同一学段不要加。"""
+判断依据：检索片段标注了「来源学段」，请与 <grade> 中用户当前学段比较；来源学段更低时才加这句复习提示，同一学段不要加。
+公式格式（必须遵守）：所有数学公式用 $...$ 包裹，例如 $v = 10\ \text{m/s}$；需要独立成行的公式用独占一行的 $$...$$。
+禁止使用 \(...\) 或 \[...\] 作为公式分隔符，也不要给公式额外套括号。"""
 
 def _deepseek(
     messages: list[dict[str, str]],
