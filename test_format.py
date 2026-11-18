@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp"))
-from solver import normalize_latex  # noqa: E402
+from solver import normalize_latex, strip_internal_refs  # noqa: E402
 
 passed, failed = 0, 0
 
@@ -71,6 +71,25 @@ check("内容完整", "mgh" in out and "sqrt(2gh)" in out, repr(out))
 print("\n=== 8. 空值与非字符串 ===")
 check("空字符串", normalize_latex("") == "")
 check("None 安全", normalize_latex(None) is None)
+
+
+print("\n=== 9. 内部标识清理（doc_id / model_id） ===")
+cases = [
+    ("全角括号", "根据速度公式（doc_id：speed）：", "根据速度公式："),
+    ("半角括号", "[1] 匀速 (doc_id: 327602a0) 的公式", "[1] 匀速 的公式"),
+    ("model_id", "公式（model_id：mech-energy）如下", "公式如下"),
+    ("等号裸写", "参考 doc_id=speed 的方程", "参考 的方程"),
+    ("正常文本不变", "这是一段正常文本。", "这是一段正常文本。"),
+    ("名称式来源保留", "根据八年级·速度公式", "根据八年级·速度公式"),
+    ("公式内容保留", "公式 $s = vt$（doc_id：speed）", "公式 $s = vt$"),
+]
+for name, raw, expect in cases:
+    got = strip_internal_refs(raw)
+    check(name, expect in got, f"得到 {got!r}，期望包含 {expect!r}")
+
+check("清理后无 doc_id", "doc_id" not in strip_internal_refs("（doc_id：x）"))
+check("清理后无 model_id", "model_id" not in strip_internal_refs("（model_id：y）"))
+check("空值安全", strip_internal_refs("") == "")
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")

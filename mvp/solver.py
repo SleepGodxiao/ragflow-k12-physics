@@ -417,6 +417,34 @@ def normalize_latex(text: str) -> str:
     return text
 
 
+_INTERNAL_REF_BRACKET = re.compile(
+    r"[\(（]\s*(?:doc_id|model_id|formula_ref|docid)\s*[:：=]\s*[^)）]{0,60}[\)）]",
+    re.I,
+)
+_INTERNAL_REF_BARE = re.compile(
+    r"(?:doc_id|model_id|formula_ref|docid)\s*[:：=]\s*[A-Za-z0-9_.\-]{1,60}",
+    re.I,
+)
+
+
+def strip_internal_refs(text: str) -> str:
+    """移除正文中的内部标识（doc_id / model_id / formula_ref）。
+
+    大模型容易把 plan 里的内部字段抄进面向用户的回答，例如
+    「根据速度公式（doc_id：speed）：」。这些标识对用户无意义，
+    还会让回答看起来像调试日志。来源应由知识点名称表达。
+
+    处理顺序：先删带括号的整体（避免留下空括号），再删裸写的标识。
+    """
+    if not isinstance(text, str) or not text:
+        return text
+    cleaned = _INTERNAL_REF_BRACKET.sub("", text)
+    cleaned = _INTERNAL_REF_BARE.sub("", cleaned)
+    cleaned = re.sub(r"[\(（]\s*[\)）]", "", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    return cleaned
+
+
 # ==================== 4. DeepSeek 调用 ====================
 EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做计算。
 规则：
@@ -449,13 +477,14 @@ expression 的写作约束（本地求值器会严格拒绝不合规的表达式
 如果模型与片段都不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
 
 EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。请输出中文 Markdown 分步解析，共五步：
-① 已知量 ② 公式选择（附 doc_id） ③ 代入 ④ 计算结果 ⑤ 结论与单位。
+① 已知量 ② 公式选择（注明来源知识点名称，如「八年级·速度公式」） ③ 代入 ④ 计算结果 ⑤ 结论与单位。
 硬性要求：数值只能照抄 <tool_result>，禁止改动、禁止重算、禁止引入 <plan> 和 <tool_result> 之外的新数字。
 只使用 <plan> 中记录的公式，不得引入其他学段公式。
 如果检索到的公式来自【低于当前用户学段】的教材，请务必先说明："这是一道需要用到【X年级】基础知识的题目，为你复习一下相关公式："，然后再进行解答。
 判断依据：检索片段标注了「来源学段」，请与 <grade> 中用户当前学段比较；来源学段更低时才加这句复习提示，同一学段不要加。
 公式格式（必须遵守）：所有数学公式用 $...$ 包裹，例如 $v = 10\ \text{m/s}$；需要独立成行的公式用独占一行的 $$...$$。
-禁止使用 \(...\) 或 \[...\] 作为公式分隔符，也不要给公式额外套括号。"""
+禁止使用 \(...\) 或 \[...\] 作为公式分隔符，也不要给公式额外套括号。
+内部标识约束：正文中禁止出现 doc_id、model_id、formula_ref 等字段名及其取值；来源只用知识点名称表述（如「八年级·速度公式」）。"""
 
 def _deepseek(
     messages: list[dict[str, str]],

@@ -240,7 +240,8 @@ def render_tutor() -> None:
         st.exception(exc)
         return
 
-    st.markdown(solver.normalize_latex(result["answer"]))
+    display_answer = solver.strip_internal_refs(solver.normalize_latex(result["answer"]))
+    st.markdown(display_answer)
     if result.get("trace", {}).get("tool_result") is not None:
         st.metric(
             label="本地计算结果",
