@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp"))
-from solver import normalize_latex, strip_internal_refs  # noqa: E402
+from solver import format_value, normalize_latex, strip_internal_refs  # noqa: E402
 
 passed, failed = 0, 0
 
@@ -90,6 +90,26 @@ for name, raw, expect in cases:
 check("清理后无 doc_id", "doc_id" not in strip_internal_refs("（doc_id：x）"))
 check("清理后无 model_id", "model_id" not in strip_internal_refs("（model_id：y）"))
 check("空值安全", strip_internal_refs("") == "")
+
+
+print("\n=== 10. 数值格式化（4 位有效数字） ===")
+num_cases = [
+    ("长浮点", 0.8333333333333334, 0.8333),
+    ("无理数结果", 3.4641016151377544, 3.464),
+    ("整数保持", 30.0, 30.0),
+    ("四位数整数", 1100.0, 1100.0),
+    ("小数值", 0.01, 0.01),
+    ("零", 0.0, 0.0),
+    ("负数", -2.5, -2.5),
+]
+for name, raw, expect in num_cases:
+    got = format_value(raw)
+    check(name, abs(got - expect) < 1e-9, f"{raw!r} -> {got!r}，期望 {expect!r}")
+
+check("整数不出现小数点后冗余", format_value(30.0) == 30.0)
+check("None 安全", format_value(None) is None)
+check("字符串安全", format_value("abc") == "abc")
+check("inf 安全", format_value(float("inf")) == float("inf"))
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")

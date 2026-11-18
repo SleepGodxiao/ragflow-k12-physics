@@ -386,7 +386,26 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
         raise SolveError("计算结果不是有限数值。")
     return value
 
-# ==================== 3. 公式格式规范化 ====================
+# ==================== 3. 数值格式化 ====================
+def format_value(value: float, sig: int = 4) -> float:
+    """把计算结果格式化为便于展示的精度（默认 4 位有效数字）。
+
+    LLM 被要求「数值只能照抄 tool_result」，所以这里必须给出干净的数；
+    否则回答里会出现 0.8333333333333334 这类原始浮点数，观感很差。
+    整数保持整数形式（30.0 仍是 30.0），避免 30 与 30.0 的混用。
+    """
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return value
+    if not math.isfinite(number):
+        return value
+    if number.is_integer():
+        return number
+    return float(f"{number:.{sig}g}")
+
+
+# ==================== 4. 公式格式规范化 ====================
 _BLOCK_LATEX = re.compile(r"\\\[(.+?)\\\]", re.S)
 _INLINE_LATEX = re.compile(r"\\\((.+?)\\\)", re.S)
 
@@ -445,7 +464,7 @@ def strip_internal_refs(text: str) -> str:
     return cleaned
 
 
-# ==================== 4. DeepSeek 调用 ====================
+# ==================== 5. DeepSeek 调用 ====================
 EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做计算。
 规则：
 1. 公式来源有两个，优先级如下：
@@ -545,7 +564,7 @@ def _deepseek(
         raise SolveError(f"DeepSeek 返回空 content。原文：{resp.text[:800]}")
     return content
 
-# ==================== 4. 编排 ====================
+# ==================== 6. 编排 ====================
 def _format_chunks(chunks: list[dict[str, Any]]) -> str:
     """把检索片段渲染给大模型，并显式标注片段来源学段。
 
@@ -654,7 +673,7 @@ def solve(
     explain_user = (
         f"<grade>{grade}</grade>\n"
         f"<plan>{json.dumps(plan, ensure_ascii=False)}</plan>\n"
-        f"<tool_result>{value} {unit}</tool_result>\n"
+        f"<tool_result>{format_value(value)} {unit}</tool_result>\n"
         f"<question>{question}</question>"
     )
     try:
@@ -694,7 +713,8 @@ def solve(
             "formula": plan.get("formula"),
             "expression": plan.get("expression"),
             "variables": plan.get("variables"),
-            "tool_result": value,
+            "tool_result": format_value(value),
+            "tool_result_raw": value,
             "target_unit": unit,
         },
     }
