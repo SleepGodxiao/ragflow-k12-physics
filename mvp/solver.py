@@ -680,7 +680,7 @@ equations 的写作约束（模式 B，本地符号求解器会严格校验）�
 如果模型与片段都不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
 
 
-EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。输出分两部分：知识回顾 + 五步解析。
+_EXPLAIN_COMMON = """你是 K12 物理辅导助教。输出分两部分：知识回顾 + 五步解析。
 
 【第一部分：知识回顾（每次都必须写，不管学段是否相同）】
 - 第一行写：「本题会用到：{年级} · {知识点名称}」
@@ -697,6 +697,47 @@ EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。输出分两部分：知识�
 公式格式（必须遵守）：所有数学公式用 $...$ 包裹，例如 $v = 10\ \text{m/s}$；需要独立成行的公式用独占一行的 $$...$$。
 禁止使用 \(...\) 或 \[...\] 作为公式分隔符，也不要给公式额外套括号。
 内部标识约束：正文中禁止出现 doc_id、model_id、formula_ref 等字段名及其取值；来源只用知识点名称表述（如「八年级·速度公式」）。"""
+
+# 学段 → 讲解风格档位
+_GRADE_TONE: dict[str, str] = {
+    "七年级": "junior_low",
+    "八年级": "junior_low",
+    "九年级": "junior_high",
+    "高一": "senior",
+    "高二": "senior",
+    "高三": "senior_exam",
+}
+
+_EXPLAIN_TONES: dict[str, str] = {
+    "junior_low": """【讲解对象】初中低年级（七、八年级）学生。
+【语气】亲切、口语化，像面对面讲题，可以用「你」。
+【深度】每一步都要说清「为什么」，不要跳步；公式里每个字母都说明含义和单位。
+【举例】尽量用生活经验类比（骑车快慢、提水桶、推箱子）。
+【避免】不要出现高中术语（矢量、动量、微积分、向心力）。""",
+    "junior_high": """【讲解对象】九年级学生（中考备考）。
+【语气】清晰、有条理，像老师板书。
+【深度】步骤完整，强调公式的适用条件与单位换算；电学题注意串并联判断。
+【举例】可结合中考常见情境（电热水壶、滑轮组、汽车行驶）。
+【避免】不要引入高中才学的定量公式（如动量守恒、洛伦兹力）。""",
+    "senior": """【讲解对象】高一、高二学生。
+【语气】简洁、准确，可以直接用符号推导。
+【深度】可以省略代数运算的中间步骤，但要说明物理依据（为什么用这个定理）。
+【举例】强调物理图像与受力/过程分析，而不是生活类比。
+【避免】不要引入未学过的高阶工具（如微积分、转动惯量）。""",
+    "senior_exam": """【讲解对象】高三学生（高考备考）。
+【语气】精炼、直接，像考前串讲。
+【深度】突出「模型识别 → 列式 → 求解」的路径，点明易错点与临界条件。
+【举例】可以用高考常见题型对照（如「恰好通过最高点」「刚好不脱离轨道」）。
+【避免】不要赘述基础概念，学生已经掌握。""",
+}
+
+
+def build_explain_system(grade: str) -> str:
+    """按学段生成讲解层 System Prompt（公共约束 + 分学段人设）。"""
+    tone_key = _GRADE_TONE.get(grade, "senior")
+    tone = _EXPLAIN_TONES.get(tone_key, _EXPLAIN_TONES["senior"])
+    return f"{_EXPLAIN_COMMON}\n\n{tone}"
+
 
 def _deepseek(
     messages: list[dict[str, str]],
@@ -755,7 +796,7 @@ def _format_chunks(chunks: list[dict[str, Any]]) -> str:
     """把检索片段渲染给大模型，并显式标注片段来源学段。
 
     标注来源学段是为了让模型能判断「这段公式是否低于用户当前学段」，
-    从而触发 EXPLAIN_SYSTEM 里的复习提示；否则模型无从比较。
+    供讲解层在「知识回顾」中引用；否则模型无从比较。
     """
     blocks = []
     for i, c in enumerate(chunks):
@@ -875,7 +916,7 @@ def solve(
     try:
         answer = _deepseek(
             [
-                {"role": "system", "content": EXPLAIN_SYSTEM},
+                {"role": "system", "content": build_explain_system(grade)},
                 {"role": "user", "content": explain_user},
             ],
             api_key=deepseek_key,

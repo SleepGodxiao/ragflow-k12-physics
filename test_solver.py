@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp"))
-from solver import SolveError, compute, solve_equations  # noqa: E402
+from solver import SolveError, build_explain_system, compute, solve_equations  # noqa: E402
 
 passed, failed = 0, 0
 
@@ -87,6 +87,34 @@ try:
     check("先方程组后 AST", system2 == 10.0 and single2 == 4.0, f"{system2}, {single2}")
 except TypeError as exc:
     check("先方程组后 AST", False, f"崩溃：{exc}")
+
+
+print("\n=== 5. 分学段讲解 Prompt ===")
+tones = {
+    "七年级": "初中低年级",
+    "八年级": "初中低年级",
+    "九年级": "九年级",
+    "高一": "高一、高二",
+    "高二": "高一、高二",
+    "高三": "高三",
+}
+for grade, expect in tones.items():
+    s = build_explain_system(grade)
+    check(f"{grade} 使用对应人设", expect in s, f"未找到「{expect}」")
+
+check("未知学段降级为高中人设", "高一、高二" in build_explain_system("大学"))
+check("公共约束仍在（数值照抄）", "数值只能照抄" in build_explain_system("八年级"))
+check("公共约束仍在（公式格式）", "$...$" in build_explain_system("高三"))
+check("公共约束仍在（禁止内部标识）", "doc_id" in build_explain_system("九年级"))
+check("不同学段 prompt 不同", build_explain_system("八年级") != build_explain_system("高三"))
+check(
+    "八年级出现生活类比要求",
+    "生活经验类比" in build_explain_system("八年级"),
+)
+check(
+    "高三出现模型识别要求",
+    "模型识别" in build_explain_system("高三"),
+)
 
 print(f"\n{'=' * 46}")
 print(f"结果：{passed} 通过 / {failed} 失败")
