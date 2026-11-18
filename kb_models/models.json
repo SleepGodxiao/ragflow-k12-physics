@@ -332,20 +332,28 @@
       "grade": "九年级",
       "priority": "P2",
       "condition": [
-        "已知各元件电阻与电源电压",
-        "需要求总电阻或支路电流"
+        "串联：各处电流相等 I=I1=I2，总电压等于分电压之和 U=U1+U2",
+        "并联：各支路电压相等 U=U1=U2，干路电流等于支路电流之和 I=I1+I2"
       ],
       "equations": [
         "R_series = R1 + R2",
         "1/R_parallel = 1/R1 + 1/R2",
-        "I_series = I1 = I2",
-        "U_parallel = U1 = U2"
+        "I_series = I1",
+        "U_parallel = U1"
       ],
       "variables": {
-        "R_series": "串联总电阻(Ohm)",
-        "R_parallel": "并联总电阻(Ohm)",
+        "R_series": "串联总电阻(Ω)",
+        "R_parallel": "并联总电阻(Ω)",
         "I": "电流(A)",
-        "U": "电压(V)"
+        "U": "电压(V)",
+        "R1": "电阻1(Ω)",
+        "R2": "电阻2(Ω)",
+        "I_series": "串联电流(A)",
+        "I1": "支路1电流(A)",
+        "I2": "支路2电流(A)",
+        "U_parallel": "并联电压(V)",
+        "U1": "支路1电压(V)",
+        "U2": "支路2电压(V)"
       },
       "prerequisites": [
         "欧姆定律"
@@ -394,7 +402,11 @@
         "温度升高",
         "温度变化"
       ],
-      "exclude": []
+      "exclude": [
+        "通电",
+        "电阻丝",
+        "电热"
+      ]
     },
     {
       "model_id": "lever",
@@ -1056,7 +1068,8 @@
         "T": "周期(s)",
         "m": "质量(kg)",
         "L": "摆长(m)",
-        "g": "重力加速度(9.8 m/s^2)"
+        "g": "重力加速度(9.8 m/s^2)",
+        "a": "加速度(m/s^2)"
       },
       "prerequisites": [
         "牛顿第二定律",
@@ -1108,6 +1121,1777 @@
         "绝热"
       ],
       "exclude": []
+    },
+    {
+      "model_id": "avg-speed",
+      "name": "平均速度",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "物体做变速运动",
+        "已知总路程与总时间"
+      ],
+      "equations": [
+        "v_avg = s_total / t_total"
+      ],
+      "variables": {
+        "v_avg": "平均速度(m/s)",
+        "s_total": "总路程(m)",
+        "t_total": "总时间(s)"
+      },
+      "prerequisites": [
+        "速度的定义"
+      ],
+      "not_applicable": [
+        "求某一时刻的瞬时速度",
+        "求某一段的平均速度却用总路程"
+      ],
+      "trigger": [
+        "平均速度",
+        "全程平均",
+        "总路程",
+        "总时间",
+        "整段"
+      ],
+      "exclude": [
+        "瞬时速度"
+      ]
+    },
+    {
+      "model_id": "sound-speed",
+      "name": "声速",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "声音在介质中传播",
+        "已知传播时间求距离，或已知距离求时间"
+      ],
+      "equations": [
+        "s = v_sound * t"
+      ],
+      "variables": {
+        "s": "传播距离(m)",
+        "v_sound": "声速(m/s)",
+        "t": "传播时间(s)"
+      },
+      "prerequisites": [
+        "速度公式"
+      ],
+      "not_applicable": [
+        "真空中传播（声不能在真空中传播）"
+      ],
+      "trigger": [
+        "声速",
+        "声音传播",
+        "听到回声之前",
+        "空气中声速"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "echo",
+      "name": "回声测距",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "声音经障碍物反射后返回",
+        "往返路程为距离的两倍"
+      ],
+      "equations": [
+        "s = v_sound * t / 2"
+      ],
+      "variables": {
+        "s": "人与障碍物的距离(m)",
+        "v_sound": "声速(m/s)",
+        "t": "从发出到听到回声的时间(s)"
+      },
+      "prerequisites": [
+        "声速公式"
+      ],
+      "not_applicable": [
+        "只计算单程传播（此时用 s=vt）"
+      ],
+      "trigger": [
+        "回声",
+        "测距",
+        "声呐",
+        "反射回来",
+        "听到回声"
+      ],
+      "exclude": [
+        "单程"
+      ]
+    },
+    {
+      "model_id": "mirror-image",
+      "name": "平面镜成像",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "物体在平面镜前成像"
+      ],
+      "equations": [
+        "s_image = s_object",
+        "h_image = h_object"
+      ],
+      "variables": {
+        "s_image": "像到镜面的距离(m)",
+        "s_object": "物到镜面的距离(m)",
+        "h_image": "像高(m)",
+        "h_object": "物高(m)"
+      },
+      "prerequisites": [
+        "光的反射定律"
+      ],
+      "not_applicable": [
+        "凸面镜或凹面镜成像",
+        "水中折射成像"
+      ],
+      "trigger": [
+        "平面镜",
+        "像距",
+        "物距",
+        "像高",
+        "镜面",
+        "照镜子"
+      ],
+      "exclude": [
+        "凸面镜",
+        "凹面镜",
+        "折射"
+      ]
+    },
+    {
+      "model_id": "light-reflection",
+      "name": "光的反射定律",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "光在光滑表面发生反射"
+      ],
+      "equations": [
+        "theta_reflect = theta_incident"
+      ],
+      "variables": {
+        "theta_incident": "入射角(度)",
+        "theta_reflect": "反射角(度)"
+      },
+      "prerequisites": [
+        "法线与入射角的概念"
+      ],
+      "not_applicable": [
+        "漫反射求具体角度",
+        "折射"
+      ],
+      "trigger": [
+        "反射角",
+        "入射角",
+        "反射定律",
+        "镜面反射"
+      ],
+      "exclude": [
+        "折射",
+        "漫反射"
+      ]
+    },
+    {
+      "model_id": "gravity",
+      "name": "重力",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "已知质量求重力，或已知重力求质量"
+      ],
+      "equations": [
+        "G = m * g"
+      ],
+      "variables": {
+        "G": "重力(N)",
+        "m": "质量(kg)",
+        "g": "重力加速度(9.8 或 10 m/s^2)"
+      },
+      "prerequisites": [
+        "质量的概念"
+      ],
+      "not_applicable": [
+        "失重环境",
+        "需要区分重力与质量单位"
+      ],
+      "trigger": [
+        "重力",
+        "物重",
+        "质量是",
+        "重量",
+        "G="
+      ],
+      "exclude": [
+        "失重",
+        "超重"
+      ]
+    },
+    {
+      "model_id": "friction",
+      "name": "摩擦力（匀速情形）",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "物体做匀速直线运动",
+        "水平方向只受拉力与摩擦力"
+      ],
+      "equations": [
+        "f = F_pull"
+      ],
+      "variables": {
+        "f": "滑动摩擦力(N)",
+        "F_pull": "水平拉力(N)"
+      },
+      "prerequisites": [
+        "二力平衡",
+        "匀速直线运动"
+      ],
+      "not_applicable": [
+        "加速或减速运动（此时 f 不等于拉力）",
+        "静摩擦未达到最大静摩擦"
+      ],
+      "trigger": [
+        "摩擦力",
+        "匀速拉动",
+        "匀速运动",
+        "克服摩擦"
+      ],
+      "exclude": [
+        "加速",
+        "减速",
+        "静摩擦"
+      ]
+    },
+    {
+      "model_id": "two-force-balance",
+      "name": "二力平衡",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "物体受两个力作用且保持静止或匀速直线运动"
+      ],
+      "equations": [
+        "F1 = F2"
+      ],
+      "variables": {
+        "F1": "其中一个力(N)",
+        "F2": "与之平衡的力(N)"
+      },
+      "prerequisites": [
+        "力的概念",
+        "平衡状态"
+      ],
+      "not_applicable": [
+        "三个及以上力作用",
+        "物体有加速度"
+      ],
+      "trigger": [
+        "二力平衡",
+        "静止",
+        "匀速直线",
+        "平衡状态",
+        "受到平衡力"
+      ],
+      "exclude": [
+        "加速",
+        "三力"
+      ]
+    },
+    {
+      "model_id": "liquid-pressure",
+      "name": "液体压强",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "液体内部某深度处的压强",
+        "已知液体密度与深度"
+      ],
+      "equations": [
+        "p = rho * g * h"
+      ],
+      "variables": {
+        "p": "压强(Pa)",
+        "rho": "液体密度(kg/m^3)",
+        "g": "重力加速度(9.8 或 10 m/s^2)",
+        "h": "深度(m)"
+      },
+      "prerequisites": [
+        "密度的概念",
+        "压强的定义"
+      ],
+      "not_applicable": [
+        "固体对支撑面的压强（用 p=F/S）",
+        "大气压"
+      ],
+      "trigger": [
+        "液体压强",
+        "深度",
+        "水底",
+        "水下",
+        "容器底"
+      ],
+      "exclude": [
+        "固体压强",
+        "大气压",
+        "p=F/S"
+      ]
+    },
+    {
+      "model_id": "floating-condition",
+      "name": "浮沉条件",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "物体浸没在液体中",
+        "比较浮力与重力"
+      ],
+      "equations": [
+        "F_float = rho_liquid * g * V_displaced",
+        "F_net = F_float - G"
+      ],
+      "variables": {
+        "F_float": "浮力(N)",
+        "rho_liquid": "液体密度(kg/m^3)",
+        "V_displaced": "排开液体体积(m^3)",
+        "G": "物重(N)",
+        "F_net": "合力(N)",
+        "g": "重力加速度(9.8 或 10 m/s^2)"
+      },
+      "prerequisites": [
+        "阿基米德原理",
+        "力的合成"
+      ],
+      "not_applicable": [
+        "漂浮时 V_displaced 不等于物体总体积"
+      ],
+      "trigger": [
+        "浮沉",
+        "上浮",
+        "下沉",
+        "悬浮",
+        "浸没"
+      ],
+      "exclude": [
+        "漂浮"
+      ]
+    },
+    {
+      "model_id": "buoyancy-float",
+      "name": "漂浮",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "物体漂浮在液面上",
+        "静止状态"
+      ],
+      "equations": [
+        "F_float = G",
+        "rho_liquid * g * V_displaced = m * g"
+      ],
+      "variables": {
+        "F_float": "浮力(N)",
+        "G": "物重(N)",
+        "rho_liquid": "液体密度(kg/m^3)",
+        "V_displaced": "排开液体体积(m^3)",
+        "m": "物体质量(kg)",
+        "g": "重力加速度(9.8 或 10 m/s^2)"
+      },
+      "prerequisites": [
+        "阿基米德原理",
+        "二力平衡"
+      ],
+      "not_applicable": [
+        "物体沉底（此时 F_float < G）",
+        "悬浮（此时 V_displaced 等于总体积）"
+      ],
+      "trigger": [
+        "漂浮",
+        "浮在水面",
+        "露出水面",
+        "漂浮时"
+      ],
+      "exclude": [
+        "沉底",
+        "浸没"
+      ]
+    },
+    {
+      "model_id": "power-fv",
+      "name": "功率与速度关系",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "力与速度方向相同",
+        "已知力与速度求功率"
+      ],
+      "equations": [
+        "P = F * v"
+      ],
+      "variables": {
+        "P": "功率(W)",
+        "F": "牵引力(N)",
+        "v": "速度(m/s)"
+      },
+      "prerequisites": [
+        "功率的定义"
+      ],
+      "not_applicable": [
+        "力与速度不共线时需分解"
+      ],
+      "trigger": [
+        "功率",
+        "牵引力",
+        "速度",
+        "P=Fv",
+        "额定功率"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "work-principle",
+      "name": "功的原理（斜面）",
+      "grade": "八年级",
+      "priority": "P1",
+      "condition": [
+        "使用斜面提升物体",
+        "忽略摩擦的理想斜面"
+      ],
+      "equations": [
+        "F * L = G * h"
+      ],
+      "variables": {
+        "F": "沿斜面的推力(N)",
+        "L": "斜面长度(m)",
+        "G": "物重(N)",
+        "h": "斜面高度(m)"
+      },
+      "prerequisites": [
+        "功的计算"
+      ],
+      "not_applicable": [
+        "斜面有摩擦（需用机械效率）"
+      ],
+      "trigger": [
+        "功的原理",
+        "沿斜面推",
+        "省力",
+        "斜面长",
+        "斜面高"
+      ],
+      "exclude": [
+        "摩擦",
+        "机械效率"
+      ]
+    },
+    {
+      "model_id": "heat-engine-efficiency",
+      "name": "热机效率",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "已知燃料完全燃烧释放的热量",
+        "已知热机做的有用功"
+      ],
+      "equations": [
+        "eta = W_useful / Q_released",
+        "Q_released = m_fuel * q"
+      ],
+      "variables": {
+        "eta": "热机效率",
+        "W_useful": "有用功(J)",
+        "Q_released": "燃料放出的热量(J)",
+        "m_fuel": "燃料质量(kg)",
+        "q": "燃料热值(J/kg)"
+      },
+      "prerequisites": [
+        "热值的概念",
+        "机械效率"
+      ],
+      "not_applicable": [
+        "把热机效率与机械效率混用"
+      ],
+      "trigger": [
+        "热机效率",
+        "燃料",
+        "热值",
+        "汽油机",
+        "柴油机",
+        "完全燃烧"
+      ],
+      "exclude": [
+        "机械效率"
+      ]
+    },
+    {
+      "model_id": "current-rules",
+      "name": "电流规律",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "串联或并联电路",
+        "已知各支路电流求干路，或反之"
+      ],
+      "equations": [
+        "I_series = I1",
+        "I_parallel = I1 + I2"
+      ],
+      "variables": {
+        "I_series": "串联电路电流(A)",
+        "I1": "支路1电流(A)",
+        "I_parallel": "并联干路电流(A)",
+        "I2": "支路2电流(A)"
+      },
+      "prerequisites": [
+        "电流的概念"
+      ],
+      "not_applicable": [
+        "混联电路需先化简"
+      ],
+      "trigger": [
+        "电流规律",
+        "干路电流",
+        "支路电流",
+        "串联电流",
+        "并联电流"
+      ],
+      "exclude": [
+        "混联"
+      ]
+    },
+    {
+      "model_id": "voltage-rules",
+      "name": "电压规律",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "串联或并联电路",
+        "已知各部分电压求总电压，或反之"
+      ],
+      "equations": [
+        "U_series = U1 + U2",
+        "U_parallel = U1"
+      ],
+      "variables": {
+        "U_series": "串联总电压(V)",
+        "U1": "部分电压1(V)",
+        "U2": "部分电压2(V)",
+        "U_parallel": "并联各支路电压(V)"
+      },
+      "prerequisites": [
+        "电压的概念"
+      ],
+      "not_applicable": [
+        "含电源内阻的电路需用闭合电路欧姆定律"
+      ],
+      "trigger": [
+        "电压规律",
+        "总电压",
+        "各部分电压",
+        "串联分压",
+        "并联电压"
+      ],
+      "exclude": [
+        "内阻"
+      ]
+    },
+    {
+      "model_id": "volt-ampere",
+      "name": "伏安法测电阻",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "用电压表和电流表测量电阻",
+        "已知电压与电流"
+      ],
+      "equations": [
+        "R = U / I"
+      ],
+      "variables": {
+        "R": "待测电阻(Ω)",
+        "U": "电压表读数(V)",
+        "I": "电流表读数(A)"
+      },
+      "prerequisites": [
+        "欧姆定律"
+      ],
+      "not_applicable": [
+        "需要扣除电表内阻的精密测量"
+      ],
+      "trigger": [
+        "伏安法",
+        "测电阻",
+        "电压表",
+        "电流表",
+        "测量电阻"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "joule-law",
+      "name": "焦耳定律",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "电流通过导体产生热量",
+        "已知电流、电阻、时间"
+      ],
+      "equations": [
+        "Q = I^2 * R * t"
+      ],
+      "variables": {
+        "Q": "产生的热量(J)",
+        "I": "电流(A)",
+        "R": "电阻(Ω)",
+        "t": "通电时间(s)"
+      },
+      "prerequisites": [
+        "电功",
+        "欧姆定律"
+      ],
+      "not_applicable": [
+        "纯电阻电路用 W=UIt 亦可，但非纯电阻只能用 Q=I²Rt"
+      ],
+      "trigger": [
+        "焦耳定律",
+        "电热",
+        "电阻丝",
+        "通电",
+        "发热",
+        "电流产生",
+        "产生的热量"
+      ],
+      "exclude": [
+        "比热容",
+        "温度升高",
+        "吸收热量",
+        "非纯电阻"
+      ]
+    },
+    {
+      "model_id": "electric-work",
+      "name": "电功",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "已知电压、电流、通电时间求消耗的电能"
+      ],
+      "equations": [
+        "W = U * I * t"
+      ],
+      "variables": {
+        "W": "电功(J)",
+        "U": "电压(V)",
+        "I": "电流(A)",
+        "t": "通电时间(s)"
+      },
+      "prerequisites": [
+        "电功率"
+      ],
+      "not_applicable": [
+        "非纯电阻电路中电能还转化为机械能等"
+      ],
+      "trigger": [
+        "电功",
+        "消耗电能",
+        "电能表",
+        "电能",
+        "度电"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "rated-power",
+      "name": "额定功率与实际功率",
+      "grade": "九年级",
+      "priority": "P1",
+      "condition": [
+        "用电器铭牌给出额定电压与额定功率",
+        "比较实际电压下的功率"
+      ],
+      "equations": [
+        "P_rated = U_rated * I_rated",
+        "P_actual = U_actual^2 / R"
+      ],
+      "variables": {
+        "P_rated": "额定功率(W)",
+        "U_rated": "额定电压(V)",
+        "I_rated": "额定电流(A)",
+        "P_actual": "实际功率(W)",
+        "U_actual": "实际电压(V)",
+        "R": "电阻(Ω)"
+      },
+      "prerequisites": [
+        "电功率",
+        "欧姆定律"
+      ],
+      "not_applicable": [
+        "把额定功率当成任何电压下的功率"
+      ],
+      "trigger": [
+        "额定功率",
+        "额定电压",
+        "实际功率",
+        "铭牌",
+        "灯泡亮度"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "wave-speed-em",
+      "name": "电磁波速",
+      "grade": "九年级",
+      "priority": "P2",
+      "condition": [
+        "电磁波在真空或空气中传播",
+        "已知频率求波长，或反之"
+      ],
+      "equations": [
+        "c = lambda_ * f"
+      ],
+      "variables": {
+        "c": "电磁波速(3e8 m/s)",
+        "lambda_": "波长(m)",
+        "f": "频率(Hz)"
+      },
+      "prerequisites": [
+        "波速的概念"
+      ],
+      "not_applicable": [
+        "机械波（用 v=λf 但波速不同）"
+      ],
+      "trigger": [
+        "电磁波",
+        "波长",
+        "频率",
+        "波速",
+        "无线电"
+      ],
+      "exclude": [
+        "机械波",
+        "声波"
+      ]
+    },
+    {
+      "model_id": "force-composition",
+      "name": "力的合成",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "两个共点力合成",
+        "已知两力大小与夹角"
+      ],
+      "equations": [
+        "F = sqrt(F1^2 + F2^2 + 2*F1*F2*cos(theta))"
+      ],
+      "variables": {
+        "F": "合力(N)",
+        "F1": "分力1(N)",
+        "F2": "分力2(N)",
+        "theta": "两力夹角(弧度)"
+      },
+      "prerequisites": [
+        "力的矢量性"
+      ],
+      "not_applicable": [
+        "三个及以上力的合成需多次合成或正交分解"
+      ],
+      "trigger": [
+        "合力",
+        "两个力",
+        "夹角",
+        "合成",
+        "共点力"
+      ],
+      "exclude": [
+        "三个力"
+      ]
+    },
+    {
+      "model_id": "force-decomposition",
+      "name": "力的分解",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "把力按正交方向分解",
+        "已知力与某个方向的夹角"
+      ],
+      "equations": [
+        "F_x = F * cos(theta)",
+        "F_y = F * sin(theta)"
+      ],
+      "variables": {
+        "F": "被分解的力(N)",
+        "F_x": "水平分量(N)",
+        "F_y": "竖直分量(N)",
+        "theta": "与水平方向夹角(弧度)"
+      },
+      "prerequisites": [
+        "三角函数"
+      ],
+      "not_applicable": [
+        "非正交分解且无明确方向时"
+      ],
+      "trigger": [
+        "分解",
+        "正交分解",
+        "分量",
+        "沿水平",
+        "沿竖直"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "weightlessness",
+      "name": "超重与失重",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "物体在竖直方向有加速度",
+        "求支持力或视重"
+      ],
+      "equations": [
+        "N = m * (g + a)"
+      ],
+      "variables": {
+        "N": "支持力或视重(N)",
+        "m": "质量(kg)",
+        "g": "重力加速度(m/s^2)",
+        "a": "竖直加速度(m/s^2，向上为正)"
+      },
+      "prerequisites": [
+        "牛顿第二定律"
+      ],
+      "not_applicable": [
+        "完全失重时 a=g，N=0"
+      ],
+      "trigger": [
+        "超重",
+        "失重",
+        "视重",
+        "支持力",
+        "电梯",
+        "体重秤"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "oblique-projectile",
+      "name": "斜抛运动",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "初速度与水平方向成一定角度",
+        "只受重力"
+      ],
+      "equations": [
+        "x = v0 * cos(theta) * t",
+        "y = v0 * sin(theta) * t - 0.5 * g * t^2"
+      ],
+      "variables": {
+        "x": "水平位移(m)",
+        "y": "竖直位移(m)",
+        "v0": "初速度(m/s)",
+        "theta": "抛射角(弧度)",
+        "t": "时间(s)",
+        "g": "重力加速度(m/s^2)"
+      },
+      "prerequisites": [
+        "平抛运动",
+        "运动的分解"
+      ],
+      "not_applicable": [
+        "有空气阻力",
+        "抛射角为 0（此时是平抛）"
+      ],
+      "trigger": [
+        "斜抛",
+        "抛射角",
+        "与水平方向成",
+        "以角度抛出",
+        "抛出"
+      ],
+      "exclude": [
+        "平抛",
+        "自由落体"
+      ]
+    },
+    {
+      "model_id": "centripetal-force",
+      "name": "向心力",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "物体做圆周运动",
+        "已知速度或角速度与半径"
+      ],
+      "equations": [
+        "F = m * v^2 / r",
+        "F = m * omega^2 * r"
+      ],
+      "variables": {
+        "F": "向心力(N)",
+        "m": "质量(kg)",
+        "v": "线速度(m/s)",
+        "omega": "角速度(rad/s)",
+        "r": "半径(m)"
+      },
+      "prerequisites": [
+        "圆周运动"
+      ],
+      "not_applicable": [
+        "变速圆周运动需分解切向与法向"
+      ],
+      "trigger": [
+        "向心力",
+        "圆周运动",
+        "半径",
+        "角速度",
+        "线速度"
+      ],
+      "exclude": [
+        "竖直圆",
+        "变速圆周"
+      ]
+    },
+    {
+      "model_id": "vertical-circle",
+      "name": "竖直圆轨道临界",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "物体在竖直平面内做圆周运动",
+        "恰好通过最高点或最低点"
+      ],
+      "equations": [
+        "m * g = m * v_top^2 / R",
+        "F_bottom - m * g = m * v_bottom^2 / R"
+      ],
+      "variables": {
+        "m": "质量(kg)",
+        "g": "重力加速度(m/s^2)",
+        "v_top": "最高点速度(m/s)",
+        "v_bottom": "最低点速度(m/s)",
+        "R": "轨道半径(m)",
+        "F_bottom": "最低点支持力(N)"
+      },
+      "prerequisites": [
+        "向心力",
+        "机械能守恒"
+      ],
+      "not_applicable": [
+        "杆模型（最高点速度可以为零，临界条件不同）"
+      ],
+      "trigger": [
+        "竖直圆",
+        "最高点",
+        "恰好通过",
+        "刚好不脱离",
+        "圆轨道",
+        "最低点"
+      ],
+      "exclude": [
+        "杆",
+        "绳的拉力为零"
+      ]
+    },
+    {
+      "model_id": "universal-gravitation",
+      "name": "万有引力定律",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "两个质点之间的引力",
+        "已知质量与距离"
+      ],
+      "equations": [
+        "F = G_const * m1 * m2 / r^2"
+      ],
+      "variables": {
+        "F": "万有引力(N)",
+        "G_const": "引力常量(6.67e-11)",
+        "m1": "质量1(kg)",
+        "m2": "质量2(kg)",
+        "r": "距离(m)"
+      },
+      "prerequisites": [
+        "圆周运动"
+      ],
+      "not_applicable": [
+        "不能把 G 与重力 g 混用"
+      ],
+      "trigger": [
+        "万有引力",
+        "引力常量",
+        "两物体之间",
+        "天体",
+        "地球对"
+      ],
+      "exclude": [
+        "重力加速度 g"
+      ]
+    },
+    {
+      "model_id": "satellite-motion",
+      "name": "卫星运动",
+      "grade": "高一",
+      "priority": "P1",
+      "condition": [
+        "卫星绕中心天体做匀速圆周运动",
+        "万有引力提供向心力"
+      ],
+      "equations": [
+        "G_const * M * m / r^2 = m * v^2 / r",
+        "G_const * M * m / r^2 = m * (2*pi/T)^2 * r"
+      ],
+      "variables": {
+        "G_const": "引力常量(6.67e-11)",
+        "M": "中心天体质量(kg)",
+        "m": "卫星质量(kg)",
+        "r": "轨道半径(m)",
+        "v": "线速度(m/s)",
+        "T": "周期(s)"
+      },
+      "prerequisites": [
+        "万有引力定律",
+        "向心力"
+      ],
+      "not_applicable": [
+        "椭圆轨道需用开普勒定律",
+        "变轨过程"
+      ],
+      "trigger": [
+        "卫星",
+        "轨道半径",
+        "运行周期",
+        "第一宇宙速度",
+        "绕地球"
+      ],
+      "exclude": [
+        "椭圆",
+        "变轨"
+      ]
+    },
+    {
+      "model_id": "electric-field",
+      "name": "电场强度",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "已知试探电荷受到的电场力",
+        "或点电荷产生的场强"
+      ],
+      "equations": [
+        "E = F / q",
+        "E = k_const * Q / r^2"
+      ],
+      "variables": {
+        "E": "电场强度(N/C)",
+        "F": "电场力(N)",
+        "q": "试探电荷量(C)",
+        "k_const": "静电力常量(9e9)",
+        "Q": "场源电荷量(C)",
+        "r": "距离(m)"
+      },
+      "prerequisites": [
+        "库仑定律"
+      ],
+      "not_applicable": [
+        "匀强电场之外的非点电荷场分布"
+      ],
+      "trigger": [
+        "场强",
+        "电场强度",
+        "试探电荷",
+        "点电荷",
+        "N/C"
+      ],
+      "exclude": [
+        "电势",
+        "电势能"
+      ]
+    },
+    {
+      "model_id": "capacitor",
+      "name": "电容",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "已知电容器所带电荷量与两端电压"
+      ],
+      "equations": [
+        "C = Q / U"
+      ],
+      "variables": {
+        "C": "电容(F)",
+        "Q": "电荷量(C)",
+        "U": "电压(V)"
+      },
+      "prerequisites": [
+        "电场"
+      ],
+      "not_applicable": [
+        "平行板电容器的结构式 C=εS/(4πkd) 需另给参数"
+      ],
+      "trigger": [
+        "电容",
+        "电容器",
+        "充电",
+        "带电量",
+        "法拉"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "series-parallel-high",
+      "name": "高中闭合电路",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "含电源内阻的闭合电路",
+        "已知电动势、外电阻、内阻"
+      ],
+      "equations": [
+        "I = epsilon / (R + r)",
+        "U = epsilon - I * r"
+      ],
+      "variables": {
+        "I": "电流(A)",
+        "epsilon": "电动势(V)",
+        "R": "外电阻(Ω)",
+        "r": "内阻(Ω)",
+        "U": "路端电压(V)"
+      },
+      "prerequisites": [
+        "欧姆定律"
+      ],
+      "not_applicable": [
+        "外电路断路（I=0，U=ε）",
+        "短路（R=0）"
+      ],
+      "trigger": [
+        "电动势",
+        "内阻",
+        "路端电压",
+        "闭合电路",
+        "电源"
+      ],
+      "exclude": [
+        "断路",
+        "短路"
+      ]
+    },
+    {
+      "model_id": "ampere-force",
+      "name": "安培力",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "通电导线垂直放入匀强磁场",
+        "已知磁感应强度、电流、长度"
+      ],
+      "equations": [
+        "F = B * I * L"
+      ],
+      "variables": {
+        "F": "安培力(N)",
+        "B": "磁感应强度(T)",
+        "I": "电流(A)",
+        "L": "导线有效长度(m)"
+      },
+      "prerequisites": [
+        "磁场"
+      ],
+      "not_applicable": [
+        "导线与磁场不垂直（需乘 sinθ）"
+      ],
+      "trigger": [
+        "安培力",
+        "通电导线",
+        "磁感应强度",
+        "磁场中",
+        "导线受力"
+      ],
+      "exclude": [
+        "洛伦兹力",
+        "不垂直"
+      ]
+    },
+    {
+      "model_id": "impulse-momentum",
+      "name": "动量定理",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "已知合外力与作用时间",
+        "求动量变化或冲量"
+      ],
+      "equations": [
+        "F * t = m * v2 - m * v1"
+      ],
+      "variables": {
+        "F": "合外力(N)",
+        "t": "作用时间(s)",
+        "m": "质量(kg)",
+        "v1": "初速度(m/s)",
+        "v2": "末速度(m/s)"
+      },
+      "prerequisites": [
+        "动量",
+        "冲量"
+      ],
+      "not_applicable": [
+        "变力作用需用平均力或积分"
+      ],
+      "trigger": [
+        "动量定理",
+        "冲量",
+        "作用时间",
+        "动量变化",
+        "撞击"
+      ],
+      "exclude": [
+        "动量守恒"
+      ]
+    },
+    {
+      "model_id": "elastic-collision",
+      "name": "弹性碰撞",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "两物体发生弹性碰撞",
+        "动量与动能都守恒"
+      ],
+      "equations": [
+        "m1 * v1 + m2 * v2 = m1 * v1_prime + m2 * v2_prime",
+        "0.5 * m1 * v1^2 + 0.5 * m2 * v2^2 = 0.5 * m1 * v1_prime^2 + 0.5 * m2 * v2_prime^2"
+      ],
+      "variables": {
+        "m1": "物体1质量(kg)",
+        "m2": "物体2质量(kg)",
+        "v1": "物体1初速度(m/s)",
+        "v2": "物体2初速度(m/s)",
+        "v1_prime": "物体1末速度(m/s)",
+        "v2_prime": "物体2末速度(m/s)"
+      },
+      "prerequisites": [
+        "动量守恒",
+        "动能"
+      ],
+      "not_applicable": [
+        "完全非弹性碰撞（动能不守恒）"
+      ],
+      "trigger": [
+        "弹性碰撞",
+        "碰撞后",
+        "动能守恒",
+        "完全弹性"
+      ],
+      "exclude": [
+        "非弹性",
+        "粘在一起"
+      ]
+    },
+    {
+      "model_id": "pendulum",
+      "name": "单摆",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "单摆做小角度摆动",
+        "摆角小于 5 度"
+      ],
+      "equations": [
+        "T = 2 * pi * sqrt(L / g)"
+      ],
+      "variables": {
+        "T": "周期(s)",
+        "L": "摆长(m)",
+        "g": "重力加速度(m/s^2)"
+      },
+      "prerequisites": [
+        "简谐运动"
+      ],
+      "not_applicable": [
+        "大角度摆动（周期公式不再适用）"
+      ],
+      "trigger": [
+        "单摆",
+        "摆长",
+        "周期",
+        "摆动",
+        "秒摆"
+      ],
+      "exclude": [
+        "大角度",
+        "复摆"
+      ]
+    },
+    {
+      "model_id": "wave-speed",
+      "name": "波速",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "机械波传播",
+        "已知波长与频率"
+      ],
+      "equations": [
+        "v = lambda_ * f"
+      ],
+      "variables": {
+        "v": "波速(m/s)",
+        "lambda_": "波长(m)",
+        "f": "频率(Hz)"
+      },
+      "prerequisites": [
+        "机械波"
+      ],
+      "not_applicable": [
+        "波的干涉、衍射现象本身"
+      ],
+      "trigger": [
+        "波速",
+        "波长",
+        "频率",
+        "机械波",
+        "声波"
+      ],
+      "exclude": [
+        "电磁波"
+      ]
+    },
+    {
+      "model_id": "refraction-law",
+      "name": "折射定律",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "光从一种介质进入另一种介质",
+        "已知入射角与折射率"
+      ],
+      "equations": [
+        "n = sin(theta1) / sin(theta2)"
+      ],
+      "variables": {
+        "n": "折射率",
+        "theta1": "入射角(弧度)",
+        "theta2": "折射角(弧度)"
+      },
+      "prerequisites": [
+        "光的折射"
+      ],
+      "not_applicable": [
+        "全反射临界角（用 sinC=1/n）"
+      ],
+      "trigger": [
+        "折射定律",
+        "折射率",
+        "入射角",
+        "折射角",
+        "光从空气射入"
+      ],
+      "exclude": [
+        "全反射",
+        "临界角"
+      ]
+    },
+    {
+      "model_id": "total-reflection",
+      "name": "全反射临界角",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "光从光密介质射向光疏介质",
+        "入射角达到临界角"
+      ],
+      "equations": [
+        "sin(theta_c) = 1 / n"
+      ],
+      "variables": {
+        "theta_c": "临界角(弧度)",
+        "n": "光密介质的折射率"
+      },
+      "prerequisites": [
+        "折射定律"
+      ],
+      "not_applicable": [
+        "从光疏射向光密（不会发生全反射）"
+      ],
+      "trigger": [
+        "全反射",
+        "临界角",
+        "光密介质",
+        "光疏介质",
+        "光纤"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "transformer",
+      "name": "变压器",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "理想变压器",
+        "已知原副线圈匝数与一侧电压"
+      ],
+      "equations": [
+        "U1 / U2 = n1 / n2",
+        "I1 / I2 = n2 / n1"
+      ],
+      "variables": {
+        "U1": "原线圈电压(V)",
+        "U2": "副线圈电压(V)",
+        "n1": "原线圈匝数",
+        "n2": "副线圈匝数",
+        "I1": "原线圈电流(A)",
+        "I2": "副线圈电流(A)"
+      },
+      "prerequisites": [
+        "电磁感应"
+      ],
+      "not_applicable": [
+        "实际变压器（有漏磁与损耗）"
+      ],
+      "trigger": [
+        "变压器",
+        "原线圈",
+        "副线圈",
+        "匝数",
+        "升压",
+        "降压"
+      ],
+      "exclude": [
+        "漏磁",
+        "损耗"
+      ]
+    },
+    {
+      "model_id": "ac-effective",
+      "name": "交流有效值",
+      "grade": "高二",
+      "priority": "P1",
+      "condition": [
+        "正弦交流电",
+        "已知最大值求有效值，或反之"
+      ],
+      "equations": [
+        "U_eff = U_max / sqrt(2)",
+        "I_eff = I_max / sqrt(2)"
+      ],
+      "variables": {
+        "U_eff": "电压有效值(V)",
+        "U_max": "电压最大值(V)",
+        "I_eff": "电流有效值(A)",
+        "I_max": "电流最大值(A)"
+      },
+      "prerequisites": [
+        "交变电流"
+      ],
+      "not_applicable": [
+        "非正弦交流电（有效值定义不同）"
+      ],
+      "trigger": [
+        "有效值",
+        "最大值",
+        "交流电",
+        "正弦交流",
+        "峰值"
+      ],
+      "exclude": [
+        "非正弦"
+      ]
+    },
+    {
+      "model_id": "gas-law",
+      "name": "气体实验定律",
+      "grade": "高三",
+      "priority": "P1",
+      "condition": [
+        "一定质量的理想气体",
+        "已知两个状态参量求第三个"
+      ],
+      "equations": [
+        "p1 * V1 / T1 = p2 * V2 / T2"
+      ],
+      "variables": {
+        "p1": "状态1压强(Pa)",
+        "V1": "状态1体积(m^3)",
+        "T1": "状态1温度(K)",
+        "p2": "状态2压强(Pa)",
+        "V2": "状态2体积(m^3)",
+        "T2": "状态2温度(K)"
+      },
+      "prerequisites": [
+        "温度必须用热力学温度 K"
+      ],
+      "not_applicable": [
+        "气体质量变化",
+        "温度用摄氏度直接代入"
+      ],
+      "trigger": [
+        "气体",
+        "等温",
+        "等压",
+        "等容",
+        "状态参量",
+        "气体定律"
+      ],
+      "exclude": [
+        "质量变化",
+        "摄氏度"
+      ]
+    },
+    {
+      "model_id": "ideal-gas",
+      "name": "理想气体状态方程",
+      "grade": "高三",
+      "priority": "P1",
+      "condition": [
+        "理想气体",
+        "已知压强、体积、温度、物质的量"
+      ],
+      "equations": [
+        "p * V = n * R_const * T"
+      ],
+      "variables": {
+        "p": "压强(Pa)",
+        "V": "体积(m^3)",
+        "n": "物质的量(mol)",
+        "R_const": "气体常量(8.31)",
+        "T": "温度(K)"
+      },
+      "prerequisites": [
+        "气体实验定律"
+      ],
+      "not_applicable": [
+        "实际气体在高压低温下偏离理想模型"
+      ],
+      "trigger": [
+        "理想气体",
+        "状态方程",
+        "物质的量",
+        "摩尔",
+        "气体常量"
+      ],
+      "exclude": [
+        "实际气体"
+      ]
+    },
+    {
+      "model_id": "photoelectric-effect",
+      "name": "光电效应",
+      "grade": "高三",
+      "priority": "P1",
+      "condition": [
+        "光照射金属表面逸出电子",
+        "已知入射光频率与逸出功"
+      ],
+      "equations": [
+        "E_k = h_planck * nu - W_work"
+      ],
+      "variables": {
+        "E_k": "最大初动能(J)",
+        "h_planck": "普朗克常量(6.63e-34)",
+        "nu": "入射光频率(Hz)",
+        "W_work": "逸出功(J)"
+      },
+      "prerequisites": [
+        "光子说"
+      ],
+      "not_applicable": [
+        "入射光频率低于截止频率（不发生光电效应）"
+      ],
+      "trigger": [
+        "光电效应",
+        "逸出功",
+        "最大初动能",
+        "截止频率",
+        "光子"
+      ],
+      "exclude": [
+        "低于截止频率"
+      ]
+    },
+    {
+      "model_id": "bohr-model",
+      "name": "玻尔能级",
+      "grade": "高三",
+      "priority": "P2",
+      "condition": [
+        "氢原子能级跃迁",
+        "已知量子数"
+      ],
+      "equations": [
+        "E_n = E1 / n^2",
+        "h_planck * nu = E_m - E_n"
+      ],
+      "variables": {
+        "E_n": "第 n 能级能量(eV)",
+        "E1": "基态能量(-13.6 eV)",
+        "n": "量子数",
+        "h_planck": "普朗克常量",
+        "nu": "光子频率(Hz)",
+        "E_m": "高能级能量(eV)"
+      },
+      "prerequisites": [
+        "能级概念"
+      ],
+      "not_applicable": [
+        "多电子原子（需更复杂模型）"
+      ],
+      "trigger": [
+        "能级",
+        "跃迁",
+        "玻尔",
+        "氢原子",
+        "基态",
+        "激发态"
+      ],
+      "exclude": [
+        "多电子"
+      ]
+    },
+    {
+      "model_id": "nuclear-decay",
+      "name": "核衰变与半衰期",
+      "grade": "高三",
+      "priority": "P1",
+      "condition": [
+        "放射性元素衰变",
+        "已知半衰期与经过时间"
+      ],
+      "equations": [
+        "N = N0 * (0.5)^(t / T_half)"
+      ],
+      "variables": {
+        "N": "剩余原子核数",
+        "N0": "初始原子核数",
+        "t": "经过时间",
+        "T_half": "半衰期"
+      },
+      "prerequisites": [
+        "衰变概念"
+      ],
+      "not_applicable": [
+        "半衰期随温度、压强改变（实际不改变）"
+      ],
+      "trigger": [
+        "半衰期",
+        "衰变",
+        "放射性",
+        "剩余",
+        "经过时间"
+      ],
+      "exclude": []
+    },
+    {
+      "model_id": "mass-energy",
+      "name": "质能方程",
+      "grade": "高三",
+      "priority": "P1",
+      "condition": [
+        "核反应中的质量亏损",
+        "求释放的核能"
+      ],
+      "equations": [
+        "E = delta_m * c_light^2"
+      ],
+      "variables": {
+        "E": "释放的能量(J)",
+        "delta_m": "质量亏损(kg)",
+        "c_light": "光速(3e8 m/s)"
+      },
+      "prerequisites": [
+        "质量亏损概念"
+      ],
+      "not_applicable": [
+        "化学反应（质量亏损极小，可忽略）"
+      ],
+      "trigger": [
+        "质能方程",
+        "质量亏损",
+        "核能",
+        "聚变",
+        "裂变"
+      ],
+      "exclude": [
+        "化学反应"
+      ]
+    },
+    {
+      "model_id": "de-broglie",
+      "name": "德布罗意波",
+      "grade": "高三",
+      "priority": "P2",
+      "condition": [
+        "微观粒子的波动性",
+        "已知动量求波长"
+      ],
+      "equations": [
+        "lambda_ = h_planck / p"
+      ],
+      "variables": {
+        "lambda_": "德布罗意波长(m)",
+        "h_planck": "普朗克常量(6.63e-34)",
+        "p": "动量(kg*m/s)"
+      },
+      "prerequisites": [
+        "波粒二象性"
+      ],
+      "not_applicable": [
+        "宏观物体（波长极小，不可观测）"
+      ],
+      "trigger": [
+        "德布罗意",
+        "物质波",
+        "波长",
+        "动量",
+        "波粒二象性"
+      ],
+      "exclude": [
+        "宏观"
+      ]
+    },
+    {
+      "model_id": "double-slit",
+      "name": "双缝干涉",
+      "grade": "高三",
+      "priority": "P2",
+      "condition": [
+        "双缝干涉实验",
+        "已知双缝间距、屏距、波长"
+      ],
+      "equations": [
+        "delta_x = L * lambda_ / d"
+      ],
+      "variables": {
+        "delta_x": "相邻亮条纹间距(m)",
+        "L": "双缝到屏的距离(m)",
+        "lambda_": "光的波长(m)",
+        "d": "双缝间距(m)"
+      },
+      "prerequisites": [
+        "光的干涉"
+      ],
+      "not_applicable": [
+        "单缝衍射（图样与公式不同）"
+      ],
+      "trigger": [
+        "双缝",
+        "干涉",
+        "条纹间距",
+        "亮条纹",
+        "屏距"
+      ],
+      "exclude": [
+        "单缝",
+        "衍射"
+      ]
     }
   ],
   "schema_note": "trigger: 题目命中任一词即加分；exclude: 题目命中任一词则排除该模型（条件不满足）"

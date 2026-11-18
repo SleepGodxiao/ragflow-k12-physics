@@ -35,12 +35,12 @@
         "leak_b": 0
       }
     },
-    "elapsed_total": 78.4,
+    "elapsed_total": 83.2,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 78.5
+    "wall_clock_s": 83.2
   },
   "records": [
     {
@@ -58,7 +58,7 @@
         "八年级_刻度尺的估读与记录.md",
         "九年级_温度计读数规范.md"
       ],
-      "elapsed": 2.67,
+      "elapsed": 1.26,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -81,7 +81,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 1.05,
+      "elapsed": 0.99,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -98,7 +98,9 @@
       "answer_kind": "numeric",
       "held_out": false,
       "matched_models": [
-        "speed"
+        "speed",
+        "friction",
+        "power-fv"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -111,7 +113,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.84,
+      "elapsed": 5.18,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -149,7 +151,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 4.74,
+      "elapsed": 5.37,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -175,7 +177,8 @@
       "held_out": true,
       "matched_models": [
         "power",
-        "work"
+        "work",
+        "power-fv"
       ],
       "model_match": null,
       "a_chunks": 5,
@@ -185,7 +188,7 @@
         "九年级_电阻的单位及换算关系.md",
         "九年级_电阻单位及换算（Ω_kΩ_MΩ）.md"
       ],
-      "elapsed": 1.06,
+      "elapsed": 0.97,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -220,7 +223,7 @@
       "solve_answer": 0.8333333333333334,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.05,
+      "elapsed": 5.6,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -258,7 +261,7 @@
       "solve_answer": 3.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.26,
+      "elapsed": 4.88,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -284,8 +287,8 @@
       "held_out": false,
       "matched_models": [
         "electric-power",
-        "power",
-        "ohms-law"
+        "electric-work",
+        "power"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -298,7 +301,7 @@
       "solve_answer": 1100.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 4.82,
+      "elapsed": 4.39,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -323,7 +326,9 @@
       "answer_kind": "refuse",
       "held_out": false,
       "matched_models": [
-        "inclined-plane"
+        "inclined-plane",
+        "power-fv",
+        "two-force-balance"
       ],
       "model_match": null,
       "a_chunks": 5,
@@ -333,7 +338,7 @@
         "八年级_动能概念与影响因素.md",
         "八年级_动能与重力势能的相互转化过程分析.md"
       ],
-      "elapsed": 1.03,
+      "elapsed": 1.49,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -367,7 +372,7 @@
       "solve_answer": 0.8,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 4.9,
+      "elapsed": 7.51,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -393,7 +398,8 @@
       "held_out": false,
       "matched_models": [
         "uniform-acceleration",
-        "newtons-second-law"
+        "newtons-second-law",
+        "power-fv"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -406,7 +412,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.69,
+      "elapsed": 5.3,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -432,6 +438,7 @@
       "held_out": true,
       "matched_models": [
         "free-fall",
+        "power-fv",
         "projectile"
       ],
       "model_match": true,
@@ -445,7 +452,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.58,
+      "elapsed": 5.23,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -485,7 +492,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.97,
+      "elapsed": 6.02,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -511,8 +518,8 @@
       "held_out": false,
       "matched_models": [
         "work-energy-theorem",
-        "inclined-plane",
-        "work"
+        "friction",
+        "inclined-plane"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -522,10 +529,10 @@
         "八年级_重力大小计算（G = mg）.md",
         "高一_自由落体加速度（重力加速度）g.md"
       ],
-      "solve_answer": 3.4641016151377544,
+      "solve_answer": 3.4641016151,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.52,
+      "elapsed": 6.24,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -550,6 +557,7 @@
       "answer_kind": "numeric",
       "held_out": false,
       "matched_models": [
+        "series-parallel-high",
         "closed-circuit-ohm",
         "ohms-law"
       ],
@@ -564,7 +572,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.41,
+      "elapsed": 4.59,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -590,7 +598,8 @@
       "held_out": true,
       "matched_models": [
         "lorentz-force",
-        "coulomb-force"
+        "coulomb-force",
+        "power-fv"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -603,7 +612,7 @@
       "solve_answer": 0.01,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.58,
+      "elapsed": 5.07,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -640,7 +649,7 @@
         "九年级_温度、内能、热量三量辨析.md",
         "高三_热力学第一定律.md"
       ],
-      "elapsed": 1.49,
+      "elapsed": 1.12,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -660,9 +669,9 @@
       "answer_kind": "numeric",
       "held_out": true,
       "matched_models": [
+        "ampere-force",
         "electromagnetic-induction",
-        "lorentz-force",
-        "closed-circuit-ohm"
+        "lorentz-force"
       ],
       "model_match": true,
       "a_chunks": 5,
@@ -675,7 +684,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 5.79,
+      "elapsed": 4.9,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -715,7 +724,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.5,
+      "elapsed": 5.98,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -739,7 +748,9 @@
       "type": "leakage_trap",
       "answer_kind": "refuse",
       "held_out": false,
-      "matched_models": [],
+      "matched_models": [
+        "power-fv"
+      ],
       "model_match": null,
       "a_chunks": 5,
       "a_leak": false,
@@ -748,7 +759,7 @@
         "高一_v-t 图像的构建与基础解读.md",
         "高一_从受力确定运动情况.md"
       ],
-      "elapsed": 1.5,
+      "elapsed": 1.13,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
