@@ -386,7 +386,134 @@ def compute(expression: str, variables: dict[str, Any]) -> float:
         raise SolveError("计算结果不是有限数值。")
     return value
 
-# ==================== 3. 数值格式化 ====================
+# ==================== 3. 方程组求解（多模型联立） ====================
+_ALLOWED_EQ_CHARS = re.compile(r"^[0-9a-zA-Z_+\-*/().\s=^]*$")
+_EQ_FUNCS = {"sqrt", "sin", "cos", "tan", "abs"}  # 注意：不要与 AST 求值器的 _ALLOWED_FUNCS 重名
+_ALLOWED_CONSTS = {"pi", "e"}
+
+
+def solve_equations(
+    equations: list[str],
+    variables: dict[str, Any],
+    unknowns: list[str],
+    target: str,
+) -> float:
+    """用 sympy 解方程组并返回 target 的数值（用于多模型联立的题）。
+
+    安全边界：
+    - 表达式只允许 数字 / 变量 / + - * / ** ( ) / 等号；
+    - 标识符必须是已知量、未知量或白名单函数（sqrt/sin/cos/tan/pi/abs）；
+    - 禁止双下划线开头（杜绝 ``__class__`` 这类属性探测）；
+    - 只做符号求解，不执行任意代码。
+
+    多解处理：若 target 的所有解数值相同则直接返回；若存在多个不同值，
+    优先取唯一正值；否则报错而不是随便挑一个。
+    """
+    try:
+        from sympy import Eq, symbols
+        from sympy import solve as sym_solve
+        from sympy.parsing.sympy_parser import parse_expr
+    except ImportError as exc:  # pragma: no cover
+        raise SolveError(f"缺少 sympy，无法求解方程组：{exc!r}")
+
+    if not equations:
+        raise SolveError("方程组为空。")
+    if not unknowns:
+        raise SolveError("缺少 unknowns（未知量列表）。")
+    target = str(target or "").strip()
+    if target not in unknowns:
+        raise SolveError(f"target「{target}」不在 unknowns 中：{unknowns}")
+
+    numeric: dict[str, float] = {}
+    for name, raw in (variables or {}).items():
+        try:
+            number = float(raw)
+        except (TypeError, ValueError):
+            raise SolveError(f"已知量 {name} 不是数字：{raw!r}")
+        if not math.isfinite(number):
+            raise SolveError(f"已知量 {name} 不是有限数：{raw!r}")
+        numeric[str(name)] = number
+
+    allowed_names = set(numeric) | set(unknowns) | _EQ_FUNCS | _ALLOWED_CONSTS
+
+    syms = {name: symbols(name) for name in set(numeric) | set(unknowns)}
+    parsed = []
+    for raw_eq in equations:
+        text = str(raw_eq).strip()
+        if not text:
+            continue
+        if len(text) > 300:
+            raise SolveError(f"方程过长，疑似异常：{text[:120]}")
+        if not _ALLOWED_EQ_CHARS.match(text):
+            bad = sorted(set(re.sub(r"[0-9a-zA-Z_+\-*/().\s=]", "", text)))
+            raise SolveError(f"方程含非法字符 {bad}：{text}")
+
+        identifiers = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text))
+        if any(name.startswith("__") for name in identifiers):
+            raise SolveError(f"方程含可疑标识符：{text}")
+        unknown_names = identifiers - allowed_names
+        if unknown_names:
+            raise SolveError(f"方程引用了未声明的符号 {sorted(unknown_names)}：{text}")
+
+        # 物理写法 v^2 转成 sympy 的 v**2
+        text = text.replace("^", "**")
+        lhs, sep, rhs = text.partition("=")
+        try:
+            import sympy as _sp
+
+            local = dict(syms)
+            local.update(
+                {"sqrt": _sp.sqrt, "sin": _sp.sin, "cos": _sp.cos, "tan": _sp.tan, "abs": _sp.Abs}
+            )
+            local["pi"] = _sp.pi
+            local["e"] = _sp.E
+            left = parse_expr(lhs, local_dict=local)
+            right = parse_expr(rhs, local_dict=local) if sep else 0
+        except Exception as exc:  # noqa: BLE001
+            raise SolveError(f"方程解析失败：{text} -> {exc!r}")
+        parsed.append(Eq(left, right))
+
+    if not parsed:
+        raise SolveError("没有解析出任何方程。")
+
+    subs = {syms[k]: v for k, v in numeric.items() if k in syms}
+    parsed = [eq.subs(subs) for eq in parsed]
+    unknown_syms = [syms[u] for u in unknowns]
+
+    try:
+        solutions = sym_solve(parsed, unknown_syms, dict=True)
+    except Exception as exc:  # noqa: BLE001
+        raise SolveError(f"方程组求解失败：{exc!r}")
+
+    if not solutions:
+        raise SolveError(f"方程组无解：{equations}")
+
+    values: set[float] = set()
+    for sol in solutions:
+        expr = sol.get(syms[target])
+        if expr is None:
+            continue
+        if getattr(expr, "free_symbols", None):
+            raise SolveError(f"结果仍含未知量：{expr}")
+        try:
+            number = float(expr)
+        except (TypeError, ValueError):
+            raise SolveError(f"结果无法转为数值：{expr}")
+        if math.isfinite(number):
+            values.add(round(number, 10))
+
+    if not values:
+        raise SolveError(f"未解出 {target} 的数值：{equations}")
+    if len(values) == 1:
+        return values.pop()
+
+    positives = [v for v in values if v > 0]
+    if len(positives) == 1:
+        return positives[0]
+    raise SolveError(f"{target} 有多组解，无法唯一确定：{sorted(values)}")
+
+
+# ==================== 4. 数值格式化 ====================
 def format_value(value: float, sig: int = 4) -> float:
     """把计算结果格式化为便于展示的精度（默认 4 位有效数字）。
 
@@ -405,7 +532,7 @@ def format_value(value: float, sig: int = 4) -> float:
     return float(f"{number:.{sig}g}")
 
 
-# ==================== 4. 公式格式规范化 ====================
+# ==================== 5. 公式格式规范化 ====================
 _BLOCK_LATEX = re.compile(r"\\\[(.+?)\\\]", re.S)
 _INLINE_LATEX = re.compile(r"\\\((.+?)\\\)", re.S)
 
@@ -464,7 +591,7 @@ def strip_internal_refs(text: str) -> str:
     return cleaned
 
 
-# ==================== 5. DeepSeek 调用 ====================
+# ==================== 6. DeepSeek 调用 ====================
 EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做计算。
 规则：
 1. 公式来源有两个，优先级如下：
@@ -477,7 +604,9 @@ EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做�
 3. 数值一律换算到 SI 单位（m, s, kg, N, J, W, m/s, m/s^2）。
 4. 只输出一个 json 对象，不要任何解释文字、不要 Markdown 代码块。
 
-输出结构：
+输出结构（两种模式，按题目复杂度选择）：
+
+【模式 A：单公式可直接求值】用于一步就能算出的题
 {
   "refuse": null,
   "formula_ref": "所用模型 model_id 或片段 doc_id",
@@ -488,12 +617,39 @@ EXTRACT_SYSTEM = """你是 K12 物理辅导助教，只做参数抽取，不做�
   "target_unit": "m"
 }
 
-expression 的写作约束（本地求值器会严格拒绝不合规的表达式）：
+【模式 B：需要联立多个方程】用于两步及以上、或涉及多个物理规律的题
+{
+  "refuse": null,
+  "formula_ref": "所用模型 model_id",
+  "formula": "涉及公式的简要说明",
+  "known": [{"symbol": "m", "value": 0.1, "unit": "kg", "meaning": "质量"}],
+  "equations": ["m*g = m*v^2/R", "m*g*h = m*g*2*R + 0.5*m*v^2"],
+  "unknowns": ["v", "h"],
+  "target": "h",
+  "variables": {"m": 0.1, "g": 10, "R": 0.5},
+  "target_unit": "m"
+}
+
+何时必须用模式 B：
+- 题目需要先求一个中间量，再把中间量代入另一个公式；
+- 同时用到两个及以上物理规律（例如「机械能守恒 + 向心力」「动量守恒 + 能量守恒」）；
+- 题干含临界条件（例如「恰好通过最高点」「刚好不脱离轨道」）。
+判断标准：如果你需要先解出一个量、再代进去，就必须用模式 B。
+
+expression 的写作约束（模式 A，本地求值器会严格拒绝不合规的表达式）：
 - 只允许数字、变量名、+ - * / ** ( )；
 - 开方只能写成 sqrt(...)，例如 v = sqrt(2*g*h)；
 - 禁止任何其他函数（abs、pow、float、round 等一律不允许）；
 - 变量必须先在同名 variables 里给出数值。
+
+equations 的写作约束（模式 B，本地符号求解器会严格校验）：
+- 每条形如 "左边 = 右边"，可用 + - * / ** ( )、sqrt()、sin/cos/tan、pi；
+- 未知量必须列进 unknowns，已知量必须放进 variables 并给出数值；
+- target 必须是 unknowns 里的一个；
+- 方程数量应与 unknowns 数量一致（否则可能无解或欠定）。
+
 如果模型与片段都不足以作答，输出 {"refuse": "当前学段公式库未覆盖"}，不要用先验知识补全。"""
+
 
 EXPLAIN_SYSTEM = """你是 K12 物理辅导助教。输出分两部分：知识回顾 + 五步解析。
 
@@ -564,7 +720,7 @@ def _deepseek(
         raise SolveError(f"DeepSeek 返回空 content。原文：{resp.text[:800]}")
     return content
 
-# ==================== 6. 编排 ====================
+# ==================== 7. 编排 ====================
 def _format_chunks(chunks: list[dict[str, Any]]) -> str:
     """把检索片段渲染给大模型，并显式标注片段来源学段。
 
@@ -667,7 +823,17 @@ def solve(
             "trace": {**base_trace, "refuse": True},
         }
 
-    value = compute(plan.get("expression", ""), plan.get("variables") or {})
+    if plan.get("equations"):
+        value = solve_equations(
+            plan.get("equations") or [],
+            plan.get("variables") or {},
+            plan.get("unknowns") or [],
+            plan.get("target") or "",
+        )
+        solve_mode = "system"
+    else:
+        value = compute(plan.get("expression", ""), plan.get("variables") or {})
+        solve_mode = "single"
     unit = str(plan.get("target_unit", "") or "")
 
     explain_user = (
@@ -711,7 +877,11 @@ def solve(
             **base_trace,
             "formula_ref": plan.get("formula_ref"),
             "formula": plan.get("formula"),
+            "solve_mode": solve_mode,
             "expression": plan.get("expression"),
+            "equations": plan.get("equations"),
+            "unknowns": plan.get("unknowns"),
+            "target": plan.get("target"),
             "variables": plan.get("variables"),
             "tool_result": format_value(value),
             "tool_result_raw": value,

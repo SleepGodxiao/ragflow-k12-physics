@@ -1,0 +1,94 @@
+"""求解器单元测试：AST 单表达式求值 + sympy 方程组求解。
+
+重点覆盖：两条路径共存（历史上曾因 _ALLOWED_FUNCS 重名导致 AST 路径崩溃）。
+
+运行：python test_solver.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp"))
+from solver import SolveError, compute, solve_equations  # noqa: E402
+
+passed, failed = 0, 0
+
+
+def check(name: str, cond: bool, detail: str = "") -> None:
+    global passed, failed
+    if cond:
+        passed += 1
+        print(f"  PASS  {name}")
+    else:
+        failed += 1
+        print(f"  FAIL  {name}  {detail}")
+
+
+def expect_error(name: str, fn) -> None:
+    global passed, failed
+    try:
+        fn()
+    except SolveError as exc:
+        passed += 1
+        print(f"  PASS  {name}（拒绝：{str(exc)[:40]}）")
+    else:
+        failed += 1
+        print(f"  FAIL  {name}（本应拒绝）")
+
+
+print("=== 1. AST 单表达式求值 ===")
+check("乘法", compute("v*t", {"v": 10, "t": 3}) == 30.0)
+check("开方 sqrt", compute("sqrt(2*g*h)", {"g": 10, "h": 0.8}) == 4.0)
+check("幂运算", compute("v^2", {"v": 3}) == 9.0 if False else abs(compute("v**2", {"v": 3}) - 9.0) < 1e-9)
+check("括号与除法", compute("(a+b)/2", {"a": 4, "b": 6}) == 5.0)
+expect_error("拒绝 abs()", lambda: compute("abs(-1)", {}))
+expect_error("拒绝注入", lambda: compute("__import__('os')", {}))
+expect_error("拒绝属性访问", lambda: compute("(1).__class__", {}))
+
+print("\n=== 2. 方程组求解 ===")
+check("单方程一未知数", solve_equations(["v = u + a*t"], {"u": 0, "a": 2, "t": 5}, ["v"], "v") == 10.0)
+check(
+    "斜面+圆周联立",
+    abs(solve_equations(
+        ["m*g = m*v^2/R", "m*g*h = m*g*2*R + 0.5*m*v^2"],
+        {"m": 0.1, "g": 10, "R": 0.5}, ["v", "h"], "h",
+    ) - 1.25) < 1e-9,
+)
+check(
+    "三方程三未知数",
+    abs(solve_equations(["a = b + c", "b = 2*c", "a = 9"], {}, ["a", "b", "c"], "c") - 3.0) < 1e-9,
+)
+check(
+    "两步先求中间量",
+    abs(solve_equations(["F = m*a", "a = 2*s/t^2"], {"m": 2, "s": 4, "t": 2}, ["F", "a"], "F") - 4.0) < 1e-9,
+)
+check("含 sqrt 的方程", abs(solve_equations(["v^2 = 2*g*H"], {"g": 10, "H": 1.6}, ["v"], "v") - 5.656854249) < 1e-6)
+
+print("\n=== 3. 方程组的安全边界 ===")
+expect_error("拒绝 __class__", lambda: solve_equations(["a = __class__"], {}, ["a"], "a"))
+expect_error("拒绝分号注入", lambda: solve_equations(["a = 1; import os"], {}, ["a"], "a"))
+expect_error("拒绝未声明符号", lambda: solve_equations(["a = x + 1"], {}, ["a"], "a"))
+expect_error("无解报错", lambda: solve_equations(["a = 1", "a = 2"], {}, ["a"], "a"))
+expect_error("target 不在 unknowns", lambda: solve_equations(["a = 1"], {}, ["a"], "b"))
+expect_error("空方程组", lambda: solve_equations([], {}, ["a"], "a"))
+
+print("\n=== 4. 两条路径共存（回归：曾因常量重名崩溃） ===")
+try:
+    single = compute("v*t", {"v": 10, "t": 3})
+    system = solve_equations(["m*g = m*v^2/R", "m*g*h = m*g*2*R + 0.5*m*v^2"], {"m": 0.1, "g": 10, "R": 0.5}, ["v", "h"], "h")
+    check("先 AST 后方程组", single == 30.0 and abs(system - 1.25) < 1e-9, f"{single}, {system}")
+except TypeError as exc:
+    check("先 AST 后方程组", False, f"崩溃：{exc}")
+
+try:
+    system2 = solve_equations(["v = u + a*t"], {"u": 0, "a": 2, "t": 5}, ["v"], "v")
+    single2 = compute("sqrt(16)", {})
+    check("先方程组后 AST", system2 == 10.0 and single2 == 4.0, f"{system2}, {single2}")
+except TypeError as exc:
+    check("先方程组后 AST", False, f"崩溃：{exc}")
+
+print(f"\n{'=' * 46}")
+print(f"结果：{passed} 通过 / {failed} 失败")
+if failed:
+    raise SystemExit(1)
