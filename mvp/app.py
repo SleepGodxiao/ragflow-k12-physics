@@ -32,6 +32,24 @@ st.markdown(
       [data-testid="stChatMessage"] { border-radius: 14px; padding: 0.6rem 0.9rem; }
       [data-testid="stChatMessage"] p { margin-bottom: 0.4rem; }
       header[data-testid="stHeader"] { background: transparent; }
+      /* 只隐藏 Deploy 与主菜单；不能隐藏整个 toolbar——侧边栏展开按钮就在里面 */
+      [data-testid="stAppDeployButton"] { display: none !important; }
+      [data-testid="stMainMenu"] { display: none !important; }
+
+      /* 移动端适配：窄屏收紧留白、压小标题，避免占两行 */
+      @media (max-width: 640px) {
+        .block-container {
+          padding-top: 3.2rem;
+          padding-left: 0.8rem;
+          padding-right: 0.8rem;
+          padding-bottom: 0.5rem;
+        }
+        h1 { font-size: 1.45rem !important; line-height: 1.3 !important; }
+        h2 { font-size: 1.2rem !important; }
+        h3 { font-size: 1.05rem !important; }
+        [data-testid="stChatMessage"] { padding: 0.5rem 0.7rem; }
+        .stCaption, [data-testid="stCaptionContainer"] { font-size: 0.8rem !important; }
+      }
     </style>
     """,
     unsafe_allow_html=True,

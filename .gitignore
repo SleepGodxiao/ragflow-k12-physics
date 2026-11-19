@@ -284,3 +284,14 @@ kb_physics_v2/
 
 # 本地用户库（含密码哈希，绝不入库）
 mvp/users.db
+
+# Android 构建产物（mobile/ 套壳项目）
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+mobile/.idea/
+mobile/*.iml
+
+# 移动端截图验证产物
+screenshots/
