@@ -53,9 +53,26 @@ def read_secret(filename: str, env_name: str) -> str:
     return os.getenv(env_name, "").strip()
 
 
+# 教材书名 → 学段映射（教材标题不以「学段_」开头，需单独识别）
+BOOK_GRADE = {
+    "八年级上册": "八年级",
+    "八年级下册": "八年级",
+    "九年级（全）": "九年级",
+    "高中必修第一册": "高一",
+    "高中必修第二册": "高一",
+    "高中必修第三册": "高二",
+    "选择性必修1": "高二",
+    "选择性必修2": "高三",
+    "选择性必修3": "高三",
+}
+
+
 def doc_grade(title: str) -> str:
     for g in GRADES:
         if title.startswith(g + "_"):
+            return g
+    for book, g in BOOK_GRADE.items():
+        if title.startswith(book + "_"):
             return g
     return ""
 
