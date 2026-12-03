@@ -334,7 +334,7 @@ python -m streamlit run mvp/app.py
 
 ```bash
 # ---------- 单元测试（无需任何外部服务，秒级）----------
-python test_gate.py        # 门控构造与元数据折算（4 场景）
+python test_gate.py        # 门控构造（直接测源码，12 断言）
 python test_solver.py      # AST 求值 + sympy 方程组（40 项）
 python test_format.py      # 数值格式化与 LaTeX 归一化（39 项）
 python test_auth.py        # 登录 / 权限 / 会话失效（61 项）
@@ -456,7 +456,7 @@ python eval_real.py --no-llm        # 只跑检索指标，不消耗 LLM
 | [kb_models/eval_set.json](kb_models/eval_set.json) | 102 题分层评测集 |
 | [kb_models/coverage_snapshot.md](kb_models/coverage_snapshot.md) | 1267 个知识点文档的公式覆盖盘点 |
 | [eval_real.py](eval_real.py) | 真实检索评估（三条通道 + 四类归因） |
-| [test_gate.py](test_gate.py) | 门控构造与元数据折算单测（4 场景） |
+| [test_gate.py](test_gate.py) | 门控构造单测（用 AST 提取源码，免装后端依赖，12 断言） |
 | [test_e2e.py](test_e2e.py) | 端到端链路：单式题 / 方程组 / 门控 / 拒答 / 流式 / 追问（18 项） |
 | [eval_leakage.py](eval_leakage.py) | 离线镜像评估（纯内存，仅验证机制） |
 
