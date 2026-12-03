@@ -295,3 +295,6 @@ mobile/*.iml
 
 # 移动端截图验证产物
 screenshots/
+
+# 冗余对比清单（生成物，可重建）
+kb_textbook/_redundancy_*.csv
