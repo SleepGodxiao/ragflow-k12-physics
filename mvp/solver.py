@@ -130,10 +130,27 @@ def get_allowed_grades(target_grade: str) -> list[str]:
     return GRADE_LEVELS[: GRADE_LEVELS.index(grade) + 1]
 
 
+# 教材书名 → 学段：教材标题形如「八年级上册_第九章_...」，不以学段名开头
+_BOOK_GRADE = {
+    "八年级上册": "八年级",
+    "八年级下册": "八年级",
+    "九年级（全）": "九年级",
+    "高中必修第一册": "高一",
+    "高中必修第二册": "高一",
+    "高中必修第三册": "高二",
+    "选择性必修1": "高二",
+    "选择性必修2": "高三",
+    "选择性必修3": "高三",
+}
+
+
 def grade_of_document(title: str) -> str:
-    """从知识库文档标题（形如 ``八年级_速度公式.md``）里取出学段。"""
+    """从文档标题取学段：兼容知识点（``八年级_...``）与教材（``八年级上册_...``）。"""
     for grade in GRADE_LEVELS:
         if title.startswith(grade + "_"):
+            return grade
+    for book, grade in _BOOK_GRADE.items():
+        if title.startswith(book + "_"):
             return grade
     return ""
 

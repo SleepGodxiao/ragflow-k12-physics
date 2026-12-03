@@ -29,8 +29,13 @@ st.markdown(
     """
     <style>
       .block-container { max-width: 880px; padding-top: 2.2rem; padding-bottom: 1rem; }
+      h1 { font-size: 1.85rem !important; letter-spacing: -0.01em; }
       [data-testid="stChatMessage"] { border-radius: 14px; padding: 0.6rem 0.9rem; }
       [data-testid="stChatMessage"] p { margin-bottom: 0.4rem; }
+      /* 气泡内的标题要小于页面主标题，避免抢层级 */
+      [data-testid="stChatMessage"] h1 { font-size: 1.25rem !important; }
+      [data-testid="stChatMessage"] h2 { font-size: 1.12rem !important; }
+      [data-testid="stChatMessage"] h3 { font-size: 1.02rem !important; }
       header[data-testid="stHeader"] { background: transparent; }
       /* 只隐藏 Deploy 与主菜单；不能隐藏整个 toolbar——侧边栏展开按钮就在里面 */
       [data-testid="stAppDeployButton"] { display: none !important; }
@@ -126,10 +131,13 @@ if not st.session_state.authenticated:
     st.title("K12 物理自适应辅导系统")
     st.caption("登录后自动使用你绑定的学段检索；首次使用请先注册（注册时选择学段）")
 
-    tab_login, tab_register = st.tabs(["登录", "注册"])
+    st.space("small")
+
+    card = st.container(border=True)
+    tab_login, tab_register = card.tabs(["登录", "注册"], width="stretch")
 
     with tab_login:
-        with st.form("login_form"):
+        with st.form("login_form", border=False):
             login_user = st.text_input("用户名", key="login_user")
             login_pass = st.text_input("密码", type="password", key="login_pass")
             login_submit = st.form_submit_button("登录", type="primary", width="stretch")
@@ -140,7 +148,7 @@ if not st.session_state.authenticated:
                 st.error(str(exc))
 
     with tab_register:
-        with st.form("register_form"):
+        with st.form("register_form", border=False):
             reg_user = st.text_input("用户名", key="reg_user")
             reg_pass = st.text_input("密码（至少 6 位）", type="password", key="reg_pass")
             reg_pass2 = st.text_input("确认密码", type="password", key="reg_pass2")
@@ -166,18 +174,13 @@ is_admin = role in ("admin", "super_admin")
 is_super = role == "super_admin"
 
 st.title("K12 物理自适应辅导系统")
-st.caption(
-    f"用户：**{st.session_state.username}** ｜ 角色：**{ROLE_LABELS.get(role, role)}** ｜ "
-    f"学段：**{st.session_state.grade}**"
-)
+with st.container(horizontal=True, gap="small"):
+    st.badge(st.session_state.username, icon=":material/person:", color="blue")
+    st.badge(ROLE_LABELS.get(role, role), icon=":material/badge:", color="violet")
+    st.badge(st.session_state.grade, icon=":material/school:", color="green")
 
 with st.sidebar:
-    st.header("当前会话")
-    st.write(f"用户：`{st.session_state.username}`")
-    st.write(f"角色：`{ROLE_LABELS.get(role, role)}`")
-    st.write(f"学段：`{st.session_state.grade}`")
-
-    with st.expander("切换学段"):
+    with st.expander("切换学段", icon=":material/swap_horiz:"):
         new_grade = st.selectbox("目标学段", GRADES, index=_grade_index(), key="switch_grade")
         confirmed = st.checkbox(f"我确认切换到「{new_grade}」", key="confirm_switch")
         if st.button("确认切换", disabled=not confirmed, width="stretch"):
@@ -189,53 +192,54 @@ with st.sidebar:
             except auth.AuthError as exc:
                 st.error(str(exc))
 
-    if st.button("清空对话", width="stretch", key="clear_chat"):
+    if st.button("清空对话", icon=":material/delete_sweep:", width="stretch", key="clear_chat"):
         st.session_state["turns"] = []
         st.rerun()
 
-    if st.button("退出登录", width="stretch"):
+    if st.button("退出登录", icon=":material/logout:", width="stretch"):
         _do_logout()
 
     view = "辅导"
     if is_admin:
         st.divider()
-        view = st.radio(
+        view = st.segmented_control(
             "视图",
-            ["辅导"] + (["用户管理"] if is_admin else []),
+            ["辅导", "用户管理"],
+            default="辅导",
+            required=True,
             key="view_switch",
-            horizontal=False,
+        ) or "辅导"
+
+    st.divider()
+    with st.expander("连接配置", icon=":material/settings:"):
+        base_url = st.text_input("RAGFlow 地址", value=solver.RAGFLOW_BASE_URL, key="cfg_base")
+        api_key = st.text_input(
+            "RAGFlow API Key", value=solver.RAGFLOW_API_KEY, type="password",
+            help="以 ragflow- 开头；粘贴后不要带空格或换行", key="cfg_key",
+        )
+        dataset_id = st.text_input("知识库 dataset_id", value=solver.RAGFLOW_DATASET_ID, key="cfg_ds")
+        deepseek_key = st.text_input(
+            "DeepSeek API Key", value=solver.DEEPSEEK_API_KEY, type="password", key="cfg_ds_key"
         )
 
-    st.divider()
-    st.header("连接配置")
-    base_url = st.text_input("RAGFlow 地址", value=solver.RAGFLOW_BASE_URL, key="cfg_base")
-    api_key = st.text_input(
-        "RAGFlow API Key", value=solver.RAGFLOW_API_KEY, type="password",
-        help="以 ragflow- 开头；粘贴后不要带空格或换行", key="cfg_key",
-    )
-    dataset_id = st.text_input("知识库 dataset_id", value=solver.RAGFLOW_DATASET_ID, key="cfg_ds")
-    deepseek_key = st.text_input(
-        "DeepSeek API Key", value=solver.DEEPSEEK_API_KEY, type="password", key="cfg_ds_key"
-    )
+        st.divider()
+        use_grade_filter = st.checkbox(
+            "启用学段元数据硬过滤", value=True,
+            help="关闭后不再下推学段条件，仅用于排查 metadata 配置问题", key="cfg_filter",
+        )
+        top_k = st.slider("检索条数", min_value=1, max_value=10, value=5, key="cfg_topk")
 
-    st.divider()
-    use_grade_filter = st.checkbox(
-        "启用学段元数据硬过滤", value=True,
-        help="关闭后不再下推学段条件，仅用于排查 metadata 配置问题", key="cfg_filter",
-    )
-    top_k = st.slider("检索条数", min_value=1, max_value=10, value=5, key="cfg_topk")
-
-    if st.button("测试连接", width="stretch"):
-        try:
-            with st.spinner("正在请求 RAGFlow /api/v1/retrieval ..."):
-                probe = solver.retrieve(
-                    "速度", st.session_state.grade,
-                    base_url=base_url, api_key=api_key, dataset_id=dataset_id,
-                    top_k=1, use_grade_filter=use_grade_filter,
-                )
-            st.success(f"连接正常，命中 {len(probe)} 个 chunk")
-        except Exception as exc:  # noqa: BLE001
-            st.error(f"连接失败：{exc}")
+        if st.button("测试连接", width="stretch"):
+            try:
+                with st.spinner("正在请求 RAGFlow /api/v1/retrieval ..."):
+                    probe = solver.retrieve(
+                        "速度", st.session_state.grade,
+                        base_url=base_url, api_key=api_key, dataset_id=dataset_id,
+                        top_k=1, use_grade_filter=use_grade_filter,
+                    )
+                st.success(f"连接正常，命中 {len(probe)} 个 chunk")
+            except Exception as exc:  # noqa: BLE001
+                st.error(f"连接失败：{exc}")
 
 
 # ================= 视图一：辅导 =================
@@ -282,17 +286,19 @@ def _render_answer_block(result: dict) -> None:
         )
 
     chunks = result.get("chunks") or []
-    with st.expander(f"检索片段（{len(chunks)} 条）"):
+    with st.expander(f"检索片段（{len(chunks)} 条）", icon=":material/search:"):
         for i, chunk in enumerate(chunks, start=1):
             src_grade = solver.grade_of_document(chunk["title"] or "") or "未知学段"
-            st.markdown(
-                f"**[{i}] {src_grade} · {chunk['title'] or '未命名'}**　"
-                f"`similarity={chunk['similarity']}`"
-            )
-            st.text(chunk["content"][:800])
-            st.caption(f"doc_id: {chunk['doc_id']}")
-            if i < len(chunks):
-                st.divider()
+            with st.container(border=True):
+                sim = chunk.get("similarity")
+                sim_txt = f"{float(sim):.3f}" if isinstance(sim, (int, float)) else str(sim)
+                st.markdown(
+                    f"**[{i}]** :blue-badge[{src_grade}]　"
+                    f":gray-badge[相似度 {sim_txt}]"
+                )
+                st.markdown(f"**{chunk['title'] or '未命名'}**")
+                st.text(chunk["content"][:800])
+                st.caption(f"doc_id: {chunk['doc_id']}")
 
     with st.expander("调用溯源"):
         _render_trace(trace)
@@ -317,13 +323,14 @@ def render_tutor() -> None:
     # 空状态引导
     if not st.session_state.turns:
         with st.chat_message("assistant", avatar="🧪"):
-            st.markdown(
-                "你好，我是 K12 物理辅导助教。把题目贴进来就行，我会：\n\n"
-                "1. 只检索**你所在学段及以下**的内容，不会越级；\n"
-                "2. 先回顾本题用到的公式，再分五步解析；\n"
-                "3. 数值由本地计算器算出，大模型只负责讲解。\n\n"
-                "可以试试：*一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。*"
-            )
+            st.markdown("你好，我是 K12 物理辅导助教。把题目贴进来就行。")
+            with st.container(border=True):
+                st.markdown(
+                    "- 只检索**你所在学段及以下**的内容，不会越级\n"
+                    "- 先回顾本题用到的公式，再分步解析\n"
+                    "- 数值由本地计算器算出，大模型只负责讲解"
+                )
+            st.caption("试试：一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。")
 
     # 底部固定输入
     prompt = st.chat_input("输入物理题…")

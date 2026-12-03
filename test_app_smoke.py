@@ -70,17 +70,17 @@ check("执行无异常", not at1.exception, str(at1.exception[0]) if at1.excepti
 labels1 = [b.label for b in at1.button]
 check("有底部聊天输入框", len(at1.chat_input) >= 1, f"chat_input={len(at1.chat_input)}")
 check("有「退出登录」按钮", "退出登录" in labels1)
-radio1 = [r.label for r in at1.radio]
-check("无视图切换（普通用户无管理入口）", not radio1, f"radio={radio1}")
+seg1 = [s.label for s in at1.segmented_control]
+check("无视图切换（普通用户无管理入口）", not seg1, f"segmented={seg1}")
 
 print("\n=== 3. 普通管理员 ===")
 at2 = make_app("admin", adm_id, "viewer", "八年级")
 check("执行无异常", not at2.exception, str(at2.exception[0]) if at2.exception else "")
-radio2 = [r.label for r in at2.radio]
-check("出现「视图」切换", "视图" in radio2, f"radio={radio2}")
+seg2 = [s.label for s in at2.segmented_control]
+check("出现「视图」切换", "视图" in seg2, f"segmented={seg2}")
 
 # 切到用户管理
-at2.radio[0].set_value("用户管理").run()
+at2.segmented_control[0].set_value("用户管理").run()
 check("切换到用户管理无异常", not at2.exception, str(at2.exception[0]) if at2.exception else "")
 check("渲染用户表格", len(at2.dataframe) >= 1, f"dataframe={len(at2.dataframe)}")
 labels2 = [b.label for b in at2.button]
@@ -90,10 +90,10 @@ check("普通管理员无「删除用户」入口", "删除用户" not in labels
 print("\n=== 4. 最高管理员 ===")
 at3 = make_app("super_admin", root_id, "root", "高三")
 check("执行无异常", not at3.exception, str(at3.exception[0]) if at3.exception else "")
-radio3 = [r.label for r in at3.radio]
-check("出现「视图」切换", "视图" in radio3, f"radio={radio3}")
+seg3 = [s.label for s in at3.segmented_control]
+check("出现「视图」切换", "视图" in seg3, f"segmented={seg3}")
 
-at3.radio[0].set_value("用户管理").run()
+at3.segmented_control[0].set_value("用户管理").run()
 check("切换到用户管理无异常", not at3.exception, str(at3.exception[0]) if at3.exception else "")
 check("渲染用户表格", len(at3.dataframe) >= 1, f"dataframe={len(at3.dataframe)}")
 labels3 = [b.label for b in at3.button]

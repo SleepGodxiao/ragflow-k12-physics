@@ -1,0 +1,15 @@
+[theme]
+# 教育蓝：可信、平静，避免默认红的警示感
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f7fb"
+textColor = "#1f2937"
+font = "sans serif"
+baseRadius = "medium"
+
+[server]
+headless = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
