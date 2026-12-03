@@ -328,73 +328,78 @@ def render_tutor() -> None:
         " ｜ 支持追问，例如「那 5 秒呢」"
     )
 
-    # 历史对话
-    for turn in st.session_state.turns:
-        with st.chat_message("user", avatar="🧑‍🎓"):
-            st.markdown(turn["question"])
-        with st.chat_message("assistant", avatar="🧪"):
-            _render_answer_block(turn["result"])
-
-    # 空状态引导
-    if not st.session_state.turns:
-        with st.chat_message("assistant", avatar="🧪"):
-            st.markdown("你好，我是 K12 物理辅导助教。把题目贴进来就行。")
-            with st.container(border=True):
-                st.markdown(
-                    "- 只检索**你所在学段及以下**的内容，不会越级\n"
-                    "- 先回顾本题用到的公式，再分步解析\n"
-                    "- 数值由本地计算器算出，大模型只负责讲解"
-                )
-            st.caption("试试：一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。")
-
-    # 底部固定输入
+    # chat_input 视觉固定在页面底部，与调用位置无关；
+    # 先调用是为了让下面的对话区能把它当作「本轮新提问」来渲染。
     prompt = st.chat_input("输入物理题…")
-    if not prompt:
-        return
 
-    with st.chat_message("user", avatar="🧑‍🎓"):
-        st.markdown(prompt)
+    # 对话区：固定高度 + autoscroll，保证新内容与流式输出始终可见
+    # border=False：固定高度默认会画边框，聊天区不需要
+    with st.container(height=480, autoscroll=True, border=False, key="chat_area"):
+        # 历史对话
+        for turn in st.session_state.turns:
+            with st.chat_message("user", avatar="🧑‍🎓"):
+                st.markdown(turn["question"])
+            with st.chat_message("assistant", avatar="🧪"):
+                _render_answer_block(turn["result"])
 
-    with st.chat_message("assistant", avatar="🧪"):
-        history = [
-            {"question": turn["question"], "answer": turn["result"].get("answer", "")}
-            for turn in st.session_state.turns
-        ]
-        try:
-            with st.spinner("检索公式 → 抽取参数 → 精确计算…"):
-                prep, stream = solver.solve_stream(
-                    prompt,
-                    st.session_state.grade,
-                    base_url=base_url,
-                    api_key=api_key,
-                    dataset_id=dataset_id,
-                    deepseek_key=deepseek_key,
-                    top_k=top_k,
-                    use_grade_filter=use_grade_filter,
-                    history=history[-_MAX_HISTORY:],
+        # 空状态引导
+        if not st.session_state.turns and not prompt:
+            with st.chat_message("assistant", avatar="🧪"):
+                st.markdown("你好，我是 K12 物理辅导助教。把题目贴进来就行。")
+                with st.container(border=True):
+                    st.markdown(
+                        "- 只检索**你所在学段及以下**的内容，不会越级\n"
+                        "- 先回顾本题用到的公式，再分步解析\n"
+                        "- 数值由本地计算器算出，大模型只负责讲解"
+                    )
+                st.caption("试试：一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。")
+
+        if not prompt:
+            return
+
+        with st.chat_message("user", avatar="🧑‍🎓"):
+            st.markdown(prompt)
+
+        with st.chat_message("assistant", avatar="🧪"):
+            history = [
+                {"question": turn["question"], "answer": turn["result"].get("answer", "")}
+                for turn in st.session_state.turns
+            ]
+            try:
+                with st.spinner("检索公式 → 抽取参数 → 精确计算…"):
+                    prep, stream = solver.solve_stream(
+                        prompt,
+                        st.session_state.grade,
+                        base_url=base_url,
+                        api_key=api_key,
+                        dataset_id=dataset_id,
+                        deepseek_key=deepseek_key,
+                        top_k=top_k,
+                        use_grade_filter=use_grade_filter,
+                        history=history[-_MAX_HISTORY:],
+                    )
+            except solver.SolveError as exc:
+                st.error("调用失败，错误详情如下：")
+                st.exception(exc)
+                return
+            except Exception as exc:  # noqa: BLE001
+                st.error("未预期的异常：")
+                st.exception(exc)
+                return
+
+            if (prep.get("trace") or {}).get("degraded"):
+                st.warning(
+                    "检索服务暂不可用，本次仅用模型库作答（缺少教材原文佐证）。",
+                    icon=":material/cloud_off:",
                 )
-        except solver.SolveError as exc:
-            st.error("调用失败，错误详情如下：")
-            st.exception(exc)
-            return
-        except Exception as exc:  # noqa: BLE001
-            st.error("未预期的异常：")
-            st.exception(exc)
-            return
 
-        if (prep.get("trace") or {}).get("degraded"):
-            st.warning(
-                "检索服务暂不可用，本次仅用模型库作答（缺少教材原文佐证）。",
-                icon=":material/cloud_off:",
-            )
+            if prep.get("early"):
+                answer_text = prep["answer"]
+                st.markdown(solver.strip_internal_refs(solver.normalize_latex(answer_text)))
+            else:
+                answer_text = st.write_stream(stream)
 
-        if prep.get("early"):
-            answer_text = prep["answer"]
-            st.markdown(solver.strip_internal_refs(solver.normalize_latex(answer_text)))
-        else:
-            answer_text = st.write_stream(stream)
-
-        _render_result_extras(prep)
+            _render_result_extras(prep)
 
     result = {k: v for k, v in prep.items() if k != "early"}
     result["answer"] = answer_text
