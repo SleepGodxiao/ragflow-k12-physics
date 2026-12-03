@@ -333,14 +333,21 @@ python -m streamlit run mvp/app.py
 ### 4.6 验证
 
 ```bash
-# 门控构造 + 元数据折算单测（4 个场景，无需 DB / ES）
-python test_gate.py
+# ---------- 单元测试（无需任何外部服务，秒级）----------
+python test_gate.py        # 门控构造与元数据折算（4 场景）
+python test_solver.py      # AST 求值 + sympy 方程组（40 项）
+python test_format.py      # 数值格式化与 LaTeX 归一化（39 项）
+python test_auth.py        # 登录 / 权限 / 会话失效（61 项）
+python test_app_smoke.py   # Streamlit 界面与分级视图（26 项）
 
-# 离线镜像评估（纯内存，无需任何服务）
-python eval_leakage.py
+# ---------- 端到端测试（需 RAGFlow + DeepSeek，约 60 秒）----------
+python test_e2e.py
+#   覆盖：单式题 / 方程组 / 门控拦截 / 拒答 / 流式 / 追问
+#   依赖不可用时自动 SKIP，不会误报失败
 
-# 真实检索评估（需要 RAGFlow + DeepSeek）
-python eval_real.py                 # 全量 102 题
+# ---------- 评估 ----------
+python eval_leakage.py              # 离线镜像（纯内存，无需服务）
+python eval_real.py                 # 真实检索评估，全量 102 题
 python eval_real.py --limit 3       # 试跑 3 题
 python eval_real.py --no-llm        # 只跑检索指标，不消耗 LLM
 ```
@@ -450,6 +457,7 @@ python eval_real.py --no-llm        # 只跑检索指标，不消耗 LLM
 | [kb_models/coverage_snapshot.md](kb_models/coverage_snapshot.md) | 1267 个知识点文档的公式覆盖盘点 |
 | [eval_real.py](eval_real.py) | 真实检索评估（三条通道 + 四类归因） |
 | [test_gate.py](test_gate.py) | 门控构造与元数据折算单测（4 场景） |
+| [test_e2e.py](test_e2e.py) | 端到端链路：单式题 / 方程组 / 门控 / 拒答 / 流式 / 追问（18 项） |
 | [eval_leakage.py](eval_leakage.py) | 离线镜像评估（纯内存，仅验证机制） |
 
 上游 RAGFlow 的完整能力、部署方式与 API 文档见 [README.md](README.md) 与 `docs/`。
