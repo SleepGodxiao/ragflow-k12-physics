@@ -89,7 +89,9 @@
         "固体压强，已知压力与受力面积"
       ],
       "equations": [
-        "p = F / S"
+        "p = F / S",
+        "S = F/p",
+        "F = S*p"
       ],
       "variables": {
         "p": "压强(Pa)",
@@ -121,7 +123,9 @@
         "已知液体密度与排开液体体积"
       ],
       "equations": [
-        "F_float = rho_liquid * g * V_displaced"
+        "F_float = rho_liquid * g * V_displaced",
+        "rho_liquid = F_float/(V_displaced*g)",
+        "V_displaced = F_float/(g*rho_liquid)"
       ],
       "variables": {
         "F_float": "浮力(N)",
@@ -155,7 +159,9 @@
         "力与位移方向相同（或已知夹角）"
       ],
       "equations": [
-        "W = F * s"
+        "W = F * s",
+        "s = W/F",
+        "F = W/s"
       ],
       "variables": {
         "W": "功(J)",
@@ -187,7 +193,9 @@
       ],
       "equations": [
         "P = W / t",
-        "P = F * v"
+        "P = F * v",
+        "t = W/P",
+        "W = P*t"
       ],
       "variables": {
         "P": "功率(W)",
@@ -222,7 +230,9 @@
       "equations": [
         "eta = W_useful / W_total",
         "W_useful = G * h",
-        "W_total = F * s"
+        "W_total = F * s",
+        "W_total = W_useful/eta",
+        "W_useful = W_total*eta"
       ],
       "variables": {
         "eta": "机械效率(无量纲)",
@@ -300,7 +310,9 @@
         "P = U * I",
         "P = U^2 / R",
         "P = I^2 * R",
-        "W = P * t"
+        "W = P * t",
+        "U = P/I",
+        "I = P/U"
       ],
       "variables": {
         "P": "电功率(W)",
@@ -339,7 +351,9 @@
         "R_series = R1 + R2",
         "1/R_parallel = 1/R1 + 1/R2",
         "I_series = I1",
-        "U_parallel = U1"
+        "U_parallel = U1",
+        "R1 = -R2 + R_series",
+        "R2 = -R1 + R_series"
       ],
       "variables": {
         "R_series": "串联总电阻(Ω)",
@@ -381,7 +395,9 @@
         "已知质量、比热容与温度变化"
       ],
       "equations": [
-        "Q = c * m * delta_T"
+        "Q = c * m * delta_T",
+        "delta_T = Q/(c*m)",
+        "m = Q/(c*delta_T)"
       ],
       "variables": {
         "Q": "热量(J)",
@@ -418,7 +434,9 @@
         "已知动力、动力臂、阻力、阻力臂中的三者"
       ],
       "equations": [
-        "F1 * L1 = F2 * L2"
+        "F1 * L1 = F2 * L2",
+        "F2 = F1*L1/L2",
+        "L2 = F1*L1/F2"
       ],
       "variables": {
         "F1": "动力(N)",
@@ -452,7 +470,8 @@
       "equations": [
         "F = G / n",
         "s = n * h",
-        "eta = G * h / (F * s)"
+        "eta = G * h / (F * s)",
+        "G = F*n"
       ],
       "variables": {
         "F": "拉力(N)",
@@ -488,7 +507,9 @@
         "或比较不同物质的吸热能力"
       ],
       "equations": [
-        "c = Q / (m * delta_T)"
+        "c = Q / (m * delta_T)",
+        "delta_T = Q/(c*m)",
+        "m = Q/(c*delta_T)"
       ],
       "variables": {
         "c": "比热容(J/(kg*K))",
@@ -520,7 +541,9 @@
       "equations": [
         "W_useful = G * h",
         "W_total = F * L",
-        "eta = G * h / (F * L)"
+        "eta = G * h / (F * L)",
+        "h = W_useful/G",
+        "G = W_useful/h"
       ],
       "variables": {
         "W_useful": "有用功(J)",
@@ -559,7 +582,9 @@
       "equations": [
         "v = v0 + a * t",
         "s = v0 * t + 0.5 * a * t^2",
-        "v^2 - v0^2 = 2 * a * s"
+        "v^2 - v0^2 = 2 * a * s",
+        "t = (v - v0)/a",
+        "v0 = -a*t + v"
       ],
       "variables": {
         "v": "末速度(m/s)",
@@ -597,7 +622,8 @@
       "equations": [
         "v = g * t",
         "h = 0.5 * g * t^2",
-        "v^2 = 2 * g * h"
+        "v^2 = 2 * g * h",
+        "t = v/g"
       ],
       "variables": {
         "v": "末速度(m/s)",
@@ -637,7 +663,9 @@
       "equations": [
         "x = v0 * t",
         "y = 0.5 * g * t^2",
-        "vy = g * t"
+        "vy = g * t",
+        "t = x/v0",
+        "v0 = x/t"
       ],
       "variables": {
         "x": "水平位移(m)",
@@ -679,7 +707,9 @@
         "v = omega * r",
         "a_c = v^2 / r",
         "F_c = m * v^2 / r",
-        "T = 2 * pi / omega"
+        "T = 2 * pi / omega",
+        "omega = v/r",
+        "r = v/omega"
       ],
       "variables": {
         "v": "线速度(m/s)",
@@ -713,7 +743,9 @@
         "已知合外力与质量，或力与加速度"
       ],
       "equations": [
-        "F_net = m * a"
+        "F_net = m * a",
+        "m = F_net/a",
+        "a = F_net/m"
       ],
       "variables": {
         "F_net": "合外力(N)",
@@ -746,7 +778,9 @@
         "无外电场/磁场做功"
       ],
       "equations": [
-        "m * g * h1 + 0.5 * m * v1^2 = m * g * h2 + 0.5 * m * v2^2"
+        "m * g * h1 + 0.5 * m * v1^2 = m * g * h2 + 0.5 * m * v2^2",
+        "m = 0.0",
+        "h2 = (1.0*g*h1 + 0.5*v1**2 - 0.5*v2**2)/g"
       ],
       "variables": {
         "m": "质量(kg)",
@@ -790,7 +824,8 @@
         "允许有摩擦或外力"
       ],
       "equations": [
-        "W_net = 0.5 * m * v2^2 - 0.5 * m * v1^2"
+        "W_net = 0.5 * m * v2^2 - 0.5 * m * v1^2",
+        "m = -2.0*W_net/(v1**2 - v2**2)"
       ],
       "variables": {
         "W_net": "合外力做功(J)",
@@ -829,7 +864,9 @@
         "碰撞、爆炸、反冲等短时相互作用"
       ],
       "equations": [
-        "m1 * v1 + m2 * v2 = m1 * v1_prime + m2 * v2_prime"
+        "m1 * v1 + m2 * v2 = m1 * v1_prime + m2 * v2_prime",
+        "m2 = m1*(-v1 + v1_prime)/(v2 - v2_prime)",
+        "m1 = m2*(-v2 + v2_prime)/(v1 - v1_prime)"
       ],
       "variables": {
         "m1": "物体1质量(kg)",
@@ -867,7 +904,9 @@
       "equations": [
         "F = k * q1 * q2 / r^2",
         "E = F / q",
-        "F = q * E"
+        "F = q * E",
+        "q1 = F*r**2/(k*q2)",
+        "q2 = F*r**2/(k*q1)"
       ],
       "variables": {
         "F": "电场力(N)",
@@ -905,7 +944,9 @@
       ],
       "equations": [
         "E_p = q * phi",
-        "W = q * U"
+        "W = q * U",
+        "q = E_p/phi",
+        "phi = E_p/q"
       ],
       "variables": {
         "E_p": "电势能(J)",
@@ -939,7 +980,9 @@
       ],
       "equations": [
         "I = epsilon / (R + r)",
-        "U_terminal = epsilon - I * r"
+        "U_terminal = epsilon - I * r",
+        "R = -r + epsilon/I",
+        "r = -R + epsilon/I"
       ],
       "variables": {
         "I": "电流(A)",
@@ -978,7 +1021,9 @@
       "equations": [
         "epsilon = B * L * v",
         "epsilon = n * delta_phi / delta_t",
-        "I = epsilon / R"
+        "I = epsilon / R",
+        "v = epsilon/(B*L)",
+        "B = epsilon/(L*v)"
       ],
       "variables": {
         "epsilon": "感应电动势(V)",
@@ -1020,7 +1065,9 @@
       "equations": [
         "F = q * v * B",
         "r = m * v / (q * B)",
-        "T = 2 * pi * m / (q * B)"
+        "T = 2 * pi * m / (q * B)",
+        "v = F/(B*q)",
+        "B = F/(q*v)"
       ],
       "variables": {
         "F": "洛伦兹力(N)",
@@ -1061,7 +1108,8 @@
         "F = -k * x",
         "a = -omega^2 * x",
         "T = 2 * pi * sqrt(m / k)",
-        "T = 2 * pi * sqrt(L / g)"
+        "T = 2 * pi * sqrt(L / g)",
+        "x = -F/k"
       ],
       "variables": {
         "F": "回复力(N)",
@@ -1100,7 +1148,9 @@
         "已知内能变化、吸放热与做功中的两者"
       ],
       "equations": [
-        "delta_U = Q + W"
+        "delta_U = Q + W",
+        "W = -Q + delta_U",
+        "Q = -W + delta_U"
       ],
       "variables": {
         "delta_U": "内能变化(J)",
@@ -1135,7 +1185,9 @@
         "已知总路程与总时间"
       ],
       "equations": [
-        "v_avg = s_total / t_total"
+        "v_avg = s_total / t_total",
+        "s_total = t_total*v_avg",
+        "t_total = s_total/v_avg"
       ],
       "variables": {
         "v_avg": "平均速度(m/s)",
@@ -1170,7 +1222,9 @@
         "已知传播时间求距离，或已知距离求时间"
       ],
       "equations": [
-        "s = v_sound * t"
+        "s = v_sound * t",
+        "t = s/v_sound",
+        "v_sound = s/t"
       ],
       "variables": {
         "s": "传播距离(m)",
@@ -1201,7 +1255,9 @@
         "往返路程为距离的两倍"
       ],
       "equations": [
-        "s = v_sound * t / 2"
+        "s = v_sound * t / 2",
+        "t = 2*s/v_sound",
+        "v_sound = 2*s/t"
       ],
       "variables": {
         "s": "人与障碍物的距离(m)",
@@ -1235,7 +1291,8 @@
       ],
       "equations": [
         "s_image = s_object",
-        "h_image = h_object"
+        "h_image = h_object",
+        "s_object = s_image"
       ],
       "variables": {
         "s_image": "像到镜面的距离(m)",
@@ -1273,7 +1330,8 @@
         "光在光滑表面发生反射"
       ],
       "equations": [
-        "theta_reflect = theta_incident"
+        "theta_reflect = theta_incident",
+        "theta_incident = theta_reflect"
       ],
       "variables": {
         "theta_incident": "入射角(度)",
@@ -1306,7 +1364,8 @@
         "已知质量求重力，或已知重力求质量"
       ],
       "equations": [
-        "G = m * g"
+        "G = m * g",
+        "m = G/g"
       ],
       "variables": {
         "G": "重力(N)",
@@ -1342,7 +1401,8 @@
         "水平方向只受拉力与摩擦力"
       ],
       "equations": [
-        "f = F_pull"
+        "f = F_pull",
+        "F_pull = f"
       ],
       "variables": {
         "f": "滑动摩擦力(N)",
@@ -1377,7 +1437,8 @@
         "物体受两个力作用且保持静止或匀速直线运动"
       ],
       "equations": [
-        "F1 = F2"
+        "F1 = F2",
+        "F2 = F1"
       ],
       "variables": {
         "F1": "其中一个力(N)",
@@ -1413,7 +1474,9 @@
         "已知液体密度与深度"
       ],
       "equations": [
-        "p = rho * g * h"
+        "p = rho * g * h",
+        "h = p/(g*rho)",
+        "rho = p/(g*h)"
       ],
       "variables": {
         "p": "压强(Pa)",
@@ -1453,7 +1516,9 @@
       ],
       "equations": [
         "F_float = rho_liquid * g * V_displaced",
-        "F_net = F_float - G"
+        "F_net = F_float - G",
+        "rho_liquid = F_float/(V_displaced*g)",
+        "V_displaced = F_float/(g*rho_liquid)"
       ],
       "variables": {
         "F_float": "浮力(N)",
@@ -1492,7 +1557,8 @@
       ],
       "equations": [
         "F_float = G",
-        "rho_liquid * g * V_displaced = m * g"
+        "rho_liquid * g * V_displaced = m * g",
+        "G = F_float"
       ],
       "variables": {
         "F_float": "浮力(N)",
@@ -1531,7 +1597,9 @@
         "已知力与速度求功率"
       ],
       "equations": [
-        "P = F * v"
+        "P = F * v",
+        "F = P/v",
+        "v = P/F"
       ],
       "variables": {
         "P": "功率(W)",
@@ -1563,7 +1631,9 @@
         "忽略摩擦的理想斜面"
       ],
       "equations": [
-        "F * L = G * h"
+        "F * L = G * h",
+        "h = F*L/G",
+        "G = F*L/h"
       ],
       "variables": {
         "F": "沿斜面的推力(N)",
@@ -1600,7 +1670,9 @@
       ],
       "equations": [
         "eta = W_useful / Q_released",
-        "Q_released = m_fuel * q"
+        "Q_released = m_fuel * q",
+        "W_useful = Q_released*eta",
+        "Q_released = W_useful/eta"
       ],
       "variables": {
         "eta": "热机效率",
@@ -1639,7 +1711,8 @@
       ],
       "equations": [
         "I_series = I1",
-        "I_parallel = I1 + I2"
+        "I_parallel = I1 + I2",
+        "I1 = I_series"
       ],
       "variables": {
         "I_series": "串联电路电流(A)",
@@ -1678,7 +1751,9 @@
       ],
       "equations": [
         "U_series = U1 + U2",
-        "U_parallel = U1"
+        "U_parallel = U1",
+        "U1 = -U2 + U_series",
+        "U2 = -U1 + U_series"
       ],
       "variables": {
         "U_series": "串联总电压(V)",
@@ -1716,7 +1791,9 @@
         "已知电压与电流"
       ],
       "equations": [
-        "R = U / I"
+        "R = U / I",
+        "I = U/R",
+        "U = I*R"
       ],
       "variables": {
         "R": "待测电阻(Ω)",
@@ -1748,7 +1825,9 @@
         "已知电流、电阻、时间"
       ],
       "equations": [
-        "Q = I^2 * R * t"
+        "Q = I^2 * R * t",
+        "t = Q/(I**2*R)",
+        "R = Q/(I**2*t)"
       ],
       "variables": {
         "Q": "产生的热量(J)",
@@ -1788,7 +1867,9 @@
         "已知电压、电流、通电时间求消耗的电能"
       ],
       "equations": [
-        "W = U * I * t"
+        "W = U * I * t",
+        "t = W/(I*U)",
+        "I = W/(U*t)"
       ],
       "variables": {
         "W": "电功(J)",
@@ -1822,7 +1903,9 @@
       ],
       "equations": [
         "P_rated = U_rated * I_rated",
-        "P_actual = U_actual^2 / R"
+        "P_actual = U_actual^2 / R",
+        "U_rated = P_rated/I_rated",
+        "I_rated = P_rated/U_rated"
       ],
       "variables": {
         "P_rated": "额定功率(W)",
@@ -1863,7 +1946,9 @@
         "已知频率求波长，或反之"
       ],
       "equations": [
-        "c = lambda_ * f"
+        "c = lambda_ * f",
+        "lambda_ = c/f",
+        "f = c/lambda_"
       ],
       "variables": {
         "c": "电磁波速(3e8 m/s)",
@@ -1934,7 +2019,8 @@
       ],
       "equations": [
         "F_x = F * cos(theta)",
-        "F_y = F * sin(theta)"
+        "F_y = F * sin(theta)",
+        "F = F_x/cos(theta)"
       ],
       "variables": {
         "F": "被分解的力(N)",
@@ -1970,7 +2056,9 @@
         "求支持力或视重"
       ],
       "equations": [
-        "N = m * (g + a)"
+        "N = m * (g + a)",
+        "m = N/(a + g)",
+        "a = N/m - g"
       ],
       "variables": {
         "N": "支持力或视重(N)",
@@ -2005,7 +2093,9 @@
       ],
       "equations": [
         "x = v0 * cos(theta) * t",
-        "y = v0 * sin(theta) * t - 0.5 * g * t^2"
+        "y = v0 * sin(theta) * t - 0.5 * g * t^2",
+        "t = x/(v0*cos(theta))",
+        "v0 = x/(t*cos(theta))"
       ],
       "variables": {
         "x": "水平位移(m)",
@@ -2046,7 +2136,9 @@
       ],
       "equations": [
         "F = m * v^2 / r",
-        "F = m * omega^2 * r"
+        "F = m * omega^2 * r",
+        "m = F*r/v**2",
+        "r = m*v**2/F"
       ],
       "variables": {
         "F": "向心力(N)",
@@ -2084,7 +2176,9 @@
       ],
       "equations": [
         "m * g = m * v_top^2 / R",
-        "F_bottom - m * g = m * v_bottom^2 / R"
+        "F_bottom - m * g = m * v_bottom^2 / R",
+        "R = v_top**2/g",
+        "m = 0"
       ],
       "variables": {
         "m": "质量(kg)",
@@ -2124,7 +2218,9 @@
         "已知质量与距离"
       ],
       "equations": [
-        "F = G_const * m1 * m2 / r^2"
+        "F = G_const * m1 * m2 / r^2",
+        "m2 = F*r**2/(G_const*m1)",
+        "m1 = F*r**2/(G_const*m2)"
       ],
       "variables": {
         "F": "万有引力(N)",
@@ -2161,7 +2257,9 @@
       ],
       "equations": [
         "G_const * M * m / r^2 = m * v^2 / r",
-        "G_const * M * m / r^2 = m * (2*pi/T)^2 * r"
+        "G_const * M * m / r^2 = m * (2*pi/T)^2 * r",
+        "r = G_const*M/v**2",
+        "m = 0"
       ],
       "variables": {
         "G_const": "引力常量(6.67e-11)",
@@ -2202,7 +2300,9 @@
       ],
       "equations": [
         "E = F / q",
-        "E = k_const * Q / r^2"
+        "E = k_const * Q / r^2",
+        "F = E*q",
+        "q = F/E"
       ],
       "variables": {
         "E": "电场强度(N/C)",
@@ -2239,7 +2339,9 @@
         "已知电容器所带电荷量与两端电压"
       ],
       "equations": [
-        "C = Q / U"
+        "C = Q / U",
+        "Q = C*U",
+        "U = Q/C"
       ],
       "variables": {
         "C": "电容(F)",
@@ -2272,7 +2374,9 @@
       ],
       "equations": [
         "I = epsilon / (R + r)",
-        "U = epsilon - I * r"
+        "U = epsilon - I * r",
+        "R = -r + epsilon/I",
+        "r = -R + epsilon/I"
       ],
       "variables": {
         "I": "电流(A)",
@@ -2310,7 +2414,9 @@
         "已知磁感应强度、电流、长度"
       ],
       "equations": [
-        "F = B * I * L"
+        "F = B * I * L",
+        "I = F/(B*L)",
+        "B = F/(I*L)"
       ],
       "variables": {
         "F": "安培力(N)",
@@ -2346,7 +2452,9 @@
         "求动量变化或冲量"
       ],
       "equations": [
-        "F * t = m * v2 - m * v1"
+        "F * t = m * v2 - m * v1",
+        "v2 = F*t/m + v1",
+        "v1 = -F*t/m + v2"
       ],
       "variables": {
         "F": "合外力(N)",
@@ -2384,7 +2492,9 @@
       ],
       "equations": [
         "m1 * v1 + m2 * v2 = m1 * v1_prime + m2 * v2_prime",
-        "0.5 * m1 * v1^2 + 0.5 * m2 * v2^2 = 0.5 * m1 * v1_prime^2 + 0.5 * m2 * v2_prime^2"
+        "0.5 * m1 * v1^2 + 0.5 * m2 * v2^2 = 0.5 * m1 * v1_prime^2 + 0.5 * m2 * v2_prime^2",
+        "m2 = m1*(-v1 + v1_prime)/(v2 - v2_prime)",
+        "m1 = m2*(-v2 + v2_prime)/(v1 - v1_prime)"
       ],
       "variables": {
         "m1": "物体1质量(kg)",
@@ -2422,7 +2532,8 @@
         "摆角小于 5 度"
       ],
       "equations": [
-        "T = 2 * pi * sqrt(L / g)"
+        "T = 2 * pi * sqrt(L / g)",
+        "L = T**2*g/(4*pi**2)"
       ],
       "variables": {
         "T": "周期(s)",
@@ -2457,7 +2568,9 @@
         "已知波长与频率"
       ],
       "equations": [
-        "v = lambda_ * f"
+        "v = lambda_ * f",
+        "f = v/lambda_",
+        "lambda_ = v/f"
       ],
       "variables": {
         "v": "波速(m/s)",
@@ -2558,7 +2671,9 @@
       ],
       "equations": [
         "U1 / U2 = n1 / n2",
-        "I1 / I2 = n2 / n1"
+        "I1 / I2 = n2 / n1",
+        "n1 = U1*n2/U2",
+        "n2 = U2*n1/U1"
       ],
       "variables": {
         "U1": "原线圈电压(V)",
@@ -2598,7 +2713,8 @@
       ],
       "equations": [
         "U_eff = U_max / sqrt(2)",
-        "I_eff = I_max / sqrt(2)"
+        "I_eff = I_max / sqrt(2)",
+        "U_max = sqrt(2)*U_eff"
       ],
       "variables": {
         "U_eff": "电压有效值(V)",
@@ -2633,7 +2749,9 @@
         "已知两个状态参量求第三个"
       ],
       "equations": [
-        "p1 * V1 / T1 = p2 * V2 / T2"
+        "p1 * V1 / T1 = p2 * V2 / T2",
+        "p2 = T2*V1*p1/(T1*V2)",
+        "T2 = T1*V2*p2/(V1*p1)"
       ],
       "variables": {
         "p1": "状态1压强(Pa)",
@@ -2673,7 +2791,8 @@
         "已知压强、体积、温度、物质的量"
       ],
       "equations": [
-        "p * V = n * R_const * T"
+        "p * V = n * R_const * T",
+        "T = V*p/(R_const*n)"
       ],
       "variables": {
         "p": "压强(Pa)",
@@ -2709,7 +2828,9 @@
         "已知入射光频率与逸出功"
       ],
       "equations": [
-        "E_k = h_planck * nu - W_work"
+        "E_k = h_planck * nu - W_work",
+        "nu = (E_k + W_work)/h_planck",
+        "W_work = -E_k + h_planck*nu"
       ],
       "variables": {
         "E_k": "最大初动能(J)",
@@ -2745,7 +2866,8 @@
       ],
       "equations": [
         "E_n = E1 / n^2",
-        "h_planck * nu = E_m - E_n"
+        "h_planck * nu = E_m - E_n",
+        "E1 = E_n*n**2"
       ],
       "variables": {
         "E_n": "第 n 能级能量(eV)",
@@ -2783,7 +2905,8 @@
         "已知半衰期与经过时间"
       ],
       "equations": [
-        "N = N0 * (0.5)^(t / T_half)"
+        "N = N0 * (0.5)^(t / T_half)",
+        "t = 1.44269504088896*T_half*log(N0/N)"
       ],
       "variables": {
         "N": "剩余原子核数",
@@ -2816,7 +2939,8 @@
         "求释放的核能"
       ],
       "equations": [
-        "E = delta_m * c_light^2"
+        "E = delta_m * c_light^2",
+        "delta_m = E/c_light**2"
       ],
       "variables": {
         "E": "释放的能量(J)",
@@ -2850,7 +2974,8 @@
         "已知动量求波长"
       ],
       "equations": [
-        "lambda_ = h_planck / p"
+        "lambda_ = h_planck / p",
+        "p = h_planck/lambda_"
       ],
       "variables": {
         "lambda_": "德布罗意波长(m)",
@@ -2884,7 +3009,9 @@
         "已知双缝间距、屏距、波长"
       ],
       "equations": [
-        "delta_x = L * lambda_ / d"
+        "delta_x = L * lambda_ / d",
+        "d = L*lambda_/delta_x",
+        "L = d*delta_x/lambda_"
       ],
       "variables": {
         "delta_x": "相邻亮条纹间距(m)",
@@ -2911,5 +3038,5 @@
       ]
     }
   ],
-  "schema_note": "trigger: 题目命中任一词即加分；exclude: 题目命中任一词则排除该模型（条件不满足）"
+  "schema_note": "trigger: 题目命中任一词即加分；exclude: 题目命中任一词则排除该模型（条件不满足） equations 里除主公式外，还包含由 sympy 自动反解出的变形式（求解目标不同时使用）。"
 }
