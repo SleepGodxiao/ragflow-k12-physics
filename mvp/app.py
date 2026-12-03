@@ -60,6 +60,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+def _mask_secret(value: str) -> str:
+    """页面上只暴露密钥前缀与长度，避免完整密钥进入浏览器。"""
+    if not value:
+        return "未配置"
+    return f"`{value[:6]}…`（{len(value)} 位）"
+
+
 # ---------------- 会话状态 ----------------
 _EMPTY = {
     "authenticated": False,
@@ -210,36 +217,40 @@ with st.sidebar:
             key="view_switch",
         ) or "辅导"
 
-    st.divider()
-    with st.expander("连接配置", icon=":material/settings:"):
-        base_url = st.text_input("RAGFlow 地址", value=solver.RAGFLOW_BASE_URL, key="cfg_base")
-        api_key = st.text_input(
-            "RAGFlow API Key", value=solver.RAGFLOW_API_KEY, type="password",
-            help="以 ragflow- 开头；粘贴后不要带空格或换行", key="cfg_key",
-        )
-        dataset_id = st.text_input("知识库 dataset_id", value=solver.RAGFLOW_DATASET_ID, key="cfg_ds")
-        deepseek_key = st.text_input(
-            "DeepSeek API Key", value=solver.DEEPSEEK_API_KEY, type="password", key="cfg_ds_key"
-        )
+    # 运行时配置：默认全部来自环境变量 / .secrets，页面不暴露密钥
+    base_url = solver.RAGFLOW_BASE_URL
+    api_key = solver.RAGFLOW_API_KEY
+    dataset_id = solver.RAGFLOW_DATASET_ID
+    deepseek_key = solver.DEEPSEEK_API_KEY
+    use_grade_filter = True
+    top_k = 5
 
+    if is_super:
         st.divider()
-        use_grade_filter = st.checkbox(
-            "启用学段元数据硬过滤", value=True,
-            help="关闭后不再下推学段条件，仅用于排查 metadata 配置问题", key="cfg_filter",
-        )
-        top_k = st.slider("检索条数", min_value=1, max_value=10, value=5, key="cfg_topk")
+        with st.expander("连接配置", icon=":material/settings:"):
+            st.caption(f"RAGFlow 地址：`{base_url}`")
+            st.caption(f"dataset_id：`{dataset_id[:8]}…`（{len(dataset_id)} 位）")
+            st.caption(f"RAGFlow Key：{_mask_secret(api_key)}")
+            st.caption(f"DeepSeek Key：{_mask_secret(deepseek_key)}")
+            st.caption("密钥从环境变量或 `.secrets/` 读取；更换请改文件后重启，页面不提供编辑入口。")
 
-        if st.button("测试连接", width="stretch"):
-            try:
-                with st.spinner("正在请求 RAGFlow /api/v1/retrieval ..."):
-                    probe = solver.retrieve(
-                        "速度", st.session_state.grade,
-                        base_url=base_url, api_key=api_key, dataset_id=dataset_id,
-                        top_k=1, use_grade_filter=use_grade_filter,
-                    )
-                st.success(f"连接正常，命中 {len(probe)} 个 chunk")
-            except Exception as exc:  # noqa: BLE001
-                st.error(f"连接失败：{exc}")
+            use_grade_filter = st.checkbox(
+                "启用学段元数据硬过滤", value=True,
+                help="关闭后不再下推学段条件，仅用于排查 metadata 配置问题", key="cfg_filter",
+            )
+            top_k = st.slider("检索条数", min_value=1, max_value=10, value=5, key="cfg_topk")
+
+            if st.button("测试连接", width="stretch"):
+                try:
+                    with st.spinner("正在请求 RAGFlow /api/v1/retrieval ..."):
+                        probe = solver.retrieve(
+                            "速度", st.session_state.grade,
+                            base_url=base_url, api_key=api_key, dataset_id=dataset_id,
+                            top_k=1, use_grade_filter=use_grade_filter,
+                        )
+                    st.success(f"连接正常，命中 {len(probe)} 个 chunk")
+                except Exception as exc:  # noqa: BLE001
+                    st.error(f"连接失败：{exc}")
 
 
 # ================= 视图一：辅导 =================
