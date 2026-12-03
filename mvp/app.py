@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import os
 import sys
+import time
+import uuid
 
 import streamlit as st
 
@@ -79,6 +81,57 @@ _EMPTY = {
 _MAX_HISTORY = 6  # 最多保留最近 6 轮，避免提示词无限膨胀
 for _k, _v in _EMPTY.items():
     st.session_state.setdefault(_k, _v)
+
+
+
+_MAX_CONVERSATIONS = 20  # 会话数量上限，避免 session_state 无限增长
+_TITLE_LEN = 14
+
+
+def _new_cid() -> str:
+    return uuid.uuid4().hex[:8]
+
+
+def _make_conversation(cid: str) -> dict:
+    return {"id": cid, "title": "新对话", "turns": [], "created_at": time.strftime("%H:%M")}
+
+
+def _active_conversation() -> dict:
+    for c in st.session_state.conversations:
+        if c["id"] == st.session_state.active_cid:
+            return c
+    # 兜底：active_cid 失效时回到第一个
+    st.session_state.active_cid = st.session_state.conversations[0]["id"]
+    return st.session_state.conversations[0]
+
+
+def _current_turns() -> list:
+    return _active_conversation()["turns"]
+
+
+def _new_conversation() -> None:
+    convs = st.session_state.conversations
+    if len(convs) >= _MAX_CONVERSATIONS:
+        convs.pop(0)  # 淘汰最旧的
+    cid = _new_cid()
+    convs.append(_make_conversation(cid))
+    st.session_state.active_cid = cid
+
+
+def _switch_conversation(cid: str) -> None:
+    st.session_state.active_cid = cid
+
+
+def _clear_current() -> None:
+    _active_conversation()["turns"] = []
+
+
+# 多会话：conversations 存全部会话，active_cid 指向当前
+# 放在这里是因为它依赖上面定义的 _new_cid / _make_conversation
+if "conversations" not in st.session_state:
+    _cid0 = _new_cid()
+    st.session_state.conversations = [_make_conversation(_cid0)]
+    st.session_state.active_cid = _cid0
 
 
 def _grade_index() -> int:
@@ -199,9 +252,23 @@ with st.sidebar:
             except auth.AuthError as exc:
                 st.error(str(exc))
 
-    if st.button("清空对话", icon=":material/delete_sweep:", width="stretch", key="clear_chat"):
-        st.session_state["turns"] = []
+    if st.button("新对话", icon=":material/add_comment:", width="stretch", key="new_chat"):
+        _new_conversation()
         st.rerun()
+
+    if st.button("清空当前对话", icon=":material/delete_sweep:", width="stretch", key="clear_chat"):
+        _clear_current()
+        st.rerun()
+
+    _convs = st.session_state.conversations
+    if len(_convs) > 1:
+        st.caption("历史会话")
+        for _conv in reversed(_convs[-8:]):
+            _active = _conv["id"] == st.session_state.active_cid
+            _label = ("● " if _active else "　") + _conv["title"]
+            if st.button(_label, key=f"conv_{_conv['id']}", width="stretch"):
+                _switch_conversation(_conv["id"])
+                st.rerun()
 
     if st.button("退出登录", icon=":material/logout:", width="stretch"):
         _do_logout()
@@ -321,7 +388,6 @@ def _render_answer_block(result: dict) -> None:
 
 def render_tutor() -> None:
     """辅导视图：对话在上、输入固定在底部。"""
-    st.session_state.setdefault("turns", [])
 
     st.caption(
         f"当前学段 **{st.session_state.grade}** ｜ 阶梯检索（所选学段及以下）"
@@ -336,14 +402,14 @@ def render_tutor() -> None:
     # border=False：固定高度默认会画边框，聊天区不需要
     with st.container(height=480, autoscroll=True, border=False, key="chat_area"):
         # 历史对话
-        for turn in st.session_state.turns:
+        for turn in _current_turns():
             with st.chat_message("user", avatar="🧑‍🎓"):
                 st.markdown(turn["question"])
             with st.chat_message("assistant", avatar="🧪"):
                 _render_answer_block(turn["result"])
 
         # 空状态引导
-        if not st.session_state.turns and not prompt:
+        if not _current_turns() and not prompt:
             with st.chat_message("assistant", avatar="🧪"):
                 st.markdown("你好，我是 K12 物理辅导助教。把题目贴进来就行。")
                 with st.container(border=True):
@@ -363,7 +429,7 @@ def render_tutor() -> None:
         with st.chat_message("assistant", avatar="🧪"):
             history = [
                 {"question": turn["question"], "answer": turn["result"].get("answer", "")}
-                for turn in st.session_state.turns
+                for turn in _current_turns()
             ]
             try:
                 with st.spinner("检索公式 → 抽取参数 → 精确计算…"):
@@ -404,8 +470,11 @@ def render_tutor() -> None:
     result = {k: v for k, v in prep.items() if k != "early"}
     result["answer"] = answer_text
 
-    st.session_state.turns.append({"question": prompt, "result": result})
-    st.session_state.turns = st.session_state.turns[-_MAX_HISTORY:]
+    _conv = _active_conversation()
+    _conv["turns"].append({"question": prompt, "result": result})
+    # 首次提问时用题目自动生成会话标题
+    if _conv["title"] == "新对话":
+        _conv["title"] = prompt[:_TITLE_LEN] + ("…" if len(prompt) > _TITLE_LEN else "")
 
 
 # ================= 视图二：用户管理 =================
