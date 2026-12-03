@@ -298,3 +298,6 @@ screenshots/
 
 # 冗余对比清单（生成物，可重建）
 kb_textbook/_redundancy_*.csv
+
+# 模型库备份
+kb_models/*.bak

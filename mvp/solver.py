@@ -780,6 +780,61 @@ _EXPLAIN_TONES: dict[str, str] = {
 }
 
 
+_CONCEPT_COMMON = """你是 K12 物理辅导助教。学生这次问的是**概念 / 定性**问题，不需要数值计算。
+
+请**只依据** <retrieved> 里的教材与知识点内容作答。
+
+【输出结构】
+- 第一句直接回答（不要绕弯子，不要复述问题）
+- 然后分点展开关键要素，最多 4 点，每点一句话
+- 最后给一句「常见误区」或「记忆要点」
+
+【硬性要求】
+- 只使用 <retrieved> 中出现的内容，不得引入未出现的事实、人名、数据
+- 若检索内容不足以回答，明确写「这部分检索到的资料不够，以下是能确认的部分」，不要编
+- 不要假装这是计算题，不要输出「① 已知量 ② 代入」这类五步结构
+- 正文禁止出现 doc_id、model_id、formula_ref 等内部字段名
+- 公式用 $...$ 包裹，独立成行用 $$...$$；禁止 \\(...\\) 或 \\[...\\]"""
+
+
+def build_concept_system(grade: str) -> str:
+    """概念讲解的 System Prompt（公共约束 + 分学段语气）。"""
+    tone_key = _GRADE_TONE.get(grade, "senior")
+    tone = _CONCEPT_TONES.get(tone_key, _CONCEPT_TONES["senior"])
+    return f"{_CONCEPT_COMMON}\n\n{tone}"
+
+
+_CONCEPT_TONES: dict[str, str] = {
+    "junior_low": """【讲解对象】初中低年级学生。
+【语气】亲切、口语化，可以说「你」。
+【深度】先给生活化的例子，再给规范表述；避免公式堆砌，能用文字说清就不用公式。""",
+    "junior_high": """【讲解对象】初中高年级学生。
+【语气】平实、清楚，少用比喻。
+【深度】概念要给准确定义，配一个典型现象；涉及规律时点明成立条件。""",
+    "senior": """【讲解对象】高中生。
+【语气】简洁、术语准确。
+【深度】给出定义、条件、判定方法三要素；必要时对比易混概念。""",
+    "senior_exam": """【讲解对象】高三备考学生。
+【语气】直接、考点导向。
+【深度】先说结论，再说命题常设的陷阱与判定要点；能一句话说清就不展开。""",
+}
+
+
+def _concept_messages(grade: str, question: str, chunks: list[dict[str, Any]]) -> list[dict[str, str]]:
+    block = _format_chunks(chunks) if chunks else "（没有检索到可用片段）"
+    return [
+        {"role": "system", "content": build_concept_system(grade)},
+        {
+            "role": "user",
+            "content": (
+                f"<grade>{grade}</grade>\n"
+                f"<retrieved>\n{block}\n</retrieved>\n"
+                f"<question>{question}</question>"
+            ),
+        },
+    ]
+
+
 def build_explain_system(grade: str) -> str:
     """按学段生成讲解层 System Prompt（公共约束 + 分学段人设）。"""
     tone_key = _GRADE_TONE.get(grade, "senior")
@@ -1038,13 +1093,37 @@ def _prepare(
     plan = _load_json(raw_plan)
 
     if plan.get("refuse"):
+        if chunks:
+            # 抽不出可计算量，但检索到了内容 —— 多半是概念 / 定性问题。
+            # 此时不能拒答，改走「概念讲解」：用已通过门控的片段回答。
+            # 例：「洛伦兹力方向怎么判断」曾被误判为「公式库未覆盖」。
+            return {
+                "early": False,
+                "mode": "concept",
+                "question": question,
+                "grade": grade,
+                "plan": plan,
+                "value": None,
+                "unit": "",
+                "chunks": chunks,
+                "trace": {
+                    **base_trace,
+                    "concept": True,
+                    "refuse_reason": str(plan.get("refuse"))[:120],
+                    "tool_result": None,
+                },
+            }
         return {
             "early": True,
-            "answer": str(plan["refuse"]),
+            "answer": (
+                f"在【{grade}】及以下学段里没有检索到与这个问题相关的内容，无法作答。\n\n"
+                "这不代表问题本身超出物理范围，可能是知识库尚未覆盖该表述——"
+                "可以换个说法再问一次，或者确认这些文档已经解析完成。"
+            ),
             "plan": plan,
             "value": None,
             "unit": "",
-            "chunks": chunks,
+            "chunks": [],
             "trace": {**base_trace, "refuse": True},
         }
 
@@ -1121,11 +1200,19 @@ def _template_fallback(plan: dict[str, Any], value: float, unit: str) -> str:
 def explain_stream(prep: dict[str, Any], *, deepseek_key: str | None = None):
     """按准备结果流式生成讲解，逐段 yield 文本增量。
 
+    两种模式：
+      - ``mode == "concept"``：概念/定性问题，用检索片段讲解
+      - 其余：计算题，用 plan + 数值讲解
+
     中途失败时补一段模板文本兜底，保证用户不会看到空白回答。
     """
-    msgs = _explain_messages(
-        prep["grade"], prep["plan"], prep["value"], prep["unit"], prep["question"]
-    )
+    concept_mode = prep.get("mode") == "concept"
+    if concept_mode:
+        msgs = _concept_messages(prep["grade"], prep["question"], prep["chunks"])
+    else:
+        msgs = _explain_messages(
+            prep["grade"], prep["plan"], prep["value"], prep["unit"], prep["question"]
+        )
     emitted = False
     try:
         for delta in _deepseek_stream(msgs, api_key=deepseek_key):
@@ -1135,7 +1222,21 @@ def explain_stream(prep: dict[str, Any], *, deepseek_key: str | None = None):
         print(f"[solver] 流式讲解失败，降级模板：{exc}")
         if emitted:
             yield "\n\n---\n\n（讲解中断，以下为模板兜底）\n\n"
-        yield _template_fallback(prep["plan"], prep["value"], prep["unit"])
+        if concept_mode:
+            yield _concept_fallback(prep["chunks"])
+        else:
+            yield _template_fallback(prep["plan"], prep["value"], prep["unit"])
+
+
+def _concept_fallback(chunks: list[dict[str, Any]]) -> str:
+    """概念讲解失败时的兜底：直接摘录检索片段首句，不编造。"""
+    if not chunks:
+        return "这次没有检索到可用内容。"
+    lines = ["以下是检索到的原文要点（讲解服务暂不可用）："]
+    for i, c in enumerate(chunks[:3], start=1):
+        first = (c.get("content") or "").strip().split("\n")[0][:120]
+        lines.append(f"{i}. {first}")
+    return "\n".join(lines)
 
 
 def solve(
@@ -1152,7 +1253,10 @@ def solve(
         answer = "".join(explain_stream(prep, deepseek_key=kwargs.get("deepseek_key")))
     except SolveError as exc:
         print(f"[solver] 讲解生成失败，使用模板降级：{exc}")
-        answer = _template_fallback(prep["plan"], prep["value"], prep["unit"])
+        if prep.get("mode") == "concept":
+            answer = _concept_fallback(prep["chunks"])
+        else:
+            answer = _template_fallback(prep["plan"], prep["value"], prep["unit"])
     result["answer"] = answer
     return result
 

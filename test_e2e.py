@@ -196,6 +196,47 @@ def test_degraded_without_retrieval() -> None:
     check("答案非空", len(res.get("answer") or "") > 20, (res.get("answer") or "")[:60])
 
 
+def test_concept_question() -> None:
+    print("\n=== 8. 概念题：不得误判为「公式库未覆盖」 ===")
+    try:
+        res = solver.solve("洛伦兹力方向怎么判断", "高二")
+    except Exception as exc:  # noqa: BLE001
+        check("概念题调用成功", False, repr(exc))
+        return
+
+    trace = res["trace"]
+    check("走概念讲解模式", trace.get("concept") is True, str(trace.get("concept")))
+    check("仍有检索片段", len(res["chunks"]) > 0, f"chunks={len(res['chunks'])}")
+    check("没有数值结果", res["value"] is None, str(res["value"]))
+    check("答案不含「公式库未覆盖」", "公式库未覆盖" not in res["answer"],
+          res["answer"][:80])
+    check("答案给出左手定则", "左手" in res["answer"], res["answer"][:80])
+
+    # 同题在低学段应被门控拦住，且明确说明本学段没有
+    res_low = solver.solve("洛伦兹力方向怎么判断", "八年级")
+    grades = grades_of(res_low["chunks"])
+    check("八年级召回不越级", grades <= {"七年级", "八年级"}, f"grades={grades}")
+
+
+def test_concept_follow_up() -> None:
+    print("\n=== 9. 概念追问：带 history 能接上上文 ===")
+    history = [{
+        "question": "洛伦兹力方向怎么判断",
+        "answer": "用左手定则判断。",
+    }]
+    try:
+        res = solver.solve("到底怎么判断", "高二", history=history)
+    except Exception as exc:  # noqa: BLE001
+        check("追问调用成功", False, repr(exc))
+        return
+
+    check("走概念模式", res["trace"].get("concept") is True,
+          str(res["trace"].get("concept")))
+    titles = " ".join(c.get("title") or "" for c in res["chunks"])
+    check("召回内容仍与洛伦兹力相关", "洛伦兹力" in titles, titles[:100])
+    check("答案提到左手定则", "左手" in res["answer"], res["answer"][:80])
+
+
 def main() -> int:
     print("=" * 60)
     print("端到端测试（真实 RAGFlow + DeepSeek）")
@@ -215,6 +256,8 @@ def main() -> int:
     test_streaming_matches_sync()
     test_follow_up()
     test_degraded_without_retrieval()
+    test_concept_question()
+    test_concept_follow_up()
 
     print("\n" + "=" * 60)
     print(f"结果：{passed} 通过 / {failed} 失败 / {skipped} 跳过")

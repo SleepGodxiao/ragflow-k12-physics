@@ -40,12 +40,12 @@
         "leak_b": 0
       }
     },
-    "elapsed_total": 466.2,
+    "elapsed_total": 449.9,
     "mode": {
       "use_llm": true,
       "use_filter": true
     },
-    "wall_clock_s": 466.2
+    "wall_clock_s": 450.0
   },
   "records": [
     {
@@ -63,7 +63,7 @@
         "高中必修第三册_第十一章_电路及其应用_3._实验：导体电阻率的测量.m",
         "八年级上册_第一章_机械运动_第1节_长度和时间的测量.md"
       ],
-      "elapsed": 0.96,
+      "elapsed": 1.03,
       "b_chunks": 1,
       "b_leak": false,
       "b_titles": [
@@ -86,7 +86,7 @@
         "八年级_阿基米德原理定量表达式（F浮 = ρ液gV排）.md",
         "八年级_利用密度公式计算质量.md"
       ],
-      "elapsed": 0.95,
+      "elapsed": 1.13,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -118,7 +118,7 @@
       "solve_answer": 30.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.87,
+      "elapsed": 4.71,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -156,7 +156,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "kg/m^3",
       "refuse": false,
-      "elapsed": 4.82,
+      "elapsed": 4.51,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -193,7 +193,7 @@
         "九年级（全）_第十八章_电功率_第2节_电功率（2）.md",
         "九年级（全）_第十八章_电功率_第4节_焦耳定律（4）.md"
       ],
-      "elapsed": 1.04,
+      "elapsed": 1.22,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -228,7 +228,7 @@
       "solve_answer": 0.8333333333333334,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.94,
+      "elapsed": 6.15,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -267,7 +267,7 @@
       "solve_answer": 3.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.71,
+      "elapsed": 4.95,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -307,7 +307,7 @@
       "solve_answer": 1100.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 5.08,
+      "elapsed": 4.07,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -344,7 +344,7 @@
         "高中必修第二册_第八章_机械能守恒定律_4._机械能守恒定律（3）.md",
         "高中必修第一册_第四章_运动和力的关系_6._超重和失重（6）.md"
       ],
-      "elapsed": 1.02,
+      "elapsed": 1.17,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -378,7 +378,7 @@
       "solve_answer": 0.8,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.91,
+      "elapsed": 6.9,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -418,7 +418,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.52,
+      "elapsed": 4.33,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -458,7 +458,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.47,
+      "elapsed": 4.34,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -498,7 +498,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.44,
+      "elapsed": 4.53,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -538,7 +538,7 @@
       "solve_answer": 3.4641016151,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.35,
+      "elapsed": 5.17,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -578,7 +578,7 @@
       "solve_answer": 2.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 4.24,
+      "elapsed": 4.49,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -618,7 +618,7 @@
       "solve_answer": 0.01,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.57,
+      "elapsed": 4.4,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -655,7 +655,7 @@
         "选择性必修3_第三章_热力学定律_4._热力学第二定律（5）.md",
         "选择性必修3_第二章_气体、固体和液体_3._气体的等压变化和等容变化（"
       ],
-      "elapsed": 1.05,
+      "elapsed": 1.15,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -690,7 +690,7 @@
       "solve_answer": 0.4,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.45,
+      "elapsed": 4.41,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -730,7 +730,7 @@
       "solve_answer": 60.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 4.17,
+      "elapsed": 4.94,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -765,7 +765,7 @@
         "高一_从受力确定运动情况.md",
         "高一_匀变速直线运动的定义与v-t图像特征.md"
       ],
-      "elapsed": 1.11,
+      "elapsed": 1.15,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -800,7 +800,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.85,
+      "elapsed": 5.53,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -840,7 +840,7 @@
       "solve_answer": 1.0,
       "solve_unit": "s",
       "refuse": false,
-      "elapsed": 5.29,
+      "elapsed": 5.34,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -880,7 +880,7 @@
       "solve_answer": 340.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.92,
+      "elapsed": 4.95,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -918,7 +918,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.8,
+      "elapsed": 4.94,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -957,7 +957,7 @@
       "solve_answer": 30.0,
       "solve_unit": "°",
       "refuse": false,
-      "elapsed": 4.72,
+      "elapsed": 4.62,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -996,7 +996,7 @@
       "solve_answer": 50.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.05,
+      "elapsed": 5.0,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1036,7 +1036,7 @@
       "solve_answer": 20.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.91,
+      "elapsed": 4.77,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1114,7 +1114,7 @@
       "solve_answer": 20000.0,
       "solve_unit": "Pa",
       "refuse": false,
-      "elapsed": 5.2,
+      "elapsed": 5.49,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1154,7 +1154,7 @@
       "solve_answer": 10.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.05,
+      "elapsed": 5.83,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1194,7 +1194,7 @@
       "solve_answer": 20.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 6.83,
+      "elapsed": 5.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1234,7 +1234,7 @@
       "solve_answer": 20000.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 5.26,
+      "elapsed": 5.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1272,7 +1272,7 @@
       "solve_answer": 125.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.21,
+      "elapsed": 6.18,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1311,7 +1311,7 @@
       "solve_answer": 2000.0,
       "solve_unit": "Pa",
       "refuse": false,
-      "elapsed": 4.94,
+      "elapsed": 5.26,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1351,7 +1351,7 @@
       "solve_answer": 5.999999999999999,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.49,
+      "elapsed": 5.56,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1391,7 +1391,7 @@
       "solve_answer": 0.3,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.01,
+      "elapsed": 4.76,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1431,7 +1431,7 @@
       "solve_answer": 0.3,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 4.56,
+      "elapsed": 4.39,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1471,7 +1471,7 @@
       "solve_answer": 0.5,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.22,
+      "elapsed": 4.11,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1511,7 +1511,7 @@
       "solve_answer": 4.0,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.99,
+      "elapsed": 4.71,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1550,7 +1550,7 @@
       "solve_answer": 20.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.82,
+      "elapsed": 5.05,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1589,7 +1589,7 @@
       "solve_answer": 2400.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.05,
+      "elapsed": 4.88,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1629,7 +1629,7 @@
       "solve_answer": 792000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 4.69,
+      "elapsed": 6.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1668,7 +1668,7 @@
       "solve_answer": 484.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 5.46,
+      "elapsed": 6.6,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1708,7 +1708,7 @@
       "solve_answer": 25.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 5.59,
+      "elapsed": 6.04,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1748,7 +1748,7 @@
       "solve_answer": 3.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.79,
+      "elapsed": 4.69,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1788,7 +1788,7 @@
       "solve_answer": 420000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 4.95,
+      "elapsed": 4.51,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1827,7 +1827,7 @@
       "solve_answer": 30.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.47,
+      "elapsed": 4.56,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1866,7 +1866,7 @@
       "solve_answer": 8.0,
       "solve_unit": "Ω",
       "refuse": false,
-      "elapsed": 4.68,
+      "elapsed": 4.72,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1905,7 +1905,7 @@
       "solve_answer": 2.5,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.04,
+      "elapsed": 5.22,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1943,7 +1943,7 @@
       "solve_answer": 5.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.8,
+      "elapsed": 4.7,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -1982,7 +1982,7 @@
       "solve_answer": 8.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.37,
+      "elapsed": 4.06,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2022,7 +2022,7 @@
       "solve_answer": 600.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.76,
+      "elapsed": 4.27,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2062,7 +2062,7 @@
       "solve_answer": 400.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.14,
+      "elapsed": 5.08,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2102,7 +2102,7 @@
       "solve_answer": 32.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.49,
+      "elapsed": 4.91,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2142,7 +2142,7 @@
       "solve_answer": 4.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.2,
+      "elapsed": 4.74,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2182,7 +2182,7 @@
       "solve_answer": 2.23606797749979,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.94,
+      "elapsed": 5.02,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2222,7 +2222,7 @@
       "solve_answer": 1.25,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.64,
+      "elapsed": 5.32,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2261,7 +2261,7 @@
       "solve_answer": 6.67e-07,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.71,
+      "elapsed": 4.8,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2301,7 +2301,7 @@
       "solve_answer": 7907.670326967355,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 5.07,
+      "elapsed": 5.02,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2340,7 +2340,7 @@
       "solve_answer": 3.0,
       "solve_unit": "s",
       "refuse": false,
-      "elapsed": 4.44,
+      "elapsed": 4.49,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2380,7 +2380,7 @@
       "solve_answer": 5.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.97,
+      "elapsed": 4.91,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2420,7 +2420,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s^2",
       "refuse": false,
-      "elapsed": 5.24,
+      "elapsed": 4.39,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2460,7 +2460,7 @@
       "solve_answer": 2.0,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.51,
+      "elapsed": 4.42,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2500,7 +2500,7 @@
       "solve_answer": 6.324555320336759,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.82,
+      "elapsed": 4.95,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2540,7 +2540,7 @@
       "solve_answer": 40.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 4.79,
+      "elapsed": 4.4,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2579,7 +2579,7 @@
       "solve_answer": 200000.0,
       "solve_unit": "N/C",
       "refuse": false,
-      "elapsed": 4.89,
+      "elapsed": 4.83,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2619,7 +2619,7 @@
       "solve_answer": 2e-07,
       "solve_unit": "F",
       "refuse": false,
-      "elapsed": 3.88,
+      "elapsed": 4.06,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2659,7 +2659,7 @@
       "solve_answer": 1.0,
       "solve_unit": "A",
       "refuse": false,
-      "elapsed": 5.34,
+      "elapsed": 4.44,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2699,7 +2699,7 @@
       "solve_answer": 5.0,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.7,
+      "elapsed": 4.89,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2739,7 +2739,7 @@
       "solve_answer": 0.30000000000000004,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.36,
+      "elapsed": 4.06,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2779,7 +2779,7 @@
       "solve_answer": 16.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 5.04,
+      "elapsed": 4.81,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2819,7 +2819,7 @@
       "solve_answer": 4.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 6.22,
+      "elapsed": 5.42,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2859,7 +2859,7 @@
       "solve_answer": 1.9869176531592203,
       "solve_unit": "s",
       "refuse": false,
-      "elapsed": 5.1,
+      "elapsed": 4.35,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2897,7 +2897,7 @@
       "solve_answer": 10.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.06,
+      "elapsed": 3.64,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2935,7 +2935,7 @@
       "solve_answer": 19.47122063449069,
       "solve_unit": "度",
       "refuse": false,
-      "elapsed": 5.69,
+      "elapsed": 5.4,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -2973,7 +2973,7 @@
       "solve_answer": 44.99999999999999,
       "solve_unit": "度",
       "refuse": false,
-      "elapsed": 4.68,
+      "elapsed": 4.27,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3013,7 +3013,7 @@
       "solve_answer": 44.0,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.91,
+      "elapsed": 4.5,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3052,7 +3052,7 @@
       "solve_answer": 219.91020894901627,
       "solve_unit": "V",
       "refuse": false,
-      "elapsed": 4.6,
+      "elapsed": 4.19,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3092,7 +3092,7 @@
       "solve_answer": 3.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.92,
+      "elapsed": 4.46,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3132,7 +3132,7 @@
       "solve_answer": 0.3,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.97,
+      "elapsed": 4.7,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3171,7 +3171,7 @@
       "solve_answer": 12000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 4.85,
+      "elapsed": 4.42,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3211,7 +3211,7 @@
       "solve_answer": 50000.0,
       "solve_unit": "Pa",
       "refuse": false,
-      "elapsed": 5.91,
+      "elapsed": 4.86,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3251,7 +3251,7 @@
       "solve_answer": 0.02493,
       "solve_unit": "m^3",
       "refuse": false,
-      "elapsed": 5.03,
+      "elapsed": 4.48,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3291,7 +3291,7 @@
       "solve_answer": 2.14375,
       "solve_unit": "eV",
       "refuse": false,
-      "elapsed": 5.43,
+      "elapsed": 4.93,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3330,7 +3330,7 @@
       "solve_answer": 1.8888888889,
       "solve_unit": "eV",
       "refuse": false,
-      "elapsed": 5.5,
+      "elapsed": 4.65,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3368,7 +3368,7 @@
       "solve_answer": 0.125,
       "solve_unit": "1",
       "refuse": false,
-      "elapsed": 5.79,
+      "elapsed": 4.21,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3408,7 +3408,7 @@
       "solve_answer": 90000000000000.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.39,
+      "elapsed": 4.09,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3448,7 +3448,7 @@
       "solve_answer": 6.630000000000001e-10,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 4.97,
+      "elapsed": 4.55,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3488,7 +3488,7 @@
       "solve_answer": 0.0024999999999999996,
       "solve_unit": "m",
       "refuse": false,
-      "elapsed": 5.73,
+      "elapsed": 4.55,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3521,7 +3521,7 @@
         "八年级_功的计算公式 W=Fs.md",
         "九年级_固体压强公式 p=F_S 的理解与应用（受力面积辨析）.md"
       ],
-      "elapsed": 0.74,
+      "elapsed": 0.87,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -3546,7 +3546,7 @@
         "高一_牛顿第二定律的数学表达式与单位制约定.md",
         "高中必修第一册_第四章_运动和力的关系_3._牛顿第二定律.md"
       ],
-      "elapsed": 1.1,
+      "elapsed": 1.09,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3574,7 +3574,7 @@
         "选择性必修2_第一章_安培力与洛伦兹力_3._带电粒子在匀强磁场中的运动",
         "选择性必修2_第一章_安培力与洛伦兹力_2._磁场对运动电荷的作用力（4"
       ],
-      "elapsed": 1.07,
+      "elapsed": 1.01,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3602,7 +3602,7 @@
         "高三_动量定理的推导与表述.md",
         "选择性必修1_第一章_动量守恒定律_3._动量守恒定律（2）.md"
       ],
-      "elapsed": 1.14,
+      "elapsed": 1.07,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3630,7 +3630,7 @@
         "高三_光子的能量与动量假说.md",
         "高三_爱因斯坦光电效应方程.md"
       ],
-      "elapsed": 0.9,
+      "elapsed": 1.13,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3658,7 +3658,7 @@
         "高中必修第二册_第七章_万有引力与宇宙航行_2._万有引力定律（4）.m",
         "高一_太阳与行星间引力的推导.md"
       ],
-      "elapsed": 0.98,
+      "elapsed": 0.85,
       "b_chunks": 2,
       "b_leak": false,
       "b_titles": [
@@ -3690,7 +3690,7 @@
       "solve_answer": 2.0,
       "solve_unit": "m/s",
       "refuse": false,
-      "elapsed": 4.37,
+      "elapsed": 3.96,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3729,7 +3729,7 @@
       "solve_answer": 0.39999999999999997,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 4.91,
+      "elapsed": 4.8,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3769,7 +3769,7 @@
       "solve_answer": 0.00019999999999999998,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.26,
+      "elapsed": 4.63,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3807,7 +3807,7 @@
       "solve_answer": 100.0,
       "solve_unit": "N",
       "refuse": false,
-      "elapsed": 6.59,
+      "elapsed": 6.05,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3847,7 +3847,7 @@
       "solve_answer": 25.0,
       "solve_unit": "W",
       "refuse": false,
-      "elapsed": 5.49,
+      "elapsed": 5.77,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3887,7 +3887,7 @@
       "solve_answer": 50.0,
       "solve_unit": "℃",
       "refuse": false,
-      "elapsed": 6.18,
+      "elapsed": 5.17,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
@@ -3925,7 +3925,7 @@
       "solve_answer": 100.0,
       "solve_unit": "J",
       "refuse": false,
-      "elapsed": 5.13,
+      "elapsed": 4.87,
       "b_chunks": 5,
       "b_leak": false,
       "b_titles": [
