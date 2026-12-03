@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from collections import Counter, defaultdict
@@ -93,13 +94,25 @@ def is_leak(chunks: list[dict], target_grade: str, topn: int = 3) -> bool:
     return False
 
 
+def _norm_text(s: str) -> str:
+    """去掉虚词、分隔符与标点，用于标题与关键词的宽松匹配。
+
+    例：「液体的压强」与「液体压强」视为同一表述；教材章节名与模型概念名
+    常因一个「的」字对不上，这是写法差异而非语义差异。
+    """
+    for ch in "的与和及之其":
+        s = s.replace(ch, "")
+    return re.sub(r"[\s_\-—·、，,。.（）()【】\[\]：:．]", "", s)
+
+
 def hit_expected_models(chunks: list[dict], expected_ids: list[str], models: dict, topn: int = 5) -> bool:
-    kws = [model_keyword(models[m]) for m in expected_ids if m in models]
+    kws = [_norm_text(model_keyword(models[m])) for m in expected_ids if m in models]
+    kws = [k for k in kws if k]
     if not kws:
         return False
     for c in chunks[:topn]:
-        title = c.get("title") or ""
-        if any(k and k in title for k in kws):
+        title = _norm_text(c.get("title") or "")
+        if any(k in title for k in kws):
             return True
     return False
 

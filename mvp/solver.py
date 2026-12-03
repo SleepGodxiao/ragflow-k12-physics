@@ -206,6 +206,18 @@ def _format_candidate_models(models: list[dict[str, Any]]) -> str:
     )
 
 
+def _base_section(title: str) -> str:
+    """把切片标题归并到「章节」粒度，供检索去重使用。
+
+    例：``八年级下册_第九章_压强_第2节_液体的压强（3）.md``
+      → ``八年级下册_第九章_压强_第2节_液体的压强``
+    知识点文档没有序号后缀，原样返回（仅去掉 .md）。
+    """
+    s = re.sub(r"（\d+）\.md$", "", title)
+    s = re.sub(r"\.md$", "", s)
+    return s.strip()
+
+
 def retrieve(
     question: str,
     grade: str,
@@ -231,7 +243,8 @@ def retrieve(
         "dataset_ids": [ds_id],
         "question": question,
         "page": 1,
-        "page_size": int(top_k),
+        # 多取一些：同一文档常命中多个切片，去重后才够 top_k 个不同来源
+        "page_size": max(int(top_k) * 3, 15),
         "similarity_threshold": 0.05,
         "vector_similarity_weight": 0.3,
     }
@@ -293,8 +306,24 @@ def retrieve(
                 "similarity": item.get("similarity", item.get("vector_similarity", 0.0)),
             }
         )
-    print(f"[solver] 命中 {len(chunks)} 个 chunk")
-    return chunks
+    # 同一章节的多个切片只保留首条（接口已按相似度降序）。
+    # 教材切片名为「…第2节 压强（3）.md」，同节多块文件名不同，
+    # 因此按「去序号后的章节名」归并，而不是按原始文件名。
+    seen_sections: set[str] = set()
+    deduped: list[dict[str, Any]] = []
+    for c in chunks:
+        title = c["title"]
+        key = _base_section(title) if title else ""
+        if key and key in seen_sections:
+            continue
+        if key:
+            seen_sections.add(key)
+        deduped.append(c)
+        if len(deduped) >= top_k:
+            break
+
+    print(f"[solver] 命中 {len(chunks)} 个 chunk，按章节去重后返回 {len(deduped)} 个")
+    return deduped
 
 # ==================== 2. AST 白名单求值（不执行任何 eval） ====================
 _BIN_OPS: dict[type, Any] = {
