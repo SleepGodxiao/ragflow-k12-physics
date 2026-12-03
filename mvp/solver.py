@@ -758,6 +758,59 @@ def build_explain_system(grade: str) -> str:
     return f"{_EXPLAIN_COMMON}\n\n{tone}"
 
 
+def _deepseek_stream(
+    messages: list[dict[str, str]],
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    temperature: float = 0.0,
+):
+    """流式调用 DeepSeek，逐段 yield 文本增量（用于边生成边展示）。"""
+    key = _clean_key(api_key if api_key is not None else DEEPSEEK_API_KEY)
+    if not key:
+        raise SolveError("DeepSeek API Key 为空。请设置环境变量 DEEPSEEK_API_KEY。")
+
+    base = (base_url or DEEPSEEK_BASE_URL).strip().rstrip("/")
+    url = f"{base}/chat/completions"
+    payload: dict[str, Any] = {
+        "model": model or DEEPSEEK_MODEL,
+        "messages": messages,
+        "temperature": temperature,
+        "stream": True,
+    }
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "Accept": "text/event-stream",
+    }
+    print(f"[solver] POST {url} | model={payload['model']} | stream=True")
+
+    try:
+        with requests.post(url, json=payload, headers=headers, timeout=TIMEOUT, stream=True) as resp:
+            _raise_for_status(resp, "DeepSeek")
+            for raw in resp.iter_lines():
+                if not raw:
+                    continue
+                if not raw.startswith(b"data:"):
+                    continue
+                data = raw[5:].strip()
+                if data == b"[DONE]":
+                    break
+                try:
+                    obj = json.loads(data)
+                except ValueError:
+                    continue
+                choices = obj.get("choices") or []
+                if not choices:
+                    continue
+                delta = (choices[0].get("delta") or {}).get("content")
+                if delta:
+                    yield delta
+    except requests.RequestException as exc:
+        raise SolveError(f"无法连接 DeepSeek：{url}（{exc!r}）")
+
+
 def _deepseek(
     messages: list[dict[str, str]],
     *,
@@ -841,7 +894,7 @@ def _format_chunks(chunks: list[dict[str, Any]]) -> str:
         )
     return "\n\n".join(blocks)
 
-def solve(
+def _prepare(
     question: str,
     grade: str,
     *,
@@ -854,7 +907,10 @@ def solve(
     use_grade_filter: bool = True,
     history: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """检索 → 抽参数 → 本地计算 → 生成解析。失败直接抛 SolveError。
+    """检索 → 模型匹配 → 抽参数 → 本地计算。讲解不在此处生成。
+
+    返回的 dict 若 ``early=True``，表示无需讲解（拒答或无可用内容），
+    其中 ``answer`` 即最终要展示的文本。
 
     ``history`` 为最近几轮问答（``[{"question": ..., "answer": ...}]``），
     用于支持「那 5 秒呢」这类追问；只影响抽取层对指代的理解，不影响门控。
@@ -899,6 +955,7 @@ def solve(
     }
     if not chunks and not matched_models:
         return {
+            "early": True,
             "answer": (
                 f"在【{grade}】及以下学段中都没有检索到可用公式，已按约束拒答。\n\n"
                 "如果确信知识库里有内容，请检查：① 文档 metadata 的 grade 取值是否与下拉框完全一致；"
@@ -935,6 +992,7 @@ def solve(
 
     if plan.get("refuse"):
         return {
+            "early": True,
             "answer": str(plan["refuse"]),
             "plan": plan,
             "value": None,
@@ -956,58 +1014,116 @@ def solve(
         solve_mode = "single"
     unit = str(plan.get("target_unit", "") or "")
 
+    trace = {
+        **base_trace,
+        "formula_ref": plan.get("formula_ref"),
+        "formula": plan.get("formula"),
+        "solve_mode": solve_mode,
+        "expression": plan.get("expression"),
+        "equations": plan.get("equations"),
+        "unknowns": plan.get("unknowns"),
+        "target": plan.get("target"),
+        "variables": plan.get("variables"),
+        "tool_result": format_value(value),
+        "tool_result_raw": value,
+        "target_unit": unit,
+    }
+    return {
+        "early": False,
+        "question": question,
+        "grade": grade,
+        "plan": plan,
+        "value": value,
+        "unit": unit,
+        "chunks": chunks,
+        "trace": trace,
+    }
+
+
+def _explain_messages(
+    grade: str, plan: dict[str, Any], value: float, unit: str, question: str
+) -> list[dict[str, str]]:
     explain_user = (
         f"<grade>{grade}</grade>\n"
         f"<plan>{json.dumps(plan, ensure_ascii=False)}</plan>\n"
         f"<tool_result>{format_value(value)} {unit}</tool_result>\n"
         f"<question>{question}</question>"
     )
-    try:
-        answer = _deepseek(
-            [
-                {"role": "system", "content": build_explain_system(grade)},
-                {"role": "user", "content": explain_user},
-            ],
-            api_key=deepseek_key,
-            json_mode=False,
-        )
-    except SolveError as exc:
-        # 讲解层失败也不能让用户看到空结果：降级成模板，数值仍来自本地计算
-        print(f"[solver] 讲解生成失败，使用模板降级：{exc}")
-        known = "、".join(
-            f"{k.get('symbol')}={k.get('value')}{k.get('unit', '')}"
-            for k in (plan.get("known") or [])
-            if isinstance(k, dict)
-        )
-        answer = (
-            f"**① 已知量**：{known or '见检索片段'}\n\n"
-            f"**② 公式**（{plan.get('formula_ref', '')}）：{plan.get('formula', '')}\n\n"
-            f"**③ 代入**：`{plan.get('expression', '')}`\n\n"
-            f"**④ 计算结果**：{value}\n\n"
-            f"**⑤ 结论**：{value} {unit}"
-        )
+    return [
+        {"role": "system", "content": build_explain_system(grade)},
+        {"role": "user", "content": explain_user},
+    ]
 
-    return {
-        "answer": answer,
-        "plan": plan,
-        "value": value,
-        "unit": unit,
-        "chunks": chunks,
-        "trace": {
-            **base_trace,
-            "formula_ref": plan.get("formula_ref"),
-            "formula": plan.get("formula"),
-            "solve_mode": solve_mode,
-            "expression": plan.get("expression"),
-            "equations": plan.get("equations"),
-            "unknowns": plan.get("unknowns"),
-            "target": plan.get("target"),
-            "variables": plan.get("variables"),
-            "tool_result": format_value(value),
-            "tool_result_raw": value,
-            "target_unit": unit,
-        },
-    }
+
+def _template_fallback(plan: dict[str, Any], value: float, unit: str) -> str:
+    """讲解层失败时的模板降级：数值仍来自本地计算，不虚构。"""
+    known = "、".join(
+        f"{k.get('symbol')}={k.get('value')}{k.get('unit', '')}"
+        for k in (plan.get("known") or [])
+        if isinstance(k, dict)
+    )
+    return (
+        f"**① 已知量**：{known or '见检索片段'}\n\n"
+        f"**② 公式**（{plan.get('formula_ref', '')}）：{plan.get('formula', '')}\n\n"
+        f"**③ 代入**：`{plan.get('expression', '')}`\n\n"
+        f"**④ 计算结果**：{value}\n\n"
+        f"**⑤ 结论**：{value} {unit}"
+    )
+
+
+def explain_stream(prep: dict[str, Any], *, deepseek_key: str | None = None):
+    """按准备结果流式生成讲解，逐段 yield 文本增量。
+
+    中途失败时补一段模板文本兜底，保证用户不会看到空白回答。
+    """
+    msgs = _explain_messages(
+        prep["grade"], prep["plan"], prep["value"], prep["unit"], prep["question"]
+    )
+    emitted = False
+    try:
+        for delta in _deepseek_stream(msgs, api_key=deepseek_key):
+            emitted = True
+            yield delta
+    except SolveError as exc:
+        print(f"[solver] 流式讲解失败，降级模板：{exc}")
+        if emitted:
+            yield "\n\n---\n\n（讲解中断，以下为模板兜底）\n\n"
+        yield _template_fallback(prep["plan"], prep["value"], prep["unit"])
+
+
+def solve(
+    question: str,
+    grade: str,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """完整解题（非流式）：检索 → 抽取 → 计算 → 讲解。失败抛 SolveError。"""
+    prep = _prepare(question, grade, **kwargs)
+    result = {k: v for k, v in prep.items() if k != "early"}
+    if prep.get("early"):
+        return result
+    try:
+        answer = "".join(explain_stream(prep, deepseek_key=kwargs.get("deepseek_key")))
+    except SolveError as exc:
+        print(f"[solver] 讲解生成失败，使用模板降级：{exc}")
+        answer = _template_fallback(prep["plan"], prep["value"], prep["unit"])
+    result["answer"] = answer
+    return result
+
+
+def solve_stream(
+    question: str,
+    grade: str,
+    **kwargs: Any,
+) -> tuple[dict[str, Any], Any]:
+    """流式解题：返回 ``(prep, text_iterator)``。
+
+    先同步完成检索 / 抽取 / 计算（拿到数值与溯源），再流式产出讲解文本。
+    若 ``prep['early']`` 为真，迭代器只产出一段固定的拒答文本。
+    """
+    prep = _prepare(question, grade, **kwargs)
+    if prep.get("early"):
+        return prep, iter([prep["answer"]])
+    return prep, explain_stream(prep, deepseek_key=kwargs.get("deepseek_key"))
 
 if __name__ == "__main__":
     import sys

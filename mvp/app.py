@@ -283,11 +283,8 @@ def _render_trace(trace: dict) -> None:
         st.json(trace)
 
 
-def _render_answer_block(result: dict) -> None:
-    """渲染一轮回答（解析 + 溯源），历史回放与实时回答共用。"""
-    display = solver.strip_internal_refs(solver.normalize_latex(result["answer"]))
-    st.markdown(display)
-
+def _render_result_extras(result: dict) -> None:
+    """渲染数值结果、检索片段与调用溯源（不含讲解正文）。"""
     trace = result.get("trace") or {}
     if trace.get("tool_result") is not None:
         st.metric(
@@ -313,6 +310,13 @@ def _render_answer_block(result: dict) -> None:
 
     with st.expander("调用溯源"):
         _render_trace(trace)
+
+
+def _render_answer_block(result: dict) -> None:
+    """渲染一轮回答（解析 + 溯源），历史回放用。"""
+    display = solver.strip_internal_refs(solver.normalize_latex(result["answer"]))
+    st.markdown(display)
+    _render_result_extras(result)
 
 
 def render_tutor() -> None:
@@ -357,8 +361,8 @@ def render_tutor() -> None:
             for turn in st.session_state.turns
         ]
         try:
-            with st.spinner("检索公式 → 抽取参数 → 精确计算 → 生成解析…"):
-                result = solver.solve(
+            with st.spinner("检索公式 → 抽取参数 → 精确计算…"):
+                prep, stream = solver.solve_stream(
                     prompt,
                     st.session_state.grade,
                     base_url=base_url,
@@ -378,7 +382,16 @@ def render_tutor() -> None:
             st.exception(exc)
             return
 
-        _render_answer_block(result)
+        if prep.get("early"):
+            answer_text = prep["answer"]
+            st.markdown(solver.strip_internal_refs(solver.normalize_latex(answer_text)))
+        else:
+            answer_text = st.write_stream(stream)
+
+        _render_result_extras(prep)
+
+    result = {k: v for k, v in prep.items() if k != "early"}
+    result["answer"] = answer_text
 
     st.session_state.turns.append({"question": prompt, "result": result})
     st.session_state.turns = st.session_state.turns[-_MAX_HISTORY:]
