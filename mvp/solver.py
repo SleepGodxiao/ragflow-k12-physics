@@ -958,15 +958,23 @@ def _prepare(
         if prev_q and len(question) <= 30:
             retrieval_query = f"{prev_q} {question}"
 
-    chunks = retrieve(
-        retrieval_query,
-        grade,
-        base_url=base_url,
-        api_key=api_key,
-        dataset_id=dataset_id,
-        top_k=top_k,
-        use_grade_filter=use_grade_filter,
-    )
+    # 检索失败不直接中断：模型库不依赖 RAGFlow，仍可继续解题。
+    # 代价是少了「教材原文佐证」，因此要在 trace 和回答里明确告知用户。
+    retrieval_error = ""
+    try:
+        chunks = retrieve(
+            retrieval_query,
+            grade,
+            base_url=base_url,
+            api_key=api_key,
+            dataset_id=dataset_id,
+            top_k=top_k,
+            use_grade_filter=use_grade_filter,
+        )
+    except SolveError as exc:
+        retrieval_error = str(exc)
+        print(f"[solver] 检索失败，降级为纯模型库模式：{exc}")
+        chunks = []
 
     # 模型库匹配：在检索片段之外，再提供一份「可计算的方程候选池」。
     # 即使检索片段为空，只要匹配到模型仍可继续解题（这正是模型库的价值）。
@@ -981,15 +989,25 @@ def _prepare(
         "allowed_grades": get_allowed_grades(grade) if use_grade_filter else [],
         "chunks": len(chunks),
         "matched_models": [m.get("model_id") for m in matched_models],
+        "degraded": bool(retrieval_error),
+        "retrieval_error": retrieval_error[:200],
     }
     if not chunks and not matched_models:
-        return {
-            "early": True,
-            "answer": (
+        if retrieval_error:
+            answer = (
+                f"检索服务暂不可用，这次也没能在模型库里匹配到这道题。\n\n"
+                f"技术原因：{retrieval_error[:120]}\n\n"
+                "请等检索恢复后重试；如果只是临时网络问题，换一种问法也可能命中模型库。"
+            )
+        else:
+            answer = (
                 f"在【{grade}】及以下学段中都没有检索到可用公式，已按约束拒答。\n\n"
                 "如果确信知识库里有内容，请检查：① 文档 metadata 的 grade 取值是否与下拉框完全一致；"
                 "② 文档是否已完成解析并设为可用。"
-            ),
+            )
+        return {
+            "early": True,
+            "answer": answer,
             "plan": None,
             "value": None,
             "unit": "",

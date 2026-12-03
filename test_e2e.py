@@ -174,6 +174,28 @@ def test_follow_up() -> None:
           f"value={res['value']}")
 
 
+def test_degraded_without_retrieval() -> None:
+    print("\n=== 7. 降级：RAGFlow 不可用时仅用模型库 ===")
+    q = "一个物体以 10 m/s 的速度匀速运动 3 秒，求它通过的路程。"
+    try:
+        res = solver.solve(
+            q,
+            "八年级",
+            base_url="http://localhost:9",  # 故意指向不可达端口
+        )
+    except Exception as exc:  # noqa: BLE001
+        check("降级后仍能返回结果", False, repr(exc))
+        return
+
+    check("trace 标记 degraded", res["trace"].get("degraded") is True,
+          str(res["trace"].get("degraded")))
+    check("记录了检索错误", bool(res["trace"].get("retrieval_error")),
+          str(res["trace"].get("retrieval_error"))[:60])
+    check("检索片段为空", len(res["chunks"]) == 0, f"chunks={len(res['chunks'])}")
+    check("仍能算出 30.0", abs(float(res["value"]) - 30.0) < 1e-6, str(res["value"]))
+    check("答案非空", len(res.get("answer") or "") > 20, (res.get("answer") or "")[:60])
+
+
 def main() -> int:
     print("=" * 60)
     print("端到端测试（真实 RAGFlow + DeepSeek）")
@@ -192,6 +214,7 @@ def main() -> int:
     test_refuse_out_of_scope()
     test_streaming_matches_sync()
     test_follow_up()
+    test_degraded_without_retrieval()
 
     print("\n" + "=" * 60)
     print(f"结果：{passed} 通过 / {failed} 失败 / {skipped} 跳过")

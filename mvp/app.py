@@ -382,6 +382,12 @@ def render_tutor() -> None:
             st.exception(exc)
             return
 
+        if (prep.get("trace") or {}).get("degraded"):
+            st.warning(
+                "检索服务暂不可用，本次仅用模型库作答（缺少教材原文佐证）。",
+                icon=":material/cloud_off:",
+            )
+
         if prep.get("early"):
             answer_text = prep["answer"]
             st.markdown(solver.strip_internal_refs(solver.normalize_latex(answer_text)))
