@@ -1127,17 +1127,41 @@ def _prepare(
             "trace": {**base_trace, "refuse": True},
         }
 
-    if plan.get("equations"):
-        value = solve_equations(
-            plan.get("equations") or [],
-            plan.get("variables") or {},
-            plan.get("unknowns") or [],
-            plan.get("target") or "",
-        )
-        solve_mode = "system"
-    else:
-        value = compute(plan.get("expression", ""), plan.get("variables") or {})
-        solve_mode = "single"
+    # 计算失败时不要直接抛：若检索到了内容，多半是「概念题被 LLM 误当成计算题」
+    # （例如问「压力与重力有什么关系」，LLM 硬给了 p=G/S 却没给数值）。
+    # 这种情况降级为概念讲解，比直接报错更有用。
+    try:
+        if plan.get("equations"):
+            value = solve_equations(
+                plan.get("equations") or [],
+                plan.get("variables") or {},
+                plan.get("unknowns") or [],
+                plan.get("target") or "",
+            )
+            solve_mode = "system"
+        else:
+            value = compute(plan.get("expression", ""), plan.get("variables") or {})
+            solve_mode = "single"
+    except SolveError as calc_err:
+        if chunks:
+            print(f"[solver] 计算失败但检索到内容，降级为概念讲解：{calc_err}")
+            return {
+                "early": False,
+                "mode": "concept",
+                "question": question,
+                "grade": grade,
+                "plan": plan,
+                "value": None,
+                "unit": "",
+                "chunks": chunks,
+                "trace": {
+                    **base_trace,
+                    "concept": True,
+                    "calc_failed": str(calc_err)[:120],
+                    "tool_result": None,
+                },
+            }
+        raise
     unit = str(plan.get("target_unit", "") or "")
 
     trace = {

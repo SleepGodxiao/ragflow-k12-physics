@@ -237,6 +237,21 @@ def test_concept_follow_up() -> None:
     check("答案提到左手定则", "左手" in res["answer"], res["answer"][:80])
 
 
+def test_calc_fail_fallback() -> None:
+    print("\n=== 10. 计算失败降级：概念题被误判为计算题 ===")
+    try:
+        res = solver.solve("静止在水平桌面上的书对桌面的压力与书所受的重力有什么关系？", "八年级")
+    except Exception as exc:  # noqa: BLE001
+        check("不再抛异常", False, repr(exc))
+        return
+
+    trace = res["trace"]
+    check("走概念讲解模式", trace.get("concept") is True, str(trace.get("concept")))
+    check("记录了 calc_failed", bool(trace.get("calc_failed")), str(trace.get("calc_failed"))[:60])
+    check("答案非空", len(res.get("answer") or "") > 50)
+    check("答案说明了压力与重力的关系", "重力" in (res.get("answer") or ""))
+
+
 def main() -> int:
     print("=" * 60)
     print("端到端测试（真实 RAGFlow + DeepSeek）")
@@ -258,6 +273,7 @@ def main() -> int:
     test_degraded_without_retrieval()
     test_concept_question()
     test_concept_follow_up()
+    test_calc_fail_fallback()
 
     print("\n" + "=" * 60)
     print(f"结果：{passed} 通过 / {failed} 失败 / {skipped} 跳过")
