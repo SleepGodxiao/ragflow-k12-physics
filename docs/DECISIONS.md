@@ -48,6 +48,37 @@
 - **补充**：漏掉的 20 个例题块仍在库里（只是标成 `concept`），检索照样能召回
 - **状态**：🔴 **已关闭**
 
+## 2026-12-04 easy-dataset 部署与评估集生成
+
+- **结论**：easy-dataset 可用，能批量生成概念题与计算题；但它自带的「评估」模块与本项目无关
+- **部署**
+  - 路径 `S:\ai\easy-dataset-main`（Next.js 14 + Prisma + SQLite）
+  - 启动 `npm run dev`（端口 **1717**，会自动 `prisma db push` 建库）
+  - 数据库 `prisma/db.sqlite`；项目文件存 `local-db/<projectId>/files`
+  - 项目 `K12-Physics-Eval`（id `jkso_fOsA56F`）
+- **能力边界**
+  - ✅ 从教材批量生成问题（自动打领域树标签，如「2.2 影响因素」）
+  - ✅ GA pairs（文体-受众对）能生成 5 种风格：探究推理 / 概念辨析 / 操作指南 / 生活溯源 / 深度追问
+  - ❌ 它的「评估」是「LLM 答题 + LLM 判分」，与本项目的「检索 + 门控 + 计算」评估无关
+  - ❌ 没有 `expected_models` / 陷阱标记 / 学段 —— 元数据要自己补
+- **六个坑（前四个是它 v1.7.3 的真实 bug）**
+
+  | # | 现象 | 根因 | 处理 |
+  |---|---|---|---|
+  | 1 | 项目名显示乱码 | 假警报：PowerShell 控制台 UTF-8 显示问题，数据库里正常 | 无需修 |
+  | 2 | 上传文件无反应 | 点「上传并处理文件」后有「领域树处理」确认弹窗，未点确认 | 自动点「确认」 |
+  | 3 | `primaryGaPair is not defined` | `lib/services/questions/index.js` 变量未定义（代码没写完） | 改 `activeGaPair: null` 走标准提示词 |
+  | 4 | `Invalid URL: '/chat/completions'` | `new LLMClient(model)` 传字符串，但构造函数要**配置对象** → endpoint 为空 | 先查 `getModelConfigByProjectId` 再传对象 |
+  | 5 | DeepSeek 调不通 | endpoint 尾斜杠拼出 `//chat/completions` | endpoint 改为 `https://api.deepseek.com/v1`（无尾斜杠） |
+  | 6 | 改提示词不生效 | 自定义提示词存在 **`CustomPrompts` 表**，不是 `Projects.questionPrompt` | INSERT 到 CustomPrompts(promptType='question', promptKey='QUESTION_PROMPT', language='zh-CN') |
+
+- **生成计算题的关键：改 prompt**
+  - 默认 prompt 约束「不得添加外部信息或假设情境」→ 喂例题只会生成「例题中如何计算…」这类元问题
+  - 改造后：允许「基于原文情境构造新题、换一组数值」、禁止「例题中/文中/如图」
+  - 效果：能生成「无人机 v₀=4m/s、h=45m，求落地时间」这类独立可答的计算题
+- **验证**：生成的两道计算题用本项目 solver 求解，答案正确（3.0 s / 750 N）
+- **状态**：✅ 可继续用于扩充评估集
+
 ## 2026-12-03 修复概念题误判（refuse 一票否决）
 
 - **问题**：问「洛伦兹力方向怎么判断」时，模型库匹配成功、检索到 5 条正确片段（第一条就是左手定则），却回答「当前学段公式库未覆盖」
