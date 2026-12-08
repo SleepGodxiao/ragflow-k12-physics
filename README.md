@@ -1,420 +1,183 @@
-<div align="center">
-<a href="https://cloud.ragflow.io/">
-<img src="https://raw.githubusercontent.com/infiniflow/ragflow/main/web/src/assets/logo-with-text.svg" width="520" alt="ragflow logo">
-</a>
-</div>
+# K12 物理自适应辅导系统
 
-<p align="center">
-  <a href="./README.md"><img alt="README in English" src="https://img.shields.io/badge/English-DBEDFA"></a>
-  <a href="./README_zh.md"><img alt="简体中文版自述文件" src="https://img.shields.io/badge/简体中文-DFE0E5"></a>
-  <a href="./README_tzh.md"><img alt="繁體版中文自述文件" src="https://img.shields.io/badge/繁體中文-DFE0E5"></a>
-  <a href="./README_ja.md"><img alt="日本語のREADME" src="https://img.shields.io/badge/日本語-DFE0E5"></a>
-  <a href="./README_ko.md"><img alt="한국어" src="https://img.shields.io/badge/한국어-DFE0E5"></a>
-  <a href="./README_fr.md"><img alt="README en Français" src="https://img.shields.io/badge/Français-DFE0E5"></a>
-  <a href="./README_id.md"><img alt="Bahasa Indonesia" src="https://img.shields.io/badge/Bahasa Indonesia-DFE0E5"></a>
-  <a href="./README_pt_br.md"><img alt="Português(Brasil)" src="https://img.shields.io/badge/Português(Brasil)-DFE0E5"></a>
-  <a href="./README_ar.md"><img alt="README in Arabic" src="https://img.shields.io/badge/Arabic-DFE0E5"></a>
-  <a href="./README_tr.md"><img alt="Türkçe README" src="https://img.shields.io/badge/Türkçe-DFE0E5"></a>
-  <a href="./README_ru.md"><img alt="Русская версия README" src="https://img.shields.io/badge/Русский-DFE0E5"></a>
-</p>
+> 面向初中到高中的物理 RAG 辅导系统。
+> 两个硬约束：**不让八年级学生看到高中内容**，**数值不交给大模型算**。
 
-<p align="center">
-    <a href="https://x.com/intent/follow?screen_name=infiniflowai" target="_blank">
-        <img src="https://img.shields.io/twitter/follow/infiniflow?logo=X&color=%20%23f5f5f5" alt="follow on X(Twitter)">
-    </a>
-    <a href="https://cloud.ragflow.io" target="_blank">
-        <img alt="Static Badge" src="https://img.shields.io/badge/Get-Started-4e6b99">
-    </a>
-    <a href="https://hub.docker.com/r/infiniflow/ragflow" target="_blank">
-        <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/infiniflow/ragflow-stats/main/badges/docker-pulls.json&style=flat-square&logo=docker&logoColor=white" alt="docker pull infiniflow/ragflow:v0.27.2">
-    </a>
-    <a href="https://github.com/infiniflow/ragflow/releases/latest">
-        <img src="https://img.shields.io/github/v/release/infiniflow/ragflow?color=blue&label=Latest%20Release" alt="Latest Release">
-    </a>
-    <a href="https://github.com/infiniflow/ragflow/blob/main/LICENSE">
-        <img height="21" src="https://img.shields.io/badge/License-Apache--2.0-ffffff?labelColor=d4eaf7&color=2e6cc4" alt="license">
-    </a>
-    <a href="https://deepwiki.com/infiniflow/ragflow">
-        <img alt="Ask DeepWiki" src="https://deepwiki.com/badge.svg">
-    </a>
-</p>
+本项目是 [RAGFlow](https://github.com/infiniflow/ragflow) 的垂直二开版本：复用其文档解析、向量化、混合检索与元数据 push-down 能力，在对话主链路上做 **45 行侵入式修改**实现学段门控，其余能力自研（模型库、求解引擎、分学段讲解、评估体系）。
 
-<h4 align="center">
-  <a href="https://cloud.ragflow.io">Cloud</a> |
-  <a href="https://ragflow.io/docs/dev/">Documentation</a> |
-  <a href="https://github.com/infiniflow/ragflow/issues/12241">Roadmap</a> |
-  <a href="https://discord.gg/NjYzJD3GM3">Discord</a>
-</h4>
+---
 
-<div align="center" style="margin-top:20px;margin-bottom:20px;">
-<img alt="RAGFlow in the GitHub Octoverse" src="https://raw.githubusercontent.com/infiniflow/ragflow-docs/refs/heads/image/image/ragflow-octoverse.png" width="1200"/>
-</div>
+## 它解决什么问题
 
-<div align="center">
-<a href="https://trendshift.io/repositories/9064" target="_blank"><img src="https://trendshift.io/api/badge/repositories/9064" alt="infiniflow%2Fragflow | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</div>
+| 问题 | 通用 RAG 的表现 | 本项目的解法 |
+|---|---|---|
+| **跨年级知识泄漏** | 八年级学生问「压强」，可能召回高三的「气体压强」 | 文档级元数据 + **检索前硬过滤**：越级内容进不了候选集，不是靠 rerank 降权 |
+| **大模型算错数** | LLM 可能把 `10 × 3` 算成 `31` | LLM **只输出表达式与参数**，数值由本地 AST 白名单求值 / sympy 解方程组，结果可复现、可审计 |
 
-<details open>
-<summary><b>📕 Table of Contents</b></summary>
+---
 
-- 💡 [What is RAGFlow?](#-what-is-ragflow)
-- 🎮 [Get Started](#-get-started)
-- 🔥 [Latest Updates](#-latest-updates)
-- 🌟 [Key Features](#-key-features)
-- 🔎 [System Architecture](#-system-architecture)
-- 🎬 [Self-Hosting](#-self-hosting)
-- 🔧 [Configurations](#-configurations)
-- 🔧 [Build a Docker Image](#-build-a-docker-image)
-- 🔨 [Launch Service from Source for Development](#-launch-service-from-source-for-development)
-- 📚 [Documentation](#-documentation)
-- 📜 [Roadmap](#-roadmap)
-- 🏄 [Community](#-community)
-- 🙌 [Contributing](#-contributing)
+## 架构
 
-</details>
-
-## 💡 What is RAGFlow?
-
-[RAGFlow](https://ragflow.io/) is a leading open-source Retrieval-Augmented Generation ([RAG](https://ragflow.io/basics/what-is-rag)) engine that fuses cutting-edge RAG with Agent capabilities to create a superior context layer for LLMs. It offers a streamlined RAG workflow adaptable to enterprises of any scale. Powered by a converged [context engine](https://ragflow.io/basics/what-is-agent-context-engine) and pre-built agent templates, RAGFlow enables developers to transform complex data into high-fidelity, production-ready AI systems with exceptional efficiency and precision.
-
-## 🎮 Get Started
-
-Try our cloud service at [https://cloud.ragflow.io](https://cloud.ragflow.io).
-
-<div align="center" style="margin-top:20px;margin-bottom:20px;">
-<img alt="Chunking demonstration" src="https://raw.githubusercontent.com/infiniflow/ragflow-docs/refs/heads/image/image/chunking.gif" width="1200"/>
-<img alt="Agentic workflow demonstration" src="https://raw.githubusercontent.com/infiniflow/ragflow-docs/refs/heads/image/image/agentic-dark.gif" width="1200"/>
-</div>
-
-## 🔥 Latest Updates
-
-- 2026-06-15 Support multiple chat channels such as Feishu, Discord, Telegram, Line, etc.
-- 2026-04-24 Supports DeepSeek v4.
-- 2026-03-24 [RAGFlow Skill on OpenClaw](https://clawhub.ai/yingfeng/ragflow-skill) — Provides an official skill for accessing RAGFlow datasets via OpenClaw.
-- 2025-12-26 Supports 'Memory' for AI agent.
-- 2025-11-19 Supports Gemini 3 Pro.
-- 2025-11-12 Supports data synchronization from Confluence, S3, Notion, Discord, Google Drive.
-- 2025-10-23 Supports MinerU & Docling as document parsing methods.
-- 2025-10-15 Supports orchestrable ingestion pipeline.
-- 2025-08-08 Supports OpenAI's latest GPT-5 series models.
-- 2025-08-01 Supports agentic workflow and MCP.
-- 2025-05-23 Adds a Python/JavaScript code executor component to Agent.
-- 2025-03-19 Supports using a multi-modal model to make sense of images within PDF or DOCX files.
-
-## 🎉 Stay Tuned
-
-⭐️ Star our repository to stay up-to-date with exciting new features and improvements! Get instant notifications for new
-releases! 🌟
-
-<div align="center" style="margin-top:20px;margin-bottom:20px;">
-<img alt="RAGFlow feature updates" src="https://github.com/user-attachments/assets/18c9707e-b8aa-4caf-a154-037089c105ba" width="1200"/>
-</div>
-
-## 🌟 Key Features
-
-### 🍭 **"Quality in, quality out"**
-
-- [Deep document understanding](./deepdoc/README.md)-based knowledge extraction from unstructured data with complicated
-  formats.
-- Finds "needle in a data haystack" of literally unlimited tokens.
-
-### 🍱 **Template-based chunking**
-
-- Intelligent and explainable.
-- Plenty of template options to choose from.
-
-### 🌱 **Grounded citations with reduced hallucinations**
-
-- Visualization of text chunking to allow human intervention.
-- Quick view of the key references and traceable citations to support grounded answers.
-
-### 🍔 **Compatibility with heterogeneous data sources**
-
-- Supports Word, Slides, Excel, TXT, images, scanned copies, structured data, web pages, and more.
-
-### 🛀 **Automated and effortless RAG workflow**
-
-- Streamlined RAG orchestration catered to both personal and large businesses.
-- Configurable LLMs as well as embedding models.
-- Multiple recall paired with fused re-ranking.
-- Intuitive APIs for seamless integration with business.
-
-## 🔎 System Architecture
-
-<div align="center" style="margin-top:20px;margin-bottom:20px;">
-<img alt="RAGFlow system architecture" src="https://github.com/user-attachments/assets/31b0dd6f-ca4f-445a-9457-70cb44a381b2" width="1000"/>
-</div>
-
-## 🎬 Self-Hosting
-
-### 📝 Prerequisites
-
-- CPU >= 4 cores
-- RAM >= 16 GB
-- Disk >= 50 GB
-- Docker >= 24.0.0 & Docker Compose >= v2.26.1
-- Python >= 3.13
-- [gVisor](https://gvisor.dev/docs/user_guide/install/): Required only if you intend to use the code executor (sandbox) feature of RAGFlow.
-
-> [!TIP]
-> If you have not installed Docker on your local machine (Windows, Mac, or Linux), see [Install Docker Engine](https://docs.docker.com/engine/install/).
-
-### 🚀 Start up the server
-
-1. Ensure `vm.max_map_count` >= 262144:
-
-   > To check the value of `vm.max_map_count`:
-   >
-   > ```bash
-   > sysctl vm.max_map_count
-   > ```
-   >
-   > Reset `vm.max_map_count` to a value at least 262144 if it is not.
-   >
-   > ```bash
-   > # In this case, we set it to 262144:
-   > sudo sysctl -w vm.max_map_count=262144
-   > ```
-   >
-   > This change will be reset after a system reboot. To ensure your change remains permanent, add or update the
-   > `vm.max_map_count` value in **/etc/sysctl.conf** accordingly:
-   >
-   > ```bash
-   > vm.max_map_count=262144
-   > ```
-2. Clone the repo:
-
-   ```bash
-   git clone https://github.com/infiniflow/ragflow.git
-   ```
-3. Start up the server using the pre-built Docker images:
-
-> [!CAUTION]
-> All Docker images are built for x86 platforms. We don't currently offer Docker images for ARM64.
-> If you are on an ARM64 platform, follow [this guide](https://ragflow.io/docs/dev/build_docker_image) to build a Docker image compatible with your system.
-
-> The command below downloads the `v0.27.2` edition of the RAGFlow Docker image. See the following table for descriptions of different RAGFlow editions. To download a RAGFlow edition different from `v0.27.2`, update the `RAGFLOW_IMAGE` variable accordingly in **docker/.env** before using `docker compose` to start the server.
-
-```bash
-   cd ragflow/docker
-
-   git checkout v0.27.2
-   # Optional: use a stable tag (see releases: https://github.com/infiniflow/ragflow/releases)
-   # This step ensures the **entrypoint.sh** file in the code matches the Docker image version.
-
-   # Use CPU for DeepDoc tasks:
-   docker compose -f docker-compose.yml up -d
-
-   # To use GPU to accelerate DeepDoc tasks:
-   # sed -i '1i DEVICE=gpu' .env
-   # docker compose -f docker-compose.yml up -d
+```mermaid
+flowchart TD
+    Q[学生提问] --> G{学段选择}
+    G -->|元数据前置硬过滤| R[RAGFlow 混合检索]
+    R --> C[候选片段<br/>只含所选学段及以下]
+    C --> M[模型库匹配<br/>79 模型 / 263 方程]
+    M --> E[LLM 抽取参数<br/>JSON mode]
+    E --> L[本地计算<br/>AST 白名单 / sympy]
+    L --> A[LLM 分学段讲解]
+    C -.->|概念 / 定性题| A
+    A --> O[流式输出]
 ```
 
-> Note: Prior to `v0.22.0`, we provided both images with embedding models and slim images without embedding models. Details as follows:
+---
 
-| RAGFlow image tag | Image size (GB) | Has embedding models? | Stable?        |
-|-------------------|-----------------|-----------------------|----------------|
-| v0.21.1           | &approx;9       | ✔️                    | Stable release |
-| v0.21.1-slim      | &approx;2       | ❌                     | Stable release |
+## 两条作答链路
 
-> Starting with `v0.22.0`, we ship only the slim edition and no longer append the **-slim** suffix to the image tag.
+| 链路 | 触发条件 | 流程 |
+|---|---|---|
+| **计算题** | 能抽取出表达式或方程组 | 检索 → 匹配模型 → LLM 抽参 → **本地计算** → 讲解数值 |
+| **概念 / 定性题** | 抽不出可计算量，但检索有内容 | 检索 → **用检索片段直接讲解** |
 
-4. Check the server status after having the server up and running:
+两条链路都有降级兜底：
+- 检索服务不可用 → 降级为纯模型库作答，并在界面明确告知「缺少教材原文佐证」
+- 计算失败但检索有内容 → 降级为概念讲解，而不是报错
 
-   ```bash
-   docker logs -f docker-ragflow-cpu-1
-   ```
+---
 
-   _The following output confirms a successful launch of the system:_
+## 评估数据（真实检索，非仿真）
 
-   ```bash
+**评估集**：102 题人工设计 + 101 题 LLM 生成交叉验证。
 
-         ____   ___    ______ ______ __
-        / __ \ /   |  / ____// ____// /____  _      __
-       / /_/ // /| | / / __ / /_   / // __ \| | /| / /
-      / _, _// ___ |/ /_/ // __/  / // /_/ /| |/ |/ /
-     /_/ |_|/_/  |_|\____//_/    /_/ \____/ |__/|__/
+### 102 题人工评估集
 
-    * Running on all addresses (0.0.0.0)
-   ```
+| 指标 | 结果 |
+|---|---|
+| 跨年级泄漏率（无门控 / 有门控） | **58.8% → 0.0%** |
+| 纯检索 Recall@5 | **68.9%** |
+| 模型库匹配率 | **100%**（90/90） |
+| 公式获取率（检索 ∪ 模型库） | **100%**（90/90） |
+| 端到端解题正确率 | **100%**（90/90） |
+| 陷阱题通过 | 11/11 |
 
-   > If you skip this confirmation step and directly log in to RAGFlow, your browser may prompt a `network abnormal`
-   > error because, at that moment, your RAGFlow may not be fully initialized.
-   >
-5. In your web browser, enter the IP address of your server and log in to RAGFlow.
+> **口径说明**：泄漏率 0% 是结构性结果——门控把候选集限制在目标学段及以下，跨学段召回在结构上被排除，不是调优出来的。
+> Recall 68.9% 是**纯检索**指标；系统靠模型库作为第二条独立通道，把公式获取率补到 100%。
 
-   > With the default settings, you only need to enter `http://IP_OF_YOUR_MACHINE` (**sans** port number) as the default
-   > HTTP serving port `80` can be omitted when using the default configurations.
-   >
-6. In [service_conf.yaml.template](./docker/service_conf.yaml.template), select the desired LLM factory in `user_default_llm` and update
-   the `API_KEY` field with the corresponding API key.
+### 101 题交叉验证（用「高三」跑，放开全部内容）
 
-   > See [llm_api_key_setup](https://ragflow.io/docs/dev/llm_api_key_setup) for more information.
-   >
+| 指标 | 结果 |
+|---|---|
+| 计算题可解率 | **67/67（100%）** |
+| 概念题回答率 | **34/34（100%）** |
+| 拒答 / 异常 | 0 / 0 |
 
-   _The show is on!_
+> 计算题的参考答案由本系统求解器生成（`answer_source: solver`），因此这组数据只用于验证**可解性**，不计入正确率——避免循环论证。
 
-## 🔧 Configurations
+---
 
-When it comes to system configurations, you will need to manage the following files:
+## 关键技术点
 
-- [.env](./docker/.env): Keeps the fundamental setups for the system, such as `SVR_HTTP_PORT`, `MYSQL_PASSWORD`, and
-  `MINIO_PASSWORD`.
-- [service_conf.yaml.template](./docker/service_conf.yaml.template): Configures the back-end services. The environment variables in this file will be automatically populated when the Docker container starts. Any environment variables set within the Docker container will be available for use, allowing you to customize service behavior based on the deployment environment.
-- [docker-compose.yml](./docker/docker-compose.yml): The system relies on [docker-compose.yml](./docker/docker-compose.yml) to start up.
+**① 门控在检索层，不在生成层**
 
-> The [./docker/README](./docker/README.md) file provides a detailed description of the environment settings and service
-> configurations which can be used as `${ENV_VARS}` in the [service_conf.yaml.template](./docker/service_conf.yaml.template) file.
+在 RAGFlow 的 `async_ask()` 里新增 `_build_subject_grade_gate()`，把 `grade` / `subject` 折成 `manual` 形态的元数据过滤条件，并**串联**一次 `apply_meta_data_filter()`。
 
-To update the default HTTP serving port (80), go to [docker-compose.yml](./docker/docker-compose.yml) and change `80:80`
-to `<YOUR_SERVING_PORT>:80`.
+> 为什么串联而不是合并进原有 filter：当上游的 `meta_data_filter.method` 为 `auto` / `semi_auto` 时，`manual` 列表不会被消费，直接合并会静默失效。
 
-Updates to the above configurations require a reboot of all containers to take effect:
+**② 阶梯检索**
 
-> ```bash
-> docker compose -f docker-compose.yml up -d
-> ```
+`get_allowed_grades("九年级")` → `["七年级", "八年级", "九年级"]`，payload 用 `logic: "or"`，每个允许学段一个条件。
 
-### Switch doc engine from Elasticsearch to Infinity
+**③ 空结果用非法哨兵**
 
-RAGFlow uses Elasticsearch by default for storing full text and vectors. To switch to [Infinity](https://github.com/infiniflow/infinity/), follow these steps:
+元数据过滤命中 0 条时返回 `["-999"]`，保证语义不退化成「无过滤」——**宁可零召回，不可全召回**。
 
-1. Stop all running containers:
+**④ 本地计算的双引擎**
 
-   ```bash
-   docker compose -f docker/docker-compose.yml down -v
-   ```
+- 单表达式：AST 白名单求值（只允许 `Constant` / `Name` / `BinOp(+ - * / **)` / `UnaryOp` / 白名单函数，拒绝 `Attribute` / `Subscript` / `Lambda`，幂指数上限 10，**从不调用 `eval`**）
+- 多步题：sympy 解方程组（自动补全未声明符号，多解时优先取唯一正值）
 
-> [!WARNING]
-> `-v` will delete the docker container volumes, and the existing data will be cleared.
+**⑤ 模型库含「范式」**
 
-2. Set `DOC_ENGINE` in **docker/.env** to `infinity`.
-3. Start the containers:
+79 个物理模型、263 个方程。除主公式外，用 sympy **自动反解**出变形式（如 `p = F/S` → `F = Sp`、`S = F/p`），减少 LLM 抽取时的心算负担。
 
-   ```bash
-   docker compose -f docker/docker-compose.yml up -d
-   ```
+---
 
-> [!WARNING]
-> Switching to Infinity on a Linux/arm64 machine is not yet officially supported.
+## 项目结构
 
-## 🔧 Build a Docker Image
-
-This image is approximately 2 GB in size and relies on external LLM and embedding services.
-
-```bash
-git clone https://github.com/infiniflow/ragflow.git
-cd ragflow/
-docker build --platform linux/amd64 -f Dockerfile -t infiniflow/ragflow:nightly .
+```
+mvp/            核心实现：solver.py（检索/求值/编排）、app.py（Streamlit 前端）、auth.py（权限）
+kb_models/      模型库 models.json、评估集 eval_set.json、评估报告
+tools/          数据管线与验证脚本（教材体检、切片、入库、检索验证）
+docs/           决策日志与设计说明
+api/ rag/ web/  RAGFlow 上游代码（保持原样，仅 dialog_service.py 有 45 行修改）
 ```
 
-Or if you are behind a proxy, you can pass proxy arguments:
+---
+
+## 快速开始
 
 ```bash
-docker build --platform linux/amd64 \
-  --build-arg http_proxy=http://YOUR_PROXY:PORT \
-  --build-arg https_proxy=http://YOUR_PROXY:PORT \
-  -f Dockerfile -t infiniflow/ragflow:nightly .
+# 1) 启动 RAGFlow（仓库自带 compose）
+cd docker && docker compose -f docker-compose.yml up -d
+
+# 2) 准备密钥
+mkdir -p .secrets
+echo "ragflow-xxxx" > .secrets/ragflow.key
+echo "sk-xxxx"      > .secrets/deepseek.key
+
+# 3) 启动前端
+streamlit run mvp/app.py
 ```
 
-## 🔨 Launch Service from Source for Development
+**语料说明**：教材与知识点原文**不随仓库分发**（版权原因）。若需复现知识库，用 `tools/` 下的脚本处理自己的教材 PDF：
 
-> [!IMPORTANT]
-> After cloning the repository for the first time, run `git config --local --unset core.hooksPath`, `uv tool install lefthook` and `lefthook install` once from the repo root to enable local Git hooks.
+```bash
+python tools/survey_textbooks_v5.py        # 解析目录、校准页码偏移
+python tools/build_textbook_chunks.py --all # 切分为知识库文档
+python tools/upload_textbook_kb.py          # 增量入库
+```
 
-1. Install `uv`, or skip this step if it is already installed:
+---
 
-   ```bash
-   pipx install uv
-   ```
-2. Clone the source code and install Python dependencies:
+## 测试
 
-   ```bash
-   git clone https://github.com/infiniflow/ragflow.git
-   cd ragflow/
-   uv sync --python 3.13 # install RAGFlow dependent python modules
-   uv run python3 ragflow_deps/download_deps.py
-   git config --local --unset core.hooksPath
-   uv tool install lefthook
-   lefthook install
-   ```
-3. Launch the dependent services (MinIO, Elasticsearch, Redis, and MySQL) using Docker Compose:
+```bash
+# 单元测试（零外部依赖，秒级）
+python test_gate.py / test_solver.py / test_format.py / test_auth.py / test_app_smoke.py
 
-   ```bash
-   docker compose -f docker/docker-compose-base.yml up -d
-   ```
+# 端到端测试（需 RAGFlow + DeepSeek，约 60 秒）
+python test_e2e.py
 
-   Add the following line to `/etc/hosts` to resolve all hosts specified in **docker/.env** to `127.0.0.1`:
+# 评估
+python eval_real.py    # 102 题人工集
+python eval_easy.py    # 101 题交叉验证集
+```
 
-   ```text
-   127.0.0.1       es01 infinity mysql minio redis sandbox-executor-manager
-   ```
-4. If you cannot access HuggingFace, set the `HF_ENDPOINT` environment variable to use a mirror site:
+当前：**214 个断言**全通过（178 单元 + 36 端到端）。
 
-   ```bash
-   export HF_ENDPOINT=https://hf-mirror.com
-   ```
-5. If your operating system does not have jemalloc, please install it as follows:
+---
 
-   ```bash
-   # Ubuntu
-   sudo apt-get install libjemalloc-dev
-   # CentOS
-   sudo yum install jemalloc
-   # OpenSUSE
-   sudo zypper install jemalloc
-   # macOS
-   brew install jemalloc
-   ```
-6. Launch backend service:
+## 已知边界
 
-   ```bash
-   source .venv/bin/activate
-   export PYTHONPATH=$(pwd)
-   bash docker/launch_backend_service.sh
-   ```
-7. Install frontend dependencies:
+1. **评估样本小**：102 题 / held-out 24 题，只够验证机制，不足以支撑统计显著性。
+2. **Recall 68.9% 是纯检索指标**，不是系统能力上限——公式获取靠模型库补到 100%。
+3. **教材版权**：教材原文不入库，公开仓库仅含代码、模型库与评估数据。
+4. **单机演示定位**：未做并发压测；单题端到端约 4.8 秒（其中 LLM 生成占约 75%）。
 
-   ```bash
-   cd web
-   npm install
-   ```
-8. Launch frontend service:
+---
 
-   ```bash
-   npm run dev
-   ```
+## 文档
 
-   _The following output confirms a successful launch of the system:_
+| 文件 | 内容 |
+|---|---|
+| [README_K12.md](README_K12.md) | 完整技术文档：设计原则、数据流、三级回退、分学段讲解 |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | 决策日志：做过的取舍、放弃的方案、踩过的坑 |
+| [kb_models/eval_report.md](kb_models/eval_report.md) | 102 题评估报告 |
+| [kb_models/easy_eval_report.md](kb_models/easy_eval_report.md) | 101 题交叉验证报告 |
 
-   ![RAGFlow web interface](https://github.com/user-attachments/assets/0daf462c-a24d-4496-a66f-92533534e187)
-9. Stop RAGFlow front-end and back-end service after development is complete:
+---
 
-   ```bash
-   pkill -f "ragflow_server.py|task_executor.py"
-   ```
+## 致谢
 
-## 📚 Documentation
-
-- [Quickstart](https://ragflow.io/docs/dev/)
-- [Configuration](https://ragflow.io/docs/dev/configurations)
-- [Release notes](https://ragflow.io/docs/dev/release_notes)
-- [User guides](https://ragflow.io/docs/category/user-guides)
-- [Developer guides](https://ragflow.io/docs/category/developer-guides)
-- [References](https://ragflow.io/docs/dev/category/references)
-- [FAQs](https://ragflow.io/docs/dev/faq)
-
-## 📜 Roadmap
-
-See the [RAGFlow Roadmap 2026](https://github.com/infiniflow/ragflow/issues/12241)
-
-## 🏄 Community
-
-- [Discord](https://discord.gg/NjYzJD3GM3)
-- [X](https://x.com/infiniflowai)
-- [GitHub Discussions](https://github.com/orgs/infiniflow/discussions)
-
-## 🙌 Contributing
-
-RAGFlow flourishes via open-source collaboration. In this spirit, we embrace diverse contributions from the community.
-If you would like to be a part, review our [Contribution Guidelines](https://ragflow.io/docs/dev/contributing) first.
+底层检索能力来自 [RAGFlow](https://github.com/infiniflow/ragflow)（Apache 2.0）。本仓库保留了上游的 `LICENSE` 与完整代码，仅对 `api/db/services/dialog_service.py` 等 3 个文件做了 45 行修改。

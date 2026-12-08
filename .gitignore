@@ -301,3 +301,5 @@ kb_textbook/_redundancy_*.csv
 
 # 模型库备份
 kb_models/*.bak
+# 语料原文不入库（教材与知识点有版权，且可由 tools/ 重新生成）
+kb_textbook/
