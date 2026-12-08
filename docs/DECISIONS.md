@@ -48,6 +48,26 @@
 - **补充**：漏掉的 20 个例题块仍在库里（只是标成 `concept`），检索照样能召回
 - **状态**：🔴 **已关闭**
 
+## 2026-12-08 开源发布（GitHub + Gitee 双远程）
+
+- **结论**：仓库公开发布，教材与知识点原文不入库
+- **仓库**
+  - GitHub `SleepGodxiao/ragflow-k12-physics`（public，主发布）
+  - Gitee `a-little-feng/ragflow-k12-physics`（国内备份）
+- **公开范围**
+  - ✅ 代码（`mvp/`、`tools/`）、模型库、评估集、评估报告、`docs/`
+  - ❌ `kb_textbook/`（770 个教材切片，版权原因）、`kb_physics_v2/`（知识点原文）
+- **安全核查**（扫描全部 Git 历史，非仅当前文件）
+  - `.secrets/` 从未入库（0 个文件）
+  - 历史里的 `ragflow-xxx` 均为 RAGFlow 上游示例（`example/`、`mcp/`、`test/`），非本人密钥
+  - `mvp/users.db` 未入库
+  - 本人 RAGFlow Key 为 51 字符、前缀 `ragflow-rXHD`，历史中从未出现
+- **README 重写**：原 RAGFlow 官方 README 改名 `README_RAGFLOW.md`，新 `README.md` 面向面试者
+  （一句话定位、两个硬问题、Mermaid 架构图、真实评估数据、已知边界、上游致谢）
+- **架构文档**：`docs/architecture.md`，5 张 Mermaid 图（组件总览、完整时序、构建管线、门控流程、作答链路）
+- **网络**：git 访问 GitHub 走本地代理 7897（仅 `http.https://github.com.proxy`，不影响 Gitee）
+- **状态**：✅ 已发布，tag `v0.7-public-release`
+
 ## 2026-12-04 easy-dataset 部署与评估集生成
 
 - **结论**：easy-dataset 可用，能批量生成概念题与计算题；但它自带的「评估」模块与本项目无关
