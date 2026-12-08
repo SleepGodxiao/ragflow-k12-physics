@@ -1,4 +1,4 @@
-# K12 物理自适应辅导系统
+﻿# K12 物理自适应辅导系统
 
 > 面向初中到高中的物理 RAG 辅导系统。
 > 两个硬约束：**不让八年级学生看到高中内容**，**数值不交给大模型算**。
@@ -172,6 +172,7 @@ python eval_easy.py    # 101 题交叉验证集
 | 文件 | 内容 |
 |---|---|
 | [README_K12.md](README_K12.md) | 完整技术文档：设计原则、数据流、三级回退、分学段讲解 |
+| [docs/architecture.md](docs/architecture.md) | 架构说明：时序图、知识库构建管线、门控决策流程 |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 决策日志：做过的取舍、放弃的方案、踩过的坑 |
 | [kb_models/eval_report.md](kb_models/eval_report.md) | 102 题评估报告 |
 | [kb_models/easy_eval_report.md](kb_models/easy_eval_report.md) | 101 题交叉验证报告 |
